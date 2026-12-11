@@ -228,7 +228,7 @@
   const nightsBetween=(a,b)=>Math.max(0,Math.round((parseDate(b)-parseDate(a))/86400000));
   const money=n=>'RM '+Number(n||0).toFixed(2);
   function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
-  function setLang(v){lang=v;document.documentElement.lang=v==='zh'?'zh-CN':v==='bm'?'ms':'en';if(currentVoucher)renderVoucher();if($('bookingModal').classList.contains('open'))updatePrice();$('receiptLabel').textContent=slipFileName||t('receipt');updateCalendarSummary()}
+  function setLang(v){lang=v;document.documentElement.lang=v==='zh'?'zh-CN':v==='bm'?'ms':'en';if(currentVoucher)renderVoucher();if($('bookingModal').classList.contains('open'))updatePrice();$('receiptLabel').textContent=slipFileName||t('receipt');renderCalendar();if(!$('searchStatus').classList.contains('hidden'))$('searchStatusText').textContent=$('searchStatusText').textContent.split(' ')[0]+' '+t('available');applyLang();try{localStorage.setItem('hlk_lang',v)}catch(e){}}
   $('languageSelect').addEventListener('change',e=>setLang(e.target.value));
   function init(){ $('brandName').textContent=CONFIG.businessName;$('footerName').textContent=CONFIG.businessName;$('footerPhone').textContent=CONFIG.whatsappDisplay;$('mapsLink').href=CONFIG.mapsUrl;$('wazeLink').href=CONFIG.wazeUrl;$('whatsappLink').href=waUrl('Hello, I would like to enquire about a stay.');$('businessSchema').textContent=JSON.stringify({"@context":"https://schema.org","@type":"LodgingBusiness","name":CONFIG.businessName,"telephone":CONFIG.whatsappDisplay,"address":{"@type":"PostalAddress","streetAddress":"Jalan Sinisian, Pekan Kundasang","addressLocality":"Kundasang","postalCode":"89300","addressRegion":"Sabah","addressCountry":"MY"}});
     const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);const after=new Date(tomorrow);after.setDate(after.getDate()+1);$('quickIn').min=dateISO(today);$('quickIn').value=dateISO(tomorrow);$('quickOut').min=dateISO(after);$('quickOut').value=dateISO(after);$('bookIn').min=dateISO(today);$('bookOut').min=dateISO(after);$('bookIn').value=dateISO(tomorrow);$('bookOut').value=dateISO(after);
@@ -286,7 +286,7 @@
   $('quickSearch').addEventListener('submit',e=>{e.preventDefault();const start=$('quickIn').value,end=$('quickOut').value,party=Number($('quickAdults').value)+Number($('quickChildren').value);if(nightsBetween(start,end)<1){toast('Please choose a valid date range.');return}let available=Object.keys(UNITS).filter(id=>UNITS[id].capacity>=party&&rangeAvailable(id,start,end));$('searchStatus').classList.remove('hidden');$('searchStatusText').textContent=available.length+' '+t('available');document.querySelectorAll('.room-card').forEach(c=>c.classList.toggle('hidden',!available.includes(c.dataset.id)));$('bookIn').value=start;$('bookOut').value=end;$('bookAdults').value=$('quickAdults').value;$('bookChildren').value=$('quickChildren').value;$('bookingUnit').value=available[0]||'double';$('rooms').scrollIntoView({behavior:'smooth'})});
   function resetSearch(){$('searchStatus').classList.add('hidden');document.querySelectorAll('.room-card').forEach(c=>c.classList.remove('hidden'));document.querySelector('.tab[data-cap="all"]').click()}
   function shiftCalendar(n){calendarOffset=Math.max(0,Math.min(10,calendarOffset+n));renderCalendar()}
-  function renderCalendar(){const base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);$('calendarMonths').innerHTML=[0,1].map(add=>{const first=new Date(base.getFullYear(),base.getMonth()+add,1),month=first.getMonth(),year=first.getFullYear(),days=new Date(year,month+1,0).getDate(),offset=first.getDay(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let cells=names.map(n=>`<div class="text-center text-xs text-inkSoft py-2">${n}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const date=new Date(year,month,d),iso=dateISO(date),past=date<today,unit=$('calendarUnit').value,booked=isBooked(unit,iso),sel=calendarStart&&iso>=calendarStart&&calendarEnd&&iso<calendarEnd,edge=iso===calendarStart?'start':iso===calendarEnd?'end':'',canEnd=booked&&calendarStart&&!calendarEnd&&iso>calendarStart&&rangeAvailable(unit,calendarStart,iso),off=past||(booked&&!canEnd&&!edge);cells+=`<button class="calendar-day ${past?'disabled':''} ${booked?'booked':''} ${date.getTime()===today.getTime()?'today':''} ${sel?'selected':''} ${edge}" ${off?'disabled':''} onclick="pickCalendarDate('${iso}')">${d}</button>`}return `<div><h3 class="font-semibold mb-3">${first.toLocaleString('en',{month:'long',year:'numeric'})}</h3><div class="grid grid-cols-7 gap-1">${cells}</div></div>`}).join('');updateCalendarSummary()}
+  function renderCalendar(){const base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);$('calendarMonths').innerHTML=[0,1].map(add=>{const first=new Date(base.getFullYear(),base.getMonth()+add,1),month=first.getMonth(),year=first.getFullYear(),days=new Date(year,month+1,0).getDate(),offset=first.getDay(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let cells=names.map(n=>`<div class="text-center text-xs text-inkSoft py-2">${n}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const date=new Date(year,month,d),iso=dateISO(date),past=date<today,unit=$('calendarUnit').value,booked=isBooked(unit,iso),sel=calendarStart&&iso>=calendarStart&&calendarEnd&&iso<calendarEnd,edge=iso===calendarStart?'start':iso===calendarEnd?'end':'',canEnd=booked&&calendarStart&&!calendarEnd&&iso>calendarStart&&rangeAvailable(unit,calendarStart,iso),off=past||(booked&&!canEnd&&!edge);cells+=`<button class="calendar-day ${past?'disabled':''} ${booked?'booked':''} ${date.getTime()===today.getTime()?'today':''} ${sel?'selected':''} ${edge}" ${off?'disabled':''} onclick="pickCalendarDate('${iso}')">${d}</button>`}return `<div><h3 class="font-semibold mb-3">${first.toLocaleString({en:'en',bm:'ms',zh:'zh-CN'}[lang],{month:'long',year:'numeric'})}</h3><div class="grid grid-cols-7 gap-1">${cells}</div></div>`}).join('');updateCalendarSummary()}
   $('calendarUnit').addEventListener('change',()=>{calendarStart=null;calendarEnd=null;renderCalendar()});
   function pickCalendarDate(iso){if(!calendarStart||calendarEnd||iso<=calendarStart){calendarStart=iso;calendarEnd=null}else{calendarEnd=iso;if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));calendarEnd=null;return}}renderCalendar()}
   function updateCalendarSummary(){if(!calendarStart||!calendarEnd){$('calendarSummary').textContent=t('chooseDates');$('calendarPrice').textContent='';return}const id=$('calendarUnit').value,c=calc(id,calendarStart,calendarEnd,tier,[],'');$('calendarSummary').textContent=UNITS[id].name;$('calendarPrice').textContent=`${calendarStart} → ${calendarEnd} · ${c.n} nights · ${money(c.total)}`}
@@ -297,7 +297,213 @@
   function setupReveal(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));const links=[...document.querySelectorAll('.bottom-nav a')],pill=document.querySelector('.bottom-nav .pill');const spy=()=>{let n=0;links.forEach((a,i)=>{if(i&&$(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)n=i});links.forEach((a,i)=>a.classList.toggle('active',i===n));pill.style.transform=`translateX(${n*100}%)`};addEventListener('scroll',spy,{passive:true});spy()}
   window.addEventListener('scroll',()=>{$('siteHeader').classList.toggle('shadow-md',window.scrollY>30)});
   function shareVoucherFallback(){downloadVoucher()}
+  /* Page translations: English | BM | 中文 */
+  const TX={};`
+DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.|DEMO SAHAJA: Contoh reka bentuk untuk Highland Homestay Kundasang oleh @_HSTUDIO24. Tiada bayaran sebenar diterima.|仅供演示：@_HSTUDIO24 为 Highland Homestay Kundasang 制作的设计样本，不接受真实付款。
+Mountain balcony retreat|Penginapan balkoni gunung|山景阳台民宿
+Stay|Penginapan|住宿
+Gallery|Galeri|相册
+Availability|Kekosongan|空房查询
+Offers|Tawaran|优惠
+Facilities|Kemudahan|设施
+Book now|Tempah|立即预订
+Home|Utama|首页
+Rooms|Bilik|客房
+Dates|Tarikh|日期
+A slower stay above the clouds|Percutian santai di atas awan|云端之上的慢时光
+Wake up to|Bangun menyaksikan|醒来即见
+Mount Kinabalu.|Gunung Kinabalu.|京那巴鲁山
+A modern highland retreat with open balcony views, comfortable suites and the cool mountain air of Kundasang, Sabah.|Penginapan tanah tinggi moden dengan pemandangan balkoni, suite selesa dan udara sejuk Kundasang, Sabah.|现代高原民宿，享开阔阳台景观、舒适套房与沙巴昆达山的清凉空气。
+Explore rooms|Lihat bilik|浏览客房
+Plan your stay|Rancang penginapan|规划行程
+Find your mountain escape|Cari percutian gunung anda|寻找您的山间假期
+Live booking is disabled · Demo preview|Tempahan langsung dimatikan · Pratonton demo|未开放真实预订 · 演示预览
+Check-in|Daftar masuk|入住
+Check-out|Daftar keluar|退房
+Adults|Dewasa|成人
+Children|Kanak-kanak|儿童
+Check availability|Semak kekosongan|查询空房
+Reset|Set semula|重置
+Stay your way|Menginap ikut cara anda|随心入住
+Rooms & suites|Bilik & suite|客房与套房
+Comfortable spaces made for a refreshing highland break.|Ruang selesa untuk percutian menyegarkan di tanah tinggi.|舒适空间，让您尽享清新高原假期。
+All rooms|Semua bilik|全部客房
+2–3 guests|2–3 tetamu|2–3 人
+4 guests|4 tetamu|4 人
+5 guests|5 tetamu|5 人
+Double / Comfort Triple|Bilik Double / Triple|双人／舒适三人房
+Family Suite|Suite Keluarga|家庭套房
+King Suite · Mountain View|Suite King · Pemandangan Gunung|山景特大床套房
+2–3 Pax|2–3 orang|2–3 人
+4 Pax|4 orang|4 人
+5 Pax|5 orang|5 人
+Hill / landmark view · Private bathroom · Kettle · Outdoor dining area|Pemandangan bukit · Bilik air peribadi · Cerek · Ruang makan luar|山景／地标景 · 独立卫浴 · 热水壶 · 户外用餐区
+2 Queen beds / sofa bed · Direct Mount Kinabalu view|2 katil Queen / sofa katil · Pemandangan terus Kinabalu|2 张大床／沙发床 · 直面京那巴鲁山
+2 King beds · 441 sq ft · Large windows / balcony facing Mount Kinabalu|2 katil King · 441 kaki persegi · Tingkap besar / balkoni menghadap Kinabalu|2 张特大床 · 441 平方英尺 · 大窗／阳台面向京那巴鲁山
+/ night|/ malam|／晚
+/ night · Saver|/ malam · Jimat|／晚 · 优惠价
+Details|Butiran|详情
+Choose your rate|Pilih kadar anda|选择房价方案
+Direct Saver: full payment, non-refundable, one date change with 7 days' notice. Flexible: +15%, free date change/cancellation up to 48 hours before check-in.|Jimat: bayaran penuh, tiada bayaran balik, satu pertukaran tarikh dengan notis 7 hari. Fleksibel: +15%, tukar/batal percuma hingga 48 jam sebelum daftar masuk.|优惠价：全额付款，不可退款，提前 7 天可改期一次。灵活价：+15%，入住前 48 小时可免费改期／取消。
+Saver|Jimat|优惠价
+Flexible +15%|Fleksibel +15%|灵活价 +15%
+A glimpse of Kundasang|Sekilas Kundasang|昆达山掠影
+The highland feeling|Suasana tanah tinggi|高原风情
+Illustrative inspiration photos for this website demo.|Foto ilustrasi untuk demo laman web ini.|本演示网站的示意图片。
+All Photos|Semua Foto|全部照片
+Kinabalu Balcony View|Pemandangan Balkoni|阳台山景
+Rooms & Suites|Bilik & Suite|客房与套房
+Exterior & Facilities|Luaran & Kemudahan|外观与设施
+Plan ahead|Rancang awal|提前规划
+Availability calendar|Kalendar kekosongan|空房日历
+Demo availability only. Confirm actual dates with the property before payment.|Kekosongan demo sahaja. Sahkan tarikh dengan pihak homestay sebelum membayar.|仅为演示房态，付款前请向民宿确认实际日期。
+Sun|Ahd|日
+Mon|Isn|一
+Tue|Sel|二
+Wed|Rab|三
+Thu|Kha|四
+Fri|Jum|五
+Sat|Sab|六
+🟩 Selected|🟩 Dipilih|🟩 已选
+▨ Demo booked|▨ Ditempah (demo)|▨ 已订（演示）
+○ Today|○ Hari ini|○ 今天
+Grey = unavailable / past|Kelabu = tiada / berlalu|灰色 = 不可订／已过
+Your selection|Pilihan anda|您的选择
+WhatsApp enquiry|Tanya di WhatsApp|WhatsApp 咨询
+Book selected dates|Tempah tarikh dipilih|预订所选日期
+A little extra value|Nilai tambah|额外礼遇
+Stay longer,|Menginap lama,|住得越久，
+save more.|lebih jimat.|省得越多。
+Automatic room-rate savings are calculated when you book. Only the single best discount applies.|Diskaun dikira automatik semasa tempahan. Hanya diskaun terbaik digunakan.|预订时自动计算优惠，仅适用最优的一项折扣。
+3+ nights|3+ malam|3 晚以上
+5+ nights|5+ malam|5 晚以上
+5% off|Diskaun 5%|95 折
+10% off|Diskaun 10%|9 折
+Promo codes|Kod promo|优惠码
+· 10% off|· diskaun 10%|· 9 折
+· 12% off Sunday–Thursday nights.|· diskaun 12% malam Ahad–Khamis.|· 周日至周四晚 88 折。
+Thoughtful essentials|Keperluan lengkap|贴心配备
+Facilities & house notes|Kemudahan & peraturan|设施与入住须知
+⌁ Free WiFi|⌁ WiFi percuma|⌁ 免费 WiFi
+♨ Water heater|♨ Pemanas air|♨ 热水器
+✦ Hairdryer|✦ Pengering rambut|✦ 吹风机
+⌂ Shared kitchen|⌂ Dapur kongsi|⌂ 共享厨房
+◫ Common living room|◫ Ruang tamu kongsi|◫ 公共客厅
+☼ Common balcony|☼ Balkoni kongsi|☼ 公共阳台
+♨ BBQ area|♨ Kawasan BBQ|♨ 烧烤区
+☕ Cool highland air|☕ Udara sejuk|☕ 清凉高原空气
+Before you arrive|Sebelum anda tiba|抵达前须知
+Check-in:|Daftar masuk:|入住：
+Check-out:|Daftar keluar:|退房：
+3:00 PM   ·|3:00 petang   ·|下午 3:00   ·
+11:00 AM|11:00 pagi|上午 11:00
+Hill route & parking:|Laluan bukit & parkir:|山路与停车：
+The road up to the homestay on Jalan Sinisian is quite steep (around 45 degrees), and the parking area is slightly sloped. Compact cars can go up carefully. Arriving before dark is recommended.|Jalan naik di Jalan Sinisian agak curam (sekitar 45 darjah) dan tempat parkir sedikit condong. Kereta kompak boleh naik dengan berhati-hati. Disyorkan tiba sebelum gelap.|Jalan Sinisian 上山路段较陡（约 45 度），停车场略有坡度。小型车小心驾驶可以上去，建议天黑前抵达。
+Shared spaces:|Ruang kongsi:|公共空间：
+Please keep the kitchen and common living areas tidy and respect other guests.|Sila jaga kebersihan dapur dan ruang tamu serta hormati tetamu lain.|请保持厨房与客厅整洁，尊重其他住客。
+Quiet enjoyment:|Jaga ketenteraman:|保持安静：
+Be considerate of other guests, especially at night. No parties or excessive noise.|Hormati tetamu lain, terutama waktu malam. Tiada parti atau bunyi bising.|请顾及其他住客，尤其在夜间。禁止派对和喧哗。
+Guest notes|Catatan tetamu|住客留言
+A stay to remember|Penginapan yang dikenang|难忘的入住体验
+Sample reviews for this demo — not verified guest testimonials.|Ulasan contoh untuk demo — bukan testimoni sebenar.|演示用示例评价，并非真实住客评价。
+“The mountain view made the morning feel special.”|“Pemandangan gunung menjadikan pagi istimewa.”|“山景让清晨格外特别。”
+“A cosy place to unwind after exploring Kundasang.”|“Tempat selesa berehat selepas meneroka Kundasang.”|“游览昆达山后放松的温馨之处。”
+“Loved having a shared kitchen and balcony.”|“Suka dapur dan balkoni kongsi.”|“很喜欢共享厨房和阳台。”
+— Sample guest|— Tetamu contoh|— 示例住客
+Explore the highlands|Teroka tanah tinggi|探索高原
+Around Kundasang|Sekitar Kundasang|昆达山周边
+Kundasang War Memorial|Tugu Peringatan Perang Kundasang|昆达山战争纪念公园
+A peaceful memorial garden and local landmark.|Taman peringatan yang tenang dan mercu tanda tempatan.|宁静的纪念花园，当地地标。
+Desa Cattle Dairy Farm|Ladang Tenusu Desa Cattle|Desa 乳牛牧场
+Known for its mountain scenery and dairy farm experience.|Terkenal dengan pemandangan gunung dan pengalaman ladang tenusu.|以山景和牧场体验闻名。
+Kinabalu Park|Taman Kinabalu|京那巴鲁公园
+A gateway to the region's remarkable mountain biodiversity.|Pintu masuk kepada biodiversiti gunung yang menakjubkan.|通往丰富高山生态的门户。
+Local weather|Cuaca setempat|当地天气
+Weather information is currently unavailable. Kundasang can be cool and misty; check a live forecast before travelling.|Maklumat cuaca tiada buat masa ini. Kundasang boleh jadi sejuk dan berkabus; semak ramalan sebelum bertolak.|暂无天气信息。昆达山较凉且常有雾，出行前请查看实时预报。
+Find us in Kundasang|Cari kami di Kundasang|在昆达山找到我们
+Your highland hideaway.|Persembunyian tanah tinggi anda.|您的高原秘境。
+Approximately 1.3 km from Kundasang Cabbage Roundabout / Kundasang War Memorial.|Kira-kira 1.3 km dari Bulatan Kubis / Tugu Peringatan Kundasang.|距昆达山高丽菜圆环／战争纪念公园约 1.3 公里。
+WhatsApp us ↗|WhatsApp kami ↗|WhatsApp 联系 ↗
+A mountain balcony retreat in Sabah, Malaysia.|Penginapan balkoni gunung di Sabah, Malaysia.|马来西亚沙巴的山景阳台民宿。
+Website concept by|Konsep laman oleh|网站概念设计
+All booking and payment features are simulated.|Semua ciri tempahan dan bayaran adalah simulasi.|所有预订与付款功能均为模拟。
+Direct booking · Demo|Tempahan terus · Demo|直接预订 · 演示
+Reserve your stay|Tempah penginapan|预订住宿
+1 · Your stay|1 · Penginapan|1 · 住宿信息
+2 · Demo payment|2 · Bayaran demo|2 · 演示付款
+Room|Bilik|房型
+Rate type|Jenis kadar|价格类型
+Direct Saver Rate|Kadar Jimat|优惠价
+Instant Priority / Flexible (+15%)|Keutamaan / Fleksibel (+15%)|优先灵活价 (+15%)
+Full name *|Nama penuh *|姓名 *
+Arrival time|Masa ketibaan|抵达时间
+Special requests|Permintaan khas|特殊要求
+e.g. 4:00 PM|cth. 4:00 petang|例如：下午 4:00
+Promo code|Kod promo|优惠码
+Optional add-ons|Tambahan pilihan|可选附加项目
+BBQ set|Set BBQ|烧烤套装
+RM 45 / set|RM 45 / set|RM 45／套
+Breakfast|Sarapan|早餐
+RM 20 / pax|RM 20 / orang|RM 20／人
+Dinner catering|Katering makan malam|晚餐餐饮
+RM 35 / pax · vegetarian option|RM 35 / orang · pilihan vegetarian|RM 35／人 · 可选素食
+Continue to demo payment →|Teruskan ke bayaran demo →|继续演示付款 →
+Room rate|Kadar bilik|房费
+Automatic discounts apply when eligible.|Diskaun automatik jika layak.|符合条件时自动享受折扣。
+✓ Promo applied. Best available discount selected.|✓ Promo digunakan. Diskaun terbaik dipilih.|✓ 优惠已使用，已选最优折扣。
+Code invalid or weekday conditions not met.|Kod tidak sah atau syarat hari tidak dipenuhi.|优惠码无效或不符合平日条件。
+DEMO ONLY – no real payment.|DEMO SAHAJA – tiada bayaran sebenar.|仅供演示 – 无真实付款。
+This is a sample transfer screen. Do not transfer money. No payment is processed or verified.|Ini skrin pindahan contoh. Jangan pindahkan wang. Tiada bayaran diproses atau disahkan.|此为示例转账页面，请勿转账。不会处理或核实任何付款。
+Demo account name|Nama akaun demo|演示账户名称
+Demo account number|Nombor akaun demo|演示账号
+Demo transfer amount|Jumlah pindahan demo|演示转账金额
+Copy digits|Salin nombor|复制账号
+Upload a receipt screenshot (optional demo image)|Muat naik tangkapan skrin resit (pilihan)|上传收据截图（可选）
+Remove receipt|Buang resit|移除收据
+Demo only. No real payment accepted.|Demo sahaja. Tiada bayaran sebenar.|仅供演示，不接受真实付款。
+DEMO ONLY – full payment simulation. No real payment accepted.|DEMO SAHAJA – simulasi bayaran penuh. Tiada bayaran sebenar.|仅供演示 – 模拟全额付款。
+Back|Kembali|返回
+Generate demo voucher|Jana baucar demo|生成演示凭证
+Download voucher PNG|Muat turun baucar PNG|下载凭证 PNG
+Send to WhatsApp|Hantar ke WhatsApp|发送到 WhatsApp
+Share voucher file|Kongsi fail baucar|分享凭证文件
+Close|Tutup|关闭
+WhatsApp opens a pre-filled message. Attach your receipt and voucher PNG in the chat if needed.|WhatsApp dibuka dengan mesej siap diisi. Lampirkan resit dan PNG baucar jika perlu.|WhatsApp 将打开预填消息，如需请附上收据和凭证。
+Guest|Tetamu|住客
+Room details|Butiran bilik|房间详情
+Book this room|Tempah bilik ini|预订此房
+Long-press the image to save it|Tekan lama imej untuk simpan|长按图片保存
+Please choose a valid date range.|Sila pilih julat tarikh yang sah.|请选择有效的日期范围。
+Demo account digits copied|Nombor akaun demo disalin|演示账号已复制
+Saved Voucher · View|Baucar Disimpan · Lihat|已保存凭证 · 查看
+Suite with Mountain View / King Suite|Suite King Pemandangan Gunung|山景特大床套房
+Double / Comfort Triple Room|Bilik Double / Triple Selesa|双人／舒适三人房
+Family Suite / Double or Twin Room|Suite Keluarga / Double atau Twin|家庭套房／双床房
+1 Queen bed / selected triple setup|1 katil Queen / susunan triple terpilih|1 张大床／部分可三人
+2 Queen beds / sofa bed|2 katil Queen / sofa katil|2 张大床／沙发床
+2 King beds|2 katil King|2 张特大床
+Hill / landmark view|Pemandangan bukit / mercu tanda|山景／地标景
+Private bathroom|Bilik air peribadi|独立卫浴
+Electric kettle|Cerek elektrik|电热水壶
+Outdoor dining area|Ruang makan luar|户外用餐区
+Direct Mount Kinabalu view|Pemandangan terus Kinabalu|直面京那巴鲁山
+Family-friendly layout|Susun atur mesra keluarga|适合家庭的布局
+Large windows|Tingkap besar|大窗户
+441 sq ft|441 kaki persegi|441 平方英尺
+Windows / balcony facing the mountain|Tingkap / balkoni menghadap gunung|窗户／阳台面向神山
+WhatsApp *|WhatsApp *|WhatsApp *
+`.trim().split('\n').forEach(l=>{const[e,m,z]=l.split('|');TX[e]={bm:m,zh:z}});
+  const seen=new WeakMap();
+  function tr(en){const k=en.trim();if(lang==='en'||!k)return en;if(TX[k])return en.replace(k,()=>TX[k][lang]);const zh=lang==='zh';
+    return en.replace(/(\d+) nights/,(m,n)=>zh?n+' 晚':n+' malam').replace(/(\d+) guests$/,(m,n)=>zh?n+' 位住客':n+' tetamu').replace(/^Room rate/,TX['Room rate'][lang])}
+  function swap(node,key,get,set){let all=seen.get(node);if(!all)seen.set(node,all={});let s=all[key];const now=get();if(!s||now!==s.out)s=all[key]={en:now};s.out=tr(s.en);if(now!==s.out)set(s.out)}
+  function applyLang(root=document.body){const w=document.createTreeWalker(root,NodeFilter.SHOW_ALL);let n=root;do{
+    if(n.nodeType===3){const x=n;if(!x.parentElement?.closest('script,style,#languageSelect'))swap(x,'t',()=>x.nodeValue,v=>x.nodeValue=v)}
+    else if(n.nodeType===1&&n.placeholder){const x=n;swap(x,'p',()=>x.placeholder,v=>x.placeholder=v)}
+  }while(n=w.nextNode())}
+  new MutationObserver(()=>applyLang()).observe(document.body,{childList:true,subtree:true,characterData:true});
   init();
+  try{const v=localStorage.getItem('hlk_lang');if(v){$('languageSelect').value=v;setLang(v)}}catch(e){}
   </script>
 </body>
 </html>
