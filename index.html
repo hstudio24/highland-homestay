@@ -70,6 +70,80 @@
       background-color: rgba(11, 25, 20, 0.72);
       backdrop-filter: blur(4px);
     }
+
+    /* =====================================================================
+       MOBILE GLASS BOTTOM NAV (phones only, below the md breakpoint where
+       the desktop nav appears)
+       ===================================================================== */
+    .mnav { display: none; }
+    @media (max-width: 767px) {
+      .mnav {
+        display: block;
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: min(calc(100% - 24px), 420px);
+        z-index: 40; /* below modals/backdrops (z-50) */
+        padding: 6px;
+        border-radius: 1.5rem;
+        background: rgba(247, 249, 248, 0.78);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: 0 12px 32px -10px rgba(11, 25, 20, 0.40),
+                    0 0 0 1px rgba(11, 25, 20, 0.05);
+      }
+      .mnav-list { position: relative; display: flex; align-items: stretch; }
+      .mnav-pill {
+        position: absolute; top: 0; left: 0; height: 100%;
+        border-radius: 1.125rem;
+        background: rgba(196, 125, 67, 0.17);
+        box-shadow: inset 0 0 0 1px rgba(196, 125, 67, 0.28);
+        opacity: 0; transform: translateX(0) scale(0.9);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .mnav-pill.is-on { opacity: 1; }
+      .mnav-item {
+        position: relative; z-index: 1;
+        flex: 1 1 0; min-width: 0; min-height: 56px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 6px 2px;
+        font: inherit; font-size: 11px; font-weight: 600; line-height: 1.1;
+        color: #265243; /* pine-700 */
+        background: none; border: 0; cursor: pointer; text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.25s ease;
+      }
+      .mnav-item svg {
+        width: 22px; height: 22px; fill: none; stroke: currentColor;
+        stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mnav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .mnav-item.is-active { color: #8a5328; /* timber-700 */ }
+      .mnav-item.is-active svg { transform: translateY(-2px); stroke: #a86734; /* timber-600 */ }
+      .mnav-item.mnav-book { color: #a86734; }
+      .mnav-item:focus-visible { outline: 2px solid #c47d43; outline-offset: -2px; border-radius: 1.125rem; }
+      .mnav-item:active svg { transform: scale(0.92); }
+
+      /* Avoid stacking: the top banner already carries the same demo notice */
+      #bottom-demo-banner { display: none; }
+      /* Keep the footer clear of the floating bar */
+      body > footer { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+      /* Any bottom toast/popup should sit above the bar */
+      .toast, [data-toast], #toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+    }
+    /* Solid fallback when backdrop-filter is unsupported */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .mnav { background: rgba(247, 249, 248, 0.98); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnav-pill, .mnav-item, .mnav-item svg { transition: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-timber-500 selection:text-white">
@@ -500,6 +574,36 @@
       </span>
     </div>
   </div>
+
+
+  <!-- =====================================================================
+       MOBILE GLASS BOTTOM NAVIGATION (phones only)
+       ===================================================================== -->
+  <nav id="mobile-nav" class="mnav" aria-label="Quick navigation">
+    <div class="mnav-list">
+      <span class="mnav-pill" aria-hidden="true"></span>
+      <a href="#rooms" class="mnav-item" data-target="rooms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 15h18"/><path d="M3 20v-2M21 20v-2"/><path d="M7 9V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2"/></svg>
+        <span data-i18n="mnavRooms">Rooms</span>
+      </a>
+      <a href="#gallery" class="mnav-item" data-target="gallery">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>
+        <span data-i18n="mnavGallery">Gallery</span>
+      </a>
+      <button type="button" class="mnav-item mnav-book" onclick="openBookingModal()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
+        <span data-i18n="mnavBook">Book</span>
+      </button>
+      <a href="#arrival" class="mnav-item" data-target="arrival">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8"/><path d="m16 7 3 3"/><path d="m14 9 2 2"/></svg>
+        <span data-i18n="mnavArrival">Arrival</span>
+      </a>
+      <a href="#location" class="mnav-item" data-target="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span data-i18n="mnavLocation">Location</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- =====================================================================
        LIGHTBOX MODAL FOR GALLERY (#gallery)
@@ -1011,6 +1115,11 @@
         navArrival: 'Arrival & Rules',
         navLocation: 'Location',
         bookNowBtn: 'Book Direct',
+        mnavRooms: 'Rooms',
+        mnavGallery: 'Gallery',
+        mnavBook: 'Book',
+        mnavArrival: 'Arrival',
+        mnavLocation: 'Location',
         heroBadge: 'Jalan Sinisian, Pekan Kundasang · ~1.3 km from Bulatan Kubis / War Memorial',
         heroTitle: 'Unobstructed Kinabalu Balcony Views in Cool Kundasang',
         heroSubtitle: 'Wake up to crisp highland air, sweeping Mount Kinabalu vistas, shared kitchen comfort, and open-air BBQ evenings at HL Highland Kundasang.',
@@ -1114,6 +1223,11 @@
         navArrival: 'Ketibaan & Peraturan',
         navLocation: 'Lokasi',
         bookNowBtn: 'Tempah Terus',
+        mnavRooms: 'Bilik',
+        mnavGallery: 'Galeri',
+        mnavBook: 'Tempah',
+        mnavArrival: 'Ketibaan',
+        mnavLocation: 'Lokasi',
         heroBadge: 'Jalan Sinisian, Pekan Kundasang · ~1.3 km dari Bulatan Kubis / Kundasang War Memorial',
         heroTitle: 'Pemandangan Balkoni Kinabalu Tanpa Halangan di Kundasang',
         heroSubtitle: 'Nikmati udara tanah tinggi yang segar, pemandangan Gunung Kinabalu, dapur berkongsi, dan suasana BBQ nyaman di HL Highland Kundasang.',
@@ -1217,6 +1331,11 @@
         navArrival: '入住指南与须知',
         navLocation: '地理位置',
         bookNowBtn: '立即预订',
+        mnavRooms: '客房',
+        mnavGallery: '相册',
+        mnavBook: '预订',
+        mnavArrival: '抵达',
+        mnavLocation: '位置',
         heroBadge: 'Jalan Sinisian, Pekan Kundasang · 距 Bulatan Kubis / 战争纪念公园约 1.3 公里',
         heroTitle: '昆达山清凉高地 · 饱览无遮挡神山阳台景观',
         heroSubtitle: '在 HL Highland Kundasang 呼吸清新山间空气、欣赏京那巴鲁山全景、使用共享厨房并在山风中享受烧烤夜晚。',
@@ -1837,6 +1956,72 @@
       }
     }
 
+
+    // -----------------------------------------------------------------------
+    // MOBILE BOTTOM NAV: sliding pill + scroll-spy + offset-aware scrolling
+    // -----------------------------------------------------------------------
+    function initMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      if (!nav) return;
+      const pill = nav.querySelector('.mnav-pill');
+      const items = Array.from(nav.querySelectorAll('.mnav-item[data-target]'));
+      const sections = items.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+      let activeId = null;
+      let ticking = false;
+
+      function movePill() {
+        const el = items.find(a => a.dataset.target === activeId);
+        if (!el) { pill.classList.remove('is-on'); return; }
+        pill.style.width = el.offsetWidth + 'px';
+        pill.style.transform = 'translateX(' + el.offsetLeft + 'px) scale(1)';
+        pill.classList.add('is-on');
+      }
+
+      function setActive(id) {
+        if (id === activeId) return;
+        activeId = id;
+        items.forEach(a => {
+          const on = a.dataset.target === id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        movePill();
+      }
+
+      function spy() {
+        ticking = false;
+        const line = window.innerHeight * 0.4; // reading line
+        let current = null;
+        sections.forEach(sec => {
+          const r = sec.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) current = sec.id;
+        });
+        setActive(current);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(spy); }
+      }, { passive: true });
+      window.addEventListener('resize', () => { movePill(); spy(); });
+
+      // Scroll so the section heading clears the sticky banner + header
+      items.forEach(a => {
+        a.addEventListener('click', e => {
+          const sec = document.getElementById(a.dataset.target);
+          if (!sec) return;
+          e.preventDefault();
+          const banner = document.getElementById('top-demo-banner');
+          const header = document.querySelector('header');
+          const offset = (banner ? banner.offsetHeight : 0) + (header ? header.offsetHeight : 0) + 8;
+          const top = sec.getBoundingClientRect().top + window.scrollY - offset;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      });
+
+      spy();
+    }
+
     // -----------------------------------------------------------------------
     // 10. EVENT LISTENERS & INITIALIZATION
     // -----------------------------------------------------------------------
@@ -1874,6 +2059,7 @@
 
       initDefaultDates();
       setLanguage('en');
+      initMobileNav();
     });
   </script>
 </body>
