@@ -1,2874 +1,350 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-<meta name="robots" content="noindex, nofollow">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tampat Do Aman · Tip of Borneo Coastal Eco-Retreat, Kudat</title>
-
-  <!-- Google Fonts: Fraunces (warm editorial serif) + Plus Jakarta Sans (clean geometric sans) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sand: '#FBF8F3',
-            sandCard: '#FFFDF9',
-            sandDeep: '#F2EBE0',
-            navy: '#182B32',
-            navySoft: '#435861',
-            terracotta: '#D46A4E',
-            terracottaDark: '#B85439',
-            seaglass: '#2E7D7B',
-            seaglassLight: '#E5F2F1',
-          },
-          fontFamily: {
-            serif: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          boxShadow: {
-            coastal: '0 12px 32px -8px rgba(24, 43, 50, 0.08), 0 4px 12px -4px rgba(212, 106, 78, 0.06)',
-            floating: '0 22px 50px -12px rgba(24, 43, 50, 0.22)',
-          }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    /* Custom coastal transitions, subtle scrollbar & input polish */
-    body {
-      background-color: #FBF8F3;
-      color: #182B32;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
-    }
-
-    /* Smooth drawer & modal reveal */
-    .panel-backdrop {
-      transition: opacity 0.25s ease;
-    }
-    .drawer-panel {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Subtle wave hover lift on coastal cards */
-    .coastal-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-    }
-    .coastal-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 38px -10px rgba(24, 43, 50, 0.12), 0 6px 16px -6px rgba(46, 125, 123, 0.12);
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F2EBE0;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C9B9A6;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2E7D7B;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The M Wanderlust Private Cabin · Sample Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mist-linen:#F5F6F2;--pine-ink:#18231E;--moss-ridge:#2C4A3E;--sunlit-amber:#C88A3B;--card:#fff;--line:#dde2da;--muted:#55645c;--err:#a62d2d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist-linen);color:var(--pine-ink);font:400 16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5rem}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sunlit-amber);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section.blk{padding:56px 0}
+.sample{position:sticky;top:0;z-index:50;background:var(--pine-ink);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:8px}
+.logo{font:700 18px Fraunces,serif;color:var(--moss-ridge)}
+.lang{display:flex;gap:4px}.lang button{min-height:44px;min-width:44px;border:1px solid var(--line);background:#fff;border-radius:999px;font:600 14px inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--moss-ridge);color:#fff;border-color:var(--moss-ridge)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--moss-ridge);color:#fff;font:700 15px inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:#223a30}.btn.amber{background:var(--sunlit-amber);color:#1b1206}.btn.ghost{background:#fff;color:var(--moss-ridge);border:1.5px solid var(--moss-ridge)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ph{background:linear-gradient(135deg,var(--moss-ridge),var(--pine-ink));position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;min-height:520px;color:#fff;display:flex;align-items:flex-end}
+.hero .ph{position:absolute;inset:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,35,30,.85),rgba(24,35,30,.2))}
+.hero .wrap{position:relative;z-index:2;padding-bottom:32px;padding-top:80px}
+.badge{display:inline-block;background:var(--sunlit-amber);color:#1b1206;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:12px 0 6px;max-width:700px}
+.search{background:rgba(245,246,242,.97);color:var(--pine-ink);border-radius:20px;padding:16px;margin-top:20px;display:grid;gap:10px;grid-template-columns:1fr 1fr;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.search .btn{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--pine-ink)}
+.err{color:var(--err);font-size:13px;min-height:1px;margin:3px 0 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.fac{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(24,35,30,.07);text-align:center;font-weight:600;font-size:14px}
+.fac svg{width:32px;height:32px;stroke:var(--moss-ridge);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14px inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--moss-ridge);color:#fff;border-color:var(--moss-ridge)}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px rgba(24,35,30,.1);display:flex;flex-direction:column}
+.card .ph{height:190px}.cb{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.cb p{margin:0;font-size:14px;color:var(--muted)}
+.cb .btn{margin-top:auto}.pr b{font:700 22px Fraunces,serif;color:var(--moss-ridge)}.cap{color:var(--sunlit-amber)!important;font-weight:700}
+.box{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(24,35,30,.08)}
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.box ul{padding-left:18px;margin:0}.box li{margin:6px 0}
+.navb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer{background:var(--pine-ink);color:#d9e0da;padding:32px 0;text-align:center;font-size:14px}footer a{color:var(--sunlit-amber)}
+.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* drawer & modal */
+.layer{position:fixed;inset:0;z-index:100;background:rgba(24,35,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.layer[hidden]{display:none}
+.sheet{background:var(--mist-linen);width:100%;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 0;outline:0;position:relative}
+@media(min-width:800px){.layer.side{justify-content:flex-end;align-items:stretch}.layer.side .sheet{width:540px;max-height:none;height:100%;border-radius:24px 0 0 24px}.layer.mod{align-items:center}.layer.mod .sheet{max-width:560px;border-radius:24px;max-height:92vh;padding-bottom:18px}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
+.pill{width:100%;min-height:44px;border:1.5px dashed var(--sunlit-amber);background:#fff7ea;border-radius:999px;font:600 14px inherit;cursor:pointer;margin:8px 0}
+.fld{margin:12px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;margin:14px 0}legend{font-weight:700;margin-bottom:6px}
+.opt,.ao{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;min-height:44px}
+.opt label,.ao label{display:flex;gap:10px;align-items:center;margin:0;color:var(--pine-ink);font-size:14px;flex:1;cursor:pointer}
+.opt input,.ao input[type=checkbox]{width:22px;min-height:22px;flex:none}
+.opt small,.ao small{display:block;color:var(--muted);font-weight:400}
+.step{display:flex;align-items:center;gap:8px}.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--moss-ridge);background:#fff;font-size:20px;cursor:pointer}
+.step output{min-width:24px;text-align:center;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.stick{position:sticky;bottom:0;background:#fff;margin:14px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(24,35,30,.12);border-radius:18px 18px 0 0}
+.ln{display:flex;justify-content:space-between;font-size:14px;margin:2px 0}.ln.t{font-weight:700;font-size:17px;color:var(--moss-ridge)}.ln.d{color:var(--muted)}
+.stick .btn{width:100%;margin-top:8px}
+.bank{background:linear-gradient(135deg,var(--moss-ridge),var(--pine-ink));color:#fff;border-radius:20px;padding:20px;margin:12px 0}
+.bank h3{color:var(--sunlit-amber)}.bank .num{font:700 24px/1.2 Fraunces,serif;letter-spacing:.05em;margin:6px 0 12px}
+.alert{background:#fff7ea;border-left:4px solid var(--sunlit-amber);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
+.prev{position:relative;margin-top:8px}.prev img{max-height:220px;border-radius:12px;margin:auto}
+#vcard{background:#fff;border-radius:18px;padding:20px;border:2px solid var(--moss-ridge);margin:12px 0}
+#vcard h3{color:var(--moss-ridge)}#vcard .id{font:700 20px Fraunces,serif;color:var(--sunlit-amber)}
+.acts{display:grid;gap:8px;grid-template-columns:1fr 1fr;padding-bottom:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pine-ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:200;max-width:90vw;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast[hidden]{display:none}
+</style>
 </head>
-<body class="bg-sand text-navy antialiased selection:bg-terracotta/20 selection:text-navy">
-<div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-bottom:1px solid #ffda6a;">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
-
-  <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION & TRILINGUAL SWITCHER (EN / BM / 中文)                 -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
-      <!-- Brand Wordmark -->
-      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
-        <div class="w-9 h-9 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-terracottaDark transition">
-          <!-- Coastal Sun & Wave SVG Mark -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v2" />
-            <path d="M5.6 6.6l1.4 1.4" />
-            <path d="M18.4 6.6l-1.4 1.4" />
-            <path d="M8 12a4 4 0 0 1 8 0" />
-            <path d="M2 16c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
-            <path d="M2 20c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
-          </svg>
-        </div>
-        <div class="truncate">
-          <span class="font-editorial font-semibold text-base sm:text-lg tracking-tight text-navy block leading-none truncate">
-            Tampat Do Aman
-          </span>
-          <span class="text-[11px] font-medium text-seaglass tracking-wide uppercase hidden sm:block mt-0.5">
-            Simpang Mengayau · Kudat
-          </span>
-        </div>
-      </a>
-
-      <!-- Desktop Anchor Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-navySoft">
-        <a href="#stays" class="hover:text-terracotta transition" data-i18n="navStays">Chalets &amp; Stays</a>
-        <a href="#addons" class="hover:text-terracotta transition" data-i18n="navAddons">Kudat Experiences</a>
-        <a href="#facilities" class="hover:text-terracotta transition" data-i18n="navFacilities">Facilities &amp; Rules</a>
-      </nav>
-
-      <!-- Right Controls: Language Switcher + Booking Drawer Trigger -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Trilingual Switcher -->
-        <div class="inline-flex items-center bg-sandDeep p-1 rounded-full border border-navy/10" role="group" aria-label="Language switcher">
-          <button type="button" data-lang-btn="en" onclick="setLanguage('en')"
-            class="px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">EN</button>
-          <button type="button" data-lang-btn="bm" onclick="setLanguage('bm')"
-            class="px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">BM</button>
-          <button type="button" data-lang-btn="zh" onclick="setLanguage('zh')"
-            class="px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">中文</button>
-        </div>
-
-        <!-- Open Booking Drawer Button -->
-        <button type="button" onclick="openBookingDrawer()"
-          class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow-sm transition cursor-pointer">
-          <span data-i18n="bookNowBtn">Book Stay</span>
-          <span id="drawerBadgeCount" class="hidden bg-white text-terracotta text-[11px] font-bold px-1.5 py-0.2 rounded-full">1</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================================================================== -->
-  <!-- EDITORIAL HERO & INLINE QUICK STAY SEARCH BAR                         -->
-  <!-- ===================================================================== -->
-  <section id="top" class="relative pt-4 sm:pt-6 pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Coastal Hero Frame -->
-      <div class="relative rounded-3xl overflow-hidden shadow-coastal min-h-[430px] sm:min-h-[500px] flex items-end bg-navy">
-        <img
-          src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85"
-          alt="Sunlit golden coast and turquoise waters near Simpang Mengayau, Kudat"
-          onerror="this.onerror=null;this.src='https://placehold.co/1600x900/182B32/FBF8F3?text=Tampat+Do+Aman+Kudat';"
-          class="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <!-- Warm Sunset Scrim for Crisp Typography -->
-        <div class="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/45 to-navy/15"></div>
-
-        <!-- Unobtrusive Signature Badge (Top Left) -->
-        <div class="absolute top-4 left-4 sm:top-6 sm:left-6 z-10 inline-flex items-center gap-2 bg-sand/95 backdrop-blur-sm text-navy px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm border border-white/60">
-          <span class="w-2 h-2 rounded-full bg-seaglass"></span>
-          <span data-i18n="heroBadge">Tip of Borneo · Kudat Eco-Retreat</span>
-        </div>
-
-        <!-- Hero Headline & Subcopy -->
-        <div class="relative z-10 w-full p-6 sm:p-10 lg:p-12 text-white max-w-3xl">
-          <p class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-200/95 mb-2" data-i18n="heroLocationTag">
-            Kampung Bavanggazo, Simpang Mengayau · Sabah
-          </p>
-          <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.12] tracking-tight mb-3.5" data-i18n="heroTitle">
-            Golden horizons &amp; timber calm at the northern tip of Borneo.
-          </h1>
-          <p class="text-sm sm:text-base text-sand/90 max-w-2xl leading-relaxed mb-5" data-i18n="heroSubtitle">
-            An authentic Rungus-inspired coastal eco-camp steps from Kalampunian’s surf and sunset glow—crafted for slow mornings, sea-glass breezes, and unhurried island nights.
-          </p>
-          <div class="flex flex-wrap items-center gap-2.5 text-xs text-sand/90">
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
-              <strong data-i18n="checkInLabel">Check-In</strong>: 2:00 PM
-            </span>
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
-              <strong data-i18n="checkOutLabel">Check-Out</strong>: 11:00 AM
-            </span>
-            <span class="bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
-              <span data-i18n="depositShort">Refundable Deposit</span>: RM 100
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Inline Quick Stay Search Bar Right Below Hero -->
-      <form id="quickSearchForm" onsubmit="handleQuickSearch(event)"
-        class="relative z-20 -mt-6 sm:-mt-8 mx-auto max-w-5xl bg-sandCard rounded-2xl sm:rounded-full p-4 sm:p-2.5 shadow-coastal border border-navy/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
-        <!-- Check-In Date -->
-        <div class="px-3 py-1">
-          <label for="searchCheckIn" class="block text-[11px] font-bold uppercase tracking-wider text-navySoft mb-0.5" data-i18n="searchCheckIn">
-            Check-In Date
-          </label>
-          <input id="searchCheckIn" type="date" required
-            class="w-full bg-transparent text-sm font-semibold text-navy focus:outline-none cursor-pointer" />
-        </div>
-
-        <!-- Check-Out Date -->
-        <div class="px-3 py-1 sm:border-l border-navy/10">
-          <label for="searchCheckOut" class="block text-[11px] font-bold uppercase tracking-wider text-navySoft mb-0.5" data-i18n="searchCheckOut">
-            Check-Out Date
-          </label>
-          <input id="searchCheckOut" type="date" required
-            class="w-full bg-transparent text-sm font-semibold text-navy focus:outline-none cursor-pointer" />
-        </div>
-
-        <!-- Adults -->
-        <div class="px-3 py-1 lg:border-l border-navy/10">
-          <label for="searchAdults" class="block text-[11px] font-bold uppercase tracking-wider text-navySoft mb-0.5" data-i18n="searchAdults">
-            Adults
-          </label>
-          <select id="searchAdults"
-            class="w-full bg-transparent text-sm font-semibold text-navy focus:outline-none cursor-pointer">
-            <option value="1">1 <span data-i18n="adultUnit">Adult</span></option>
-            <option value="2" selected>2 Adults</option>
-            <option value="3">3 Adults</option>
-            <option value="4">4 Adults</option>
-            <option value="5">5 Adults</option>
-            <option value="6">6 Adults</option>
-          </select>
-        </div>
-
-        <!-- Children -->
-        <div class="px-3 py-1 sm:border-l border-navy/10">
-          <label for="searchChildren" class="block text-[11px] font-bold uppercase tracking-wider text-navySoft mb-0.5" data-i18n="searchChildren">
-            Children
-          </label>
-          <select id="searchChildren"
-            class="w-full bg-transparent text-sm font-semibold text-navy focus:outline-none cursor-pointer">
-            <option value="0" selected>0 Children</option>
-            <option value="1">1 Child</option>
-            <option value="2">2 Children</option>
-            <option value="3">3 Children</option>
-          </select>
-        </div>
-
-        <!-- Submit Button -->
-        <button type="submit"
-          class="w-full bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3 sm:py-3.5 px-5 rounded-xl sm:rounded-full shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.35-4.35" />
-          </svg>
-          <span data-i18n="checkChaletsBtn">Check Chalets</span>
-        </button>
-      </form>
-
-      <!-- Active Search Filter Banner (shown when filtered by guests/dates) -->
-      <div id="searchStatusBanner" class="hidden max-w-5xl mx-auto mt-4 bg-seaglassLight border border-seaglass/30 text-navy rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-        <span id="searchStatusText" class="font-medium"></span>
-        <button type="button" onclick="resetSearchFilter()"
-          class="text-seaglass font-bold underline hover:text-navy cursor-pointer" data-i18n="resetFilter">
-          Show All Stays
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Subtle Horizon Wave Divider -->
-  <div class="w-full overflow-hidden leading-none text-sandDeep" aria-hidden="true">
-    <svg class="w-full h-7 sm:h-10" viewBox="0 0 1440 60" preserveAspectRatio="none">
-      <path fill="currentColor" d="M0,24 C240,58 480,0 720,28 C960,56 1200,4 1440,30 L1440,60 L0,60 Z"></path>
-    </svg>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- CHALETS & LONGHOUSE UNITS + RATE TIER SELECTOR + KUDAT ADD-ONS      -->
-  <!-- ===================================================================== -->
-  <section id="stays" class="bg-sandDeep/60 py-12 sm:py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Section Heading & Rate Tier Selector -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5" data-i18n="staysEyebrow">
-            Coastal Timber Stays
-          </span>
-          <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-navy" data-i18n="staysTitle">
-            Chalets, Villas &amp; Rungus Longhouse
-          </h2>
-          <p class="text-sm sm:text-base text-navySoft mt-1.5 max-w-2xl" data-i18n="staysSubtitle">
-            Every stay includes complimentary morning breakfast. Choose your preferred rate tier below—100% full stay payment locks your dates directly.
-          </p>
-        </div>
-
-        <!-- Two-Tier Rate Selector Pill Switch -->
-        <div class="bg-sandCard p-2 rounded-2xl border border-navy/10 shadow-sm shrink-0">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-navySoft px-2 mb-1.5" data-i18n="rateTierLabel">
-            Select Rate Tier (100% Full Payment)
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" id="tierBtnSaver" onclick="setRateTier('saver')"
-              class="text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold" data-i18n="saverTitle">Direct Saver Rate</span>
-                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-seaglassLight text-seaglass" data-i18n="bestPriceTag">Best Price</span>
-              </div>
-              <p class="text-[11px] opacity-80 mt-0.5 leading-snug" data-i18n="saverDesc">
-                100% upfront · Non-refundable · 1x free reschedule (7d notice)
-              </p>
-            </button>
-
-            <button type="button" id="tierBtnFlex" onclick="setRateTier('flex')"
-              class="text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold" data-i18n="flexTitle">Instant Priority / Flexible</span>
-                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-terracotta/15 text-terracotta">+15%</span>
-              </div>
-              <p class="text-[11px] opacity-80 mt-0.5 leading-snug" data-i18n="flexDesc">
-                100% upfront · Priority confirmation · Free change/cancel ≤48h
-              </p>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-7" role="tablist" aria-label="Filter stay categories">
-        <button type="button" data-filter-tab="all" onclick="setCategoryFilter('all')"
-          class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer" data-i18n="tabAll">
-          All Stays
-        </button>
-        <button type="button" data-filter-tab="chalets" onclick="setCategoryFilter('chalets')"
-          class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer" data-i18n="tabChalets">
-          Private Chalets (2–3 Pax)
-        </button>
-        <button type="button" data-filter-tab="bungalows" onclick="setCategoryFilter('bungalows')"
-          class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer" data-i18n="tabBungalows">
-          Family Bungalows (4–6 Pax)
-        </button>
-        <button type="button" data-filter-tab="longhouse" onclick="setCategoryFilter('longhouse')"
-          class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer" data-i18n="tabLonghouse">
-          Rungus Longhouse
-        </button>
-      </div>
-
-      <!-- Units Grid -->
-      <div id="unitsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        <!-- Populated dynamically via JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- OPTIONAL KUDAT EXPERIENCE ADD-ONS                                     -->
-  <!-- ===================================================================== -->
-  <section id="addons" class="py-12 sm:py-16 bg-sand">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-seaglass mb-1.5" data-i18n="addonsEyebrow">
-            Curated Northern Sabah Adventures
-          </span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-navy" data-i18n="addonsTitle">
-            Optional Kudat Experience Add-Ons
-          </h2>
-          <p class="text-sm text-navySoft mt-1" data-i18n="addonsSubtitle">
-            Toggle experiences to include directly in your booking summary—guided locally around Simpang Mengayau &amp; Kudat.
-          </p>
-        </div>
-        <button type="button" onclick="openBookingDrawer()"
-          class="self-start sm:self-auto inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracottaDark underline cursor-pointer" data-i18n="reviewInDrawer">
-          Review selected add-ons in booking drawer →
-        </button>
-      </div>
-
-      <div id="addonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Populated dynamically via JavaScript -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- ECO-LODGE FACILITIES, HOUSE RULES & DUAL NAVIGATION (GOOGLE + WAZE)   -->
-  <!-- ===================================================================== -->
-  <section id="facilities" class="py-12 sm:py-16 bg-sandDeep/50 border-t border-navy/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-
-      <!-- Facilities Grid -->
-      <div>
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta mb-1.5" data-i18n="facEyebrow">
-          Coastal Comforts &amp; Sustainability
-        </span>
-        <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-navy mb-6" data-i18n="facTitle">
-          Eco-Lodge Facilities
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- 1. 5-Min Walk to Beach -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-seaglassLight text-seaglass flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M2 18c2.5 0 3.5-2 6-2s3.5 2 6 2 3.5-2 6-2" />
-                <path d="M17 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac1Title">5-Min Walk to Beach</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac1Desc">Easy sandy path to coastal coves and golden sunset viewpoints.</p>
-            </div>
-          </div>
-
-          <!-- 2. On-Site Sunset Café & Bar -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-                <line x1="6" y1="2" x2="6" y2="4" />
-                <line x1="10" y1="2" x2="10" y2="4" />
-                <line x1="14" y1="2" x2="14" y2="4" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac2Title">On-Site Sunset Café &amp; Bar</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac2Desc">Fresh local brew, island bites, and chilled evening drinks by the breeze.</p>
-            </div>
-          </div>
-
-          <!-- 3. Complimentary Breakfast -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-seaglassLight text-seaglass flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2v4" />
-                <path d="m4.93 10.93 2.83 2.83" />
-                <path d="M2 18h2" />
-                <path d="M20 18h2" />
-                <path d="m19.07 10.93-2.83 2.83" />
-                <path d="M22 22H2" />
-                <path d="m8 22 4-7 4 7" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac3Title">Complimentary Breakfast</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac3Desc">Included daily for every chalet, villa, and longhouse guest.</p>
-            </div>
-          </div>
-
-          <!-- 4. Snorkeling & Surf Gear Rental -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                <line x1="9" y1="9" x2="9.01" y2="9" />
-                <line x1="15" y1="9" x2="15.01" y2="9" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac4Title">Snorkeling &amp; Surf Gear Rental</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac4Desc">Masks, fins, and coastal boards ready for reef and surf days.</p>
-            </div>
-          </div>
-
-          <!-- 5. Free Private Parking -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-seaglassLight text-seaglass flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="4" />
-                <path d="M9 17V7h4a3 3 0 0 1 0 6H9" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac5Title">Free Private Parking</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac5Desc">Convenient on-site parking space for self-drive cars and vans.</p>
-            </div>
-          </div>
-
-          <!-- 6. Eco-Friendly Solar & Rainwater System -->
-          <div class="bg-sandCard p-5 rounded-2xl border border-navy/10 flex items-start gap-3.5 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="font-semibold text-sm sm:text-base text-navy" data-i18n="fac6Title">Eco-Friendly Solar &amp; Rainwater System</h3>
-              <p class="text-xs sm:text-sm text-navySoft mt-0.5" data-i18n="fac6Desc">Thoughtful low-impact utilities preserving Kudat’s coastal ecosystem.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- House Rules, Kudat Drive Advisory & Dual Map Navigation -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- House Rules & Travel Tips Card -->
-        <div class="lg:col-span-7 bg-sandCard rounded-3xl p-6 sm:p-8 border border-navy/10 shadow-sm flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-terracotta mb-1" data-i18n="rulesEyebrow">
-              Good to Know Before You Arrive
-            </span>
-            <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-navy mb-5" data-i18n="rulesTitle">
-              House Rules &amp; Kudat Travel Tips
-            </h3>
-
-            <div class="space-y-4 text-sm text-navySoft leading-relaxed">
-              <!-- Check-in / Check-out / RM 100 Deposit -->
-              <div class="p-4 rounded-2xl bg-sand border border-navy/10">
-                <p class="font-semibold text-navy mb-1" data-i18n="ruleHoursTitle">Check-In, Check-Out &amp; Security Deposit</p>
-                <p data-i18n="ruleHoursText">
-                  Check-In is from <strong>2:00 PM</strong> and Check-Out is until <strong>11:00 AM</strong>. A <strong>RM 100 Refundable Security Deposit</strong> applies to each stay and is returned at check-out once the unit is inspected in good order.
-                </p>
-              </div>
-
-              <!-- ~3 Hours Drive from Kota Kinabalu -->
-              <div class="p-4 rounded-2xl bg-sand border border-navy/10">
-                <p class="font-semibold text-navy mb-1" data-i18n="ruleDriveTitle">Drive Time Advisory (~3 Hours from Kota Kinabalu)</p>
-                <p data-i18n="ruleDriveText">
-                  Plan roughly a <strong>3-hour scenic drive north</strong> from Kota Kinabalu City via Kota Belud and Kudat. The road is <strong>paved right up to Kampung Bavanggazo</strong> and is <strong>sedan-friendly</strong>—we recommend arriving before dusk for easy coastal navigation.
-                </p>
-              </div>
-
-              <!-- Eco-Retreat Nature Note -->
-              <div class="p-4 rounded-2xl bg-sand border border-navy/10">
-                <p class="font-semibold text-navy mb-1" data-i18n="ruleEcoTitle">Eco-Retreat Note (Coastal Nature &amp; Reef Care)</p>
-                <p data-i18n="ruleEcoText">
-                  Nestled within lush coastal greenery near the tip of Borneo, natural wildlife and tropical breezes are part of daily life. Please pack <strong>reef-safe sunscreen</strong> to protect local corals and <strong>mosquito repellent</strong> for golden-hour beach walks.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Location & Dual Navigation Card (Google Maps + Waze) -->
-        <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-6 sm:p-8 shadow-coastal flex flex-col justify-between">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-200 mb-1" data-i18n="navCardEyebrow">
-              Northern Sabah Coordinates
-            </span>
-            <h3 class="font-editorial text-xl sm:text-2xl font-semibold mb-2" data-i18n="navCardTitle">
-              Kampung Bavanggazo, Simpang Mengayau
-            </h3>
-            <p class="text-xs sm:text-sm text-sand/85 leading-relaxed mb-5">
-              89050 Kudat, Sabah, Malaysia · WhatsApp: <strong>+60 11-3150 2826</strong>
-            </p>
-
-            <!-- Scenic Preview Card inside Location Box -->
-            <div class="relative rounded-2xl overflow-hidden h-44 mb-6 border border-white/15">
-              <img
-                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85"
-                alt="Tip of Borneo sunset and clear snorkeling waters in Kudat"
-                onerror="this.onerror=null;this.src='https://placehold.co/1000x600/2E7D7B/FFFFFF?text=Simpang+Mengayau+Kudat';"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/20 to-transparent flex items-end p-3.5">
-                <span class="text-xs font-medium text-sand" data-i18n="mapCaption">
-                  Simpang Mengayau · Kudat, Sabah
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dual Navigation Buttons: Google Maps + Waze -->
-          <div class="space-y-3">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Tampat+Do+Aman+Kampung+Bavanggazo+Simpang+Mengayau+Kudat+Sabah"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow transition">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <span data-i18n="openGoogleMaps">Open in Google Maps</span>
-            </a>
-
-            <a
-              href="https://waze.com/ul?q=Tampat%20Do%20Aman%20Kampung%20Bavanggazo%20Simpang%20Mengayau%20Kudat&navigate=yes"
-              target="_blank" rel="noopener noreferrer"
-              class="w-full flex items-center justify-center gap-2 bg-seaglass hover:bg-seaglass/90 text-white font-semibold text-sm py-3.5 px-4 rounded-xl shadow transition">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="10" />
-                <polygon points="10 8 16 12 10 16 10 8" />
-              </svg>
-              <span data-i18n="openWaze">Open in Waze</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- FOOTER ATTRIBUTION                                                    -->
-  <!-- ===================================================================== -->
-  <footer class="bg-sand border-t border-navy/10 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-navySoft">
-      <div>
-        <span class="font-editorial font-semibold text-navy">Tampat Do Aman</span> · Kampung Bavanggazo, Simpang Mengayau, 89050 Kudat, Sabah
-      </div>
-      <div class="font-medium text-navy">
-        Interactive Web Demo crafted by @_HSTUDIO24
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- UNIT DETAILS MODAL                                                    -->
-  <!-- ===================================================================== -->
-  <div id="unitModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-xs" onclick="closeUnitModal(event)">
-    <div class="bg-sandCard rounded-3xl max-w-2xl w-full overflow-hidden shadow-floating border border-navy/10 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
-      <div class="relative h-56 sm:h-64 shrink-0 bg-navy">
-        <img id="unitModalImg" src="" alt="" class="w-full h-full object-cover" />
-        <button type="button" onclick="closeUnitModal()" aria-label="Close unit details"
-          class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-sand/95 text-navy flex items-center justify-center font-bold shadow cursor-pointer hover:bg-white">
-          ✕
-        </button>
-        <div id="unitModalBadge" class="absolute bottom-3.5 left-3.5 bg-seaglass text-white text-xs font-semibold px-3 py-1 rounded-full shadow"></div>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h3 id="unitModalTitle" class="font-editorial text-2xl font-semibold text-navy"></h3>
-            <p id="unitModalBed" class="text-xs sm:text-sm font-medium text-seaglass mt-0.5"></p>
-          </div>
-          <div class="text-right">
-            <div id="unitModalPrice" class="text-xl font-bold text-terracotta"></div>
-            <div id="unitModalTierNote" class="text-[11px] text-navySoft"></div>
-          </div>
-        </div>
-
-        <p id="unitModalDesc" class="text-sm text-navySoft leading-relaxed"></p>
-
-        <div id="unitModalPills" class="flex flex-wrap gap-2"></div>
-
-        <div class="bg-sand rounded-2xl p-4 border border-navy/10 text-xs text-navySoft space-y-1">
-          <p class="font-semibold text-navy" data-i18n="modalIncludedTitle">Included with Every Stay:</p>
-          <p data-i18n="modalIncludedBody">Complimentary breakfast · Check-In 2:00 PM · Check-Out 11:00 AM · RM 100 Refundable Security Deposit returned at checkout · 100% full stay payment locks dates.</p>
-        </div>
-
-        <div class="pt-2 flex flex-col sm:flex-row gap-3">
-          <button type="button" id="unitModalSelectBtn"
-            class="flex-1 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm py-3.5 px-5 rounded-xl shadow transition cursor-pointer" data-i18n="selectStayBtn">
-            Select Stay
-          </button>
-          <button type="button" onclick="closeUnitModal()"
-            class="px-5 py-3.5 rounded-xl border border-navy/15 text-sm font-semibold text-navy hover:bg-sandDeep transition cursor-pointer" data-i18n="closeBtn">
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 2-STEP BOOKING DRAWER (SLIDE-OVER)                                    -->
-  <!-- ===================================================================== -->
-  <div id="bookingDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-navy/55 backdrop-blur-xs panel-backdrop" onclick="closeBookingDrawer()">
-    <aside id="bookingDrawerPanel"
-      class="drawer-panel ml-auto h-full w-full max-w-lg bg-sand text-navy shadow-floating flex flex-col translate-x-full"
-      onclick="event.stopPropagation()">
-
-      <!-- Drawer Header -->
-      <div class="px-5 py-4 bg-sandCard border-b border-navy/10 flex items-center justify-between gap-3 shrink-0">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta" data-i18n="drawerEyebrow">
-            Direct Coastal Booking
-          </span>
-          <h2 id="drawerStepHeading" class="font-editorial text-xl font-semibold text-navy">
-            Step 1 · Stay &amp; Guest Details
-          </h2>
-        </div>
-        <button type="button" onclick="closeBookingDrawer()" aria-label="Close booking drawer"
-          class="w-9 h-9 rounded-full bg-sandDeep hover:bg-navy/10 text-navy flex items-center justify-center font-bold cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <!-- Saved Booking Voucher Recovery Pill (localStorage) -->
-      <div id="savedVoucherPillContainer" class="hidden px-5 pt-3 shrink-0">
-        <button type="button" onclick="openSavedVoucherModal()"
-          class="w-full flex items-center justify-between gap-2 bg-seaglassLight hover:bg-seaglass/20 border border-seaglass/35 text-navy px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
-          <span class="flex items-center gap-2 truncate">
-            <span class="w-2 h-2 rounded-full bg-seaglass shrink-0"></span>
-            <span id="savedVoucherPillLabel" class="truncate">Saved Voucher · View</span>
-          </span>
-          <span class="text-seaglass font-bold shrink-0">→</span>
-        </button>
-      </div>
-
-      <!-- Step Indicator Bar -->
-      <div class="px-5 pt-3.5 pb-2 shrink-0">
-        <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-          <div id="stepTab1" class="py-2 px-3 rounded-xl text-center border transition">
-            1. <span data-i18n="step1Short">Stay &amp; Guest</span>
-          </div>
-          <div id="stepTab2" class="py-2 px-3 rounded-xl text-center border transition">
-            2. <span data-i18n="step2Short">100% Payment &amp; Slip</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scrollable Drawer Body -->
-      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
-
-        <!-- ==================== STEP 1 FORM ==================== -->
-        <div id="drawerStep1" class="space-y-4">
-          <!-- Unit Selector -->
-          <div>
-            <label for="drawerUnitSelect" class="block text-xs font-bold uppercase tracking-wider text-navySoft mb-1.5" data-i18n="chooseUnitLabel">
-              Selected Chalet / Unit
-            </label>
-            <select id="drawerUnitSelect" onchange="onDrawerUnitChange()"
-              class="w-full bg-sandCard border border-navy/15 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-navy focus:outline-none focus:border-terracotta">
-            </select>
-          </div>
-
-          <!-- Rate Tier Selector inside Step 1 -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-navySoft mb-1.5" data-i18n="rateTierLabel">
-              Rate Tier (100% Full Payment)
-            </label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" id="drawerTierSaver" onclick="setRateTier('saver')"
-                class="p-2.5 rounded-xl border text-left transition cursor-pointer">
-                <div class="text-xs font-bold" data-i18n="saverTitle">Direct Saver Rate</div>
-                <div class="text-[11px] opacity-80" data-i18n="saverShortSub">Best price · 100% upfront</div>
-              </button>
-              <button type="button" id="drawerTierFlex" onclick="setRateTier('flex')"
-                class="p-2.5 rounded-xl border text-left transition cursor-pointer">
-                <div class="text-xs font-bold" data-i18n="flexTitle">Instant Priority / Flexible</div>
-                <div class="text-[11px] opacity-80" data-i18n="flexShortSub">+15% · Free change ≤48h</div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Check-In & Check-Out Dates + Nights Badge -->
-          <div class="bg-sandCard rounded-2xl p-4 border border-navy/10 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-navySoft" data-i18n="stayDatesLabel">
-                Stay Dates
-              </span>
-              <span id="calculatedNightsBadge" class="text-xs font-bold bg-terracotta/15 text-terracotta px-2.5 py-0.5 rounded-full">
-                1 Night
-              </span>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="drawerCheckIn" class="block text-[11px] font-semibold text-navySoft mb-1" data-i18n="searchCheckIn">
-                  Check-In Date
-                </label>
-                <input id="drawerCheckIn" type="date" onchange="enforceMinCheckOutAndRecalc()"
-                  class="w-full bg-sand border border-navy/15 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-navy focus:outline-none focus:border-terracotta" />
-              </div>
-              <div>
-                <label for="drawerCheckOut" class="block text-[11px] font-semibold text-navySoft mb-1" data-i18n="searchCheckOut">
-                  Check-Out Date
-                </label>
-                <input id="drawerCheckOut" type="date" onchange="enforceMinCheckOutAndRecalc()"
-                  class="w-full bg-sand border border-navy/15 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-navy focus:outline-none focus:border-terracotta" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Adults & Children Counters -->
-          <div class="bg-sandCard rounded-2xl p-4 border border-navy/10 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-navySoft" data-i18n="guestsLabel">
-                Guests
-              </span>
-              <span id="unitCapacityHint" class="text-[11px] font-semibold text-seaglass"></span>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <!-- Adults Counter -->
-              <div class="flex items-center justify-between bg-sand rounded-xl px-3 py-2 border border-navy/10">
-                <span class="text-xs font-semibold" data-i18n="searchAdults">Adults</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustGuests('adults', -1)"
-                    class="w-7 h-7 rounded-lg bg-sandDeep hover:bg-navy/15 font-bold text-sm cursor-pointer">−</button>
-                  <span id="drawerAdultsCount" class="text-sm font-bold w-4 text-center">2</span>
-                  <button type="button" onclick="adjustGuests('adults', 1)"
-                    class="w-7 h-7 rounded-lg bg-sandDeep hover:bg-navy/15 font-bold text-sm cursor-pointer">+</button>
-                </div>
-              </div>
-
-              <!-- Children Counter -->
-              <div class="flex items-center justify-between bg-sand rounded-xl px-3 py-2 border border-navy/10">
-                <span class="text-xs font-semibold" data-i18n="searchChildren">Children</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="adjustGuests('children', -1)"
-                    class="w-7 h-7 rounded-lg bg-sandDeep hover:bg-navy/15 font-bold text-sm cursor-pointer">−</button>
-                  <span id="drawerChildrenCount" class="text-sm font-bold w-4 text-center">0</span>
-                  <button type="button" onclick="adjustGuests('children', 1)"
-                    class="w-7 h-7 rounded-lg bg-sandDeep hover:bg-navy/15 font-bold text-sm cursor-pointer">+</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Capacity Warning -->
-            <div id="capacityWarning" class="hidden text-xs font-semibold text-terracotta bg-terracotta/10 border border-terracotta/30 rounded-xl p-2.5">
-            </div>
-          </div>
-
-          <!-- Optional Kudat Experience Add-Ons in Drawer -->
-          <div class="bg-sandCard rounded-2xl p-4 border border-navy/10 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-navySoft" data-i18n="drawerAddonsTitle">
-                Optional Kudat Add-Ons
-              </span>
-              <span class="text-[11px] text-navySoft" id="addonPaxNote"></span>
-            </div>
-            <div id="drawerAddonsList" class="space-y-2">
-              <!-- Populated via JS -->
-            </div>
-          </div>
-
-          <!-- Guest Contact & Arrival Details -->
-          <div class="bg-sandCard rounded-2xl p-4 border border-navy/10 space-y-3">
-            <span class="block text-xs font-bold uppercase tracking-wider text-navySoft" data-i18n="guestInfoHeading">
-              Guest &amp; Arrival Information
-            </span>
-
-            <div>
-              <label for="guestFullName" class="block text-xs font-semibold text-navy mb-1">
-                <span data-i18n="guestNameLabel">Guest Full Name</span> <span class="text-terracotta">*</span>
-              </label>
-              <input id="guestFullName" type="text" required placeholder="e.g. Aisyah Rahman"
-                class="w-full bg-sand border border-navy/15 rounded-xl px-3.5 py-2 text-sm text-navy focus:outline-none focus:border-terracotta" />
-            </div>
-
-            <div>
-              <label for="guestWhatsapp" class="block text-xs font-semibold text-navy mb-1">
-                <span data-i18n="guestWhatsappLabel">WhatsApp Number</span> <span class="text-terracotta">*</span>
-              </label>
-              <input id="guestWhatsapp" type="tel" required placeholder="+60 12-345 6789"
-                class="w-full bg-sand border border-navy/15 rounded-xl px-3.5 py-2 text-sm text-navy focus:outline-none focus:border-terracotta" />
-            </div>
-
-            <div>
-              <label for="guestArrivalTime" class="block text-xs font-semibold text-navy mb-1" data-i18n="arrivalTimeLabel">
-                Estimated Arrival Time
-              </label>
-              <input id="guestArrivalTime" type="text" placeholder="e.g. 3:30 PM (Driving from KK)"
-                class="w-full bg-sand border border-navy/15 rounded-xl px-3.5 py-2 text-sm text-navy focus:outline-none focus:border-terracotta" />
-            </div>
-
-            <div>
-              <label for="guestSpecialRequests" class="block text-xs font-semibold text-navy mb-1" data-i18n="specialRequestsLabel">
-                Special Requests
-              </label>
-              <textarea id="guestSpecialRequests" rows="2" placeholder="Vegetarian breakfast, snorkeling sizes, KK transfer details..."
-                class="w-full bg-sand border border-navy/15 rounded-xl px-3.5 py-2 text-sm text-navy focus:outline-none focus:border-terracotta"></textarea>
-            </div>
-          </div>
-
-          <!-- Itemized Pricing Breakdown -->
-          <div id="priceBreakdownBox" class="bg-sandCard rounded-2xl p-4 border border-navy/10 space-y-2 text-xs sm:text-sm">
-            <!-- Populated dynamically via JS -->
-          </div>
-
-          <div id="step1ValidationMsg" class="hidden text-xs font-semibold text-terracotta bg-terracotta/10 border border-terracotta/30 rounded-xl p-3"></div>
-        </div>
-
-        <!-- ==================== STEP 2 PAYMENT & SLIP ==================== -->
-        <div id="drawerStep2" class="hidden space-y-4">
-          <!-- Booking Mode Rule Notice Banner -->
-          <div id="bookingModeNotice" class="rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed">
-            <!-- Populated dynamically based on BOOKING_MODE ('INSTANT_100' vs 'HOLD_2HR') -->
-          </div>
-
-          <!-- 100% Full Payment Notice (No Partial 50% Deposit) -->
-          <div class="bg-amber-50 border border-amber-300 text-navy rounded-2xl p-3.5 text-xs font-medium leading-relaxed" data-i18n="fullPaymentRuleNotice">
-            <strong>100% Full Stay Payment Required:</strong> 100% full stay payment is required to confirm &amp; lock your chalet dates (no partial deposits). The RM 100 Refundable Security Deposit is itemized separately and returned at check-out.
-          </div>
-
-          <!-- Styled DuitNow QR / Bank Transfer Card -->
-          <div class="bg-sandCard rounded-2xl p-4 border border-navy/15 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-navy/10 pb-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-seaglass">DuitNow QR / Bank Transfer</span>
-                <h3 class="font-editorial text-lg font-semibold text-navy">Tampat Do Aman</h3>
-              </div>
-              <span class="bg-navy text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">MAYBANK · SABAH</span>
-            </div>
-
-            <!-- Visual DuitNow QR Box (Inline SVG) -->
-            <div class="flex flex-col sm:flex-row items-center gap-4 bg-sand p-3.5 rounded-xl border border-navy/10">
-              <div class="w-28 h-28 bg-white p-2 rounded-xl border border-navy/15 shrink-0 flex items-center justify-center">
-                <svg class="w-full h-full text-navy" viewBox="0 0 100 100" fill="currentColor" aria-label="DuitNow QR code placeholder">
-                  <rect x="6" y="6" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
-                  <rect x="14" y="14" width="10" height="10" rx="1.5"/>
-                  <rect x="68" y="6" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
-                  <rect x="76" y="14" width="10" height="10" rx="1.5"/>
-                  <rect x="6" y="68" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
-                  <rect x="14" y="76" width="10" height="10" rx="1.5"/>
-                  <rect x="40" y="10" width="8" height="8"/>
-                  <rect x="52" y="18" width="8" height="8"/>
-                  <rect x="40" y="28" width="14" height="8"/>
-                  <rect x="10" y="42" width="10" height="8"/>
-                  <rect x="26" y="42" width="14" height="8"/>
-                  <rect x="46" y="44" width="10" height="10"/>
-                  <rect x="64" y="40" width="12" height="8"/>
-                  <rect x="82" y="46" width="10" height="8"/>
-                  <rect x="42" y="60" width="8" height="14"/>
-                  <rect x="58" y="62" width="14" height="8"/>
-                  <rect x="78" y="64" width="14" height="10"/>
-                  <rect x="44" y="80" width="16" height="10"/>
-                  <rect x="68" y="80" width="10" height="12"/>
-                  <rect x="84" y="78" width="8" height="14"/>
-                </svg>
-              </div>
-              <div class="text-center sm:text-left space-y-1.5 flex-1 min-w-0">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-navySoft" data-i18n="accountHolderLabel">
-                  Account Name
-                </p>
-                <p class="text-sm font-bold text-navy truncate">Tampat Do Aman Enterprise</p>
-                <p class="text-[11px] font-bold uppercase tracking-wider text-navySoft pt-1" data-i18n="accountNumberLabel">
-                  Account / DuitNow ID
-                </p>
-                <div class="flex items-center justify-center sm:justify-start gap-2">
-                  <span id="bankAccountNumber" class="font-mono text-sm font-bold text-terracotta">[Demo account number]</span>
-                  <button type="button" onclick="copyBankAccount()"
-                    class="text-xs font-semibold bg-sandDeep hover:bg-navy/10 text-navy px-2.5 py-1 rounded-lg border border-navy/15 transition cursor-pointer">
-                    <span id="copyAcctBtnText" data-i18n="copyAcctBtn">Copy Account</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Total Payable Highlight -->
-            <div class="flex items-center justify-between bg-seaglassLight/70 px-4 py-3 rounded-xl border border-seaglass/25">
-              <div>
-                <div class="text-xs font-semibold text-navy" data-i18n="totalTransferLabel">Total Transfer Amount (100% + Deposit)</div>
-                <div class="text-[11px] text-navySoft" id="step2TotalSub"></div>
-              </div>
-              <div id="step2TotalAmount" class="text-lg sm:text-xl font-bold text-navy">RM 0</div>
-            </div>
-
-            <!-- Payment Slip Screenshot Upload -->
-            <div>
-              <label for="paymentSlipInput" class="block text-xs font-bold uppercase tracking-wider text-navySoft mb-1.5">
-                <span data-i18n="uploadSlipLabel">Upload Payment Slip Screenshot</span> <span class="text-terracotta">*</span>
-              </label>
-              <label for="paymentSlipInput"
-                class="flex flex-col items-center justify-center border-2 border-dashed border-navy/20 hover:border-terracotta rounded-2xl p-4 bg-sand cursor-pointer transition text-center">
-                <svg class="w-7 h-7 text-terracotta mb-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="17 8 12 3 7 8" />
-                  <line x1="12" y1="3" x2="12" y2="15" />
-                </svg>
-                <span id="slipFileNameLabel" class="text-xs font-semibold text-navy" data-i18n="chooseSlipPrompt">
-                  Tap to attach transfer receipt (JPG, PNG, WEBP)
-                </span>
-                <input id="paymentSlipInput" type="file" accept="image/*" onchange="handleSlipUpload(event)" class="sr-only" />
-              </label>
-
-              <!-- Live Slip Preview -->
-              <div id="slipPreviewBox" class="hidden mt-3 bg-sand p-2.5 rounded-xl border border-navy/10">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[11px] font-bold text-seaglass uppercase" data-i18n="slipAttachedTag">Receipt Preview Attached</span>
-                  <button type="button" onclick="clearSlipUpload()" class="text-xs font-semibold text-terracotta hover:underline cursor-pointer" data-i18n="removeSlipBtn">
-                    Remove
-                  </button>
-                </div>
-                <img id="slipPreviewImg" src="" alt="Uploaded payment receipt preview" class="w-full max-h-44 object-contain rounded-lg bg-white" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Generate Demo Booking Voucher Button -->
-          <div>
-            <button type="button" id="generateVoucherBtn" onclick="generateOfficialVoucher()" disabled
-              class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm shadow transition flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed bg-terracotta hover:bg-terracottaDark text-white cursor-pointer">
-              <span data-i18n="generateVoucherBtn">Generate Demo Booking Voucher</span>
-            </button>
-
-            <!-- Availability Check WhatsApp Line Directly Below Button -->
-            <p class="text-center text-xs text-navySoft mt-3 leading-relaxed">
-              <span data-i18n="doubleCheckPrefix">Want to double-check chalet availability before transferring?</span>
-              <a href="https://wa.me/601131502826?text=Hi%20Tampat%20Do%20Aman%2C%20I%27d%20like%20to%20double-check%20chalet%20availability%20in%20Kudat."
-                target="_blank" rel="noopener noreferrer"
-                class="font-semibold text-seaglass underline hover:text-navy ml-1" data-i18n="chatWhatsappLink">
-                Chat with us on WhatsApp
-              </a>
-            </p>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Sticky Drawer Footer Navigation -->
-      <div id="drawerFooter" class="px-5 py-3.5 bg-sandCard border-t border-navy/10 flex items-center justify-between gap-3 shrink-0">
-        <button type="button" id="drawerBackBtn" onclick="goToDrawerStep(1)"
-          class="hidden px-4 py-2.5 rounded-xl border border-navy/15 text-xs sm:text-sm font-semibold text-navy hover:bg-sandDeep transition cursor-pointer" data-i18n="backStepBtn">
-          ← Back
-        </button>
-
-        <div class="ml-auto flex items-center gap-3">
-          <div class="text-right">
-            <div class="text-[10px] uppercase font-bold text-navySoft" data-i18n="totalLabel">Total</div>
-            <div id="footerTotalDisplay" class="text-sm sm:text-base font-bold text-navy">RM 0</div>
-          </div>
-          <button type="button" id="drawerNextBtn" onclick="proceedToStep2()"
-            class="bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow transition cursor-pointer" data-i18n="continuePaymentBtn">
-            Continue to Payment →
-          </button>
-        </div>
-      </div>
-
-    </aside>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- DEMO BOOKING E-VOUCHER MODAL                                      -->
-  <!-- ===================================================================== -->
-  <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-navy/65 backdrop-blur-xs overflow-y-auto" onclick="closeVoucherModal(event)">
-    <div class="bg-sandCard rounded-3xl max-w-xl w-full shadow-floating border border-navy/15 overflow-hidden my-auto" onclick="event.stopPropagation()">
-
-      <!-- Voucher Top Banner -->
-      <div class="bg-navy text-white px-6 py-5 flex items-start justify-between gap-4">
-        <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-200" data-i18n="voucherEyebrow">
-            Demo Booking E-Voucher
-          </span>
-          <h3 class="font-editorial text-2xl font-semibold mt-0.5">Tampat Do Aman</h3>
-          <p class="text-xs text-sand/80 mt-0.5">Kampung Bavanggazo, Simpang Mengayau, 89050 Kudat, Sabah</p>
-        </div>
-        <button type="button" onclick="closeVoucherModal()" aria-label="Close voucher modal"
-          class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold text-sm cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <!-- Voucher Details Body -->
-      <div id="voucherContent" class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Voucher Action Buttons -->
-      <div class="px-5 sm:px-6 pb-6 pt-2 space-y-3 border-t border-navy/10 bg-sand/60">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Save Voucher (PNG Download via HTML5 Canvas) -->
-          <button type="button" onclick="downloadVoucherPNG()"
-            class="flex items-center justify-center gap-2 bg-navy hover:bg-navy/90 text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span data-i18n="saveVoucherPngBtn">Save Voucher (PNG)</span>
-          </button>
-
-          <!-- Share Voucher -->
-          <button type="button" onclick="shareVoucher()"
-            class="flex items-center justify-center gap-2 bg-seaglass hover:bg-seaglass/90 text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="18" cy="5" r="3" />
-              <circle cx="6" cy="12" r="3" />
-              <circle cx="18" cy="19" r="3" />
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-            </svg>
-            <span data-i18n="shareVoucherBtn">Share Voucher</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Send Booking to WhatsApp (+60 11-3150 2826) -->
-          <a id="voucherWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
-            class="flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-white font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl shadow transition text-center">
-            <span data-i18n="sendWhatsappBtn">Send Booking to WhatsApp</span>
-          </a>
-
-          <!-- Copy Booking Summary (IG Browser Backup) -->
-          <button type="button" onclick="copyBookingSummary()"
-            class="flex items-center justify-center gap-2 bg-sandCard hover:bg-sandDeep text-navy border border-navy/20 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition cursor-pointer">
-            <span id="copySummaryBtnText" data-i18n="copySummaryBtn">Copy Booking Summary</span>
-          </button>
-        </div>
-
-        <!-- Waze & Google Maps Arrival Links -->
-        <div class="pt-1 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-seaglass">
-          <a href="https://waze.com/ul?q=Tampat%20Do%20Aman%20Kampung%20Bavanggazo%20Simpang%20Mengayau%20Kudat&navigate=yes"
-            target="_blank" rel="noopener noreferrer" class="underline hover:text-navy" data-i18n="openWaze">
-            Open in Waze
-          </a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Tampat+Do+Aman+Kampung+Bavanggazo+Simpang+Mengayau+Kudat+Sabah"
-            target="_blank" rel="noopener noreferrer" class="underline hover:text-navy" data-i18n="openGoogleMaps">
-            Open in Google Maps
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Non-blocking Toast Feedback Banner -->
-  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-floating border border-white/15">
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION JAVASCRIPT                                                -->
-  <!-- ===================================================================== -->
-  <script>
-    /**
-     * TOP-LEVEL BOOKING MODE FLAG:
-     * - 'INSTANT_100': Guests transfer 100% full stay payment immediately and upload
-     *   their payment slip to lock dates right away.
-     * - 'HOLD_2HR': Guests send their booking ticket to WhatsApp first and must
-     *   transfer 100% within 2 hours before dates are released to other guests.
-     */
-    const BOOKING_MODE = 'INSTANT_100';
-
-    // Core constants
-    const WHATSAPP_NUMBER_INTL = '601131502826';
-    const REFUNDABLE_DEPOSIT_RM = 100;
-    const FLEX_RATE_MULTIPLIER = 1.15;
-
-    // LocalStorage keys
-    const STORAGE_KEY_VOUCHER = 'tampat_do_aman_saved_voucher_v1';
-    const STORAGE_KEY_GUEST = 'tampat_do_aman_guest_info_v1';
-
-    // =====================================================================
-    // ALWAYS-SCROLL-TO-TOP ENFORCEMENT
-    // =====================================================================
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-
-    function forceScrollTop() {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    }
-
-    window.addEventListener('load', forceScrollTop);
-    window.addEventListener('pageshow', forceScrollTop);
-
-    // =====================================================================
-    // CATALOG DATA: 4 COASTAL UNITS & 4 KUDAT EXPERIENCE ADD-ONS
-    // =====================================================================
-    const STAYS_DATA = [
-      {
-        id: 'rungus-longhouse',
-        category: 'longhouse',
-        maxPax: 2,
-        baseRate: 150,
-        image: 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=85',
-        badge: { en: 'Rungus Heritage', bm: 'Warisan Rungus', zh: '龙古斯传统长屋' },
-        name: {
-          en: 'Rungus Longhouse Private Room',
-          bm: 'Bilik Persendirian Rumah Panjang Rungus',
-          zh: '龙古斯长屋双人雅居'
-        },
-        idealText: {
-          en: 'Ideal for 2 Pax',
-          bm: 'Sesuai untuk 2 Pax',
-          zh: '适合 2 位宾客'
-        },
-        bedText: {
-          en: '1 Queen Bed or 2 Singles',
-          bm: '1 Katil Queen atau 2 Katil Single',
-          zh: '1 张大床或 2 张单人床'
-        },
-        description: {
-          en: 'Traditional Borneo timber architecture with warm wood grain, verandah hammock access for lazy coastal afternoons, and complimentary morning breakfast.',
-          bm: 'Seni bina kayu tradisional Borneo dengan kemasan kayu hangat, akses buaian beranda untuk bersantai petang, dan sarapan pagi percuma.',
-          zh: '传统婆罗洲木构建筑，温润原木质感与走廊吊床，畅享午后海风与免费营养早餐。'
-        },
-        pills: [
-          { en: 'Breakfast Included', bm: 'Termasuk Sarapan', zh: '含早餐' },
-          { en: 'Verandah Hammock', bm: 'Buaian Beranda', zh: '走廊吊床' },
-          { en: 'Beach Access', bm: 'Akses Pantai', zh: '近海滩' }
-        ]
-      },
-      {
-        id: 'garden-timber-chalet',
-        category: 'chalets',
-        maxPax: 3,
-        baseRate: 230,
-        image: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=85',
-        badge: { en: 'Garden Chalet', bm: 'Chalet Taman', zh: '花园木屋小筑' },
-        name: {
-          en: 'Garden Timber Chalet',
-          bm: 'Chalet Kayu Taman',
-          zh: '花园木质小木屋'
-        },
-        idealText: {
-          en: 'Ideal for 2 Pax (up to 3 Pax)',
-          bm: 'Sesuai untuk 2 Pax (sehingga 3 Pax)',
-          zh: '适合 2 人（最多 3 人）'
-        },
-        bedText: {
-          en: '1 King Bed',
-          bm: '1 Katil King',
-          zh: '1 张特大号床'
-        },
-        description: {
-          en: 'Cozy timber chalet surrounded by coastal greenery, equipped with air-conditioning, private en-suite bathroom, garden terrace, and breakfast included.',
-          bm: 'Chalet kayu selesa dikelilingi kehijauan pesisir, dilengkapi penyaman udara, bilik mandi en-suite peribadi, teres taman, dan sarapan percuma.',
-          zh: '环抱海岸绿意的热带木屋，配备空调、独立卫浴、私人庭院露台及免费早餐。'
-        },
-        pills: [
-          { en: 'Breakfast Included', bm: 'Termasuk Sarapan', zh: '含早餐' },
-          { en: 'A/C & Ensuite', bm: 'Penyaman Udara & En-suite', zh: '空调与独立卫浴' },
-          { en: 'Beach Access', bm: 'Akses Pantai', zh: '近海滩' }
-        ]
-      },
-      {
-        id: 'borneo-sunset-villa',
-        category: 'chalets',
-        maxPax: 2,
-        baseRate: 290,
-        image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85',
-        badge: { en: 'Sunset Villa', bm: 'Vila Matahari Terbenam', zh: '落日海风别墅' },
-        name: {
-          en: 'Borneo Sunset Couple Villa',
-          bm: 'Vila Pasangan Sunset Borneo',
-          zh: '婆罗洲落日情侣别墅'
-        },
-        idealText: {
-          en: 'Ideal for 2 Pax',
-          bm: 'Sesuai untuk 2 Pax',
-          zh: '适合 2 位宾客'
-        },
-        bedText: {
-          en: '1 King Canopy Bed',
-          bm: '1 Katil Kanopi King',
-          zh: '1 张特大号帷幔床'
-        },
-        description: {
-          en: 'Romantic coastal retreat featuring a king canopy bed, ocean-breeze private deck, refreshing outdoor rain shower, and complimentary breakfast.',
-          bm: 'Percutian pesisir romantis dengan katil kanopi king, dek peribadi berangin laut, pancuran hujan terbuka, dan sarapan pagi percuma.',
-          zh: '浪漫海岸度假别墅，配有帷幔大床、迎海私人甲板、户外热带雨淋及免费早餐。'
-        },
-        pills: [
-          { en: 'Breakfast Included', bm: 'Termasuk Sarapan', zh: '含早餐' },
-          { en: 'A/C & Ensuite', bm: 'Penyaman Udara & En-suite', zh: '空调与独立卫浴' },
-          { en: 'Beach Access', bm: 'Akses Pantai', zh: '近海滩' }
-        ]
-      },
-      {
-        id: 'family-bungalow',
-        category: 'bungalows',
-        maxPax: 6,
-        baseRate: 420,
-        image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85',
-        badge: { en: 'Family Retreat', bm: 'Banglo Keluarga', zh: '家庭海岸平房' },
-        name: {
-          en: 'Tip of Borneo Family Bungalow',
-          bm: 'Banglo Keluarga Tip of Borneo',
-          zh: '婆罗洲之角家庭别墅'
-        },
-        idealText: {
-          en: 'Ideal for 4–6 Pax',
-          bm: 'Sesuai untuk 4–6 Pax',
-          zh: '适合 4–6 位宾客'
-        },
-        bedText: {
-          en: '2 Queen Beds + 2 Singles',
-          bm: '2 Katil Queen + 2 Katil Single',
-          zh: '2 张双人床 + 2 张单人床'
-        },
-        description: {
-          en: 'Generous family bungalow with a wide living porch for group gatherings, air-conditioning, en-suite bathroom, and complimentary breakfast for all.',
-          bm: 'Banglo keluarga luas dengan anjung santai untuk berkumpul, penyaman udara, bilik mandi en-suite, dan sarapan pagi percuma.',
-          zh: '宽敞家庭平房，附设开阔起居廊道、空调、独立卫浴及全员免费早餐。'
-        },
-        pills: [
-          { en: 'Breakfast Included', bm: 'Termasuk Sarapan', zh: '含早餐' },
-          { en: 'A/C & Ensuite', bm: 'Penyaman Udara & En-suite', zh: '空调与独立卫浴' },
-          { en: 'Beach Access', bm: 'Akses Pantai', zh: '近海滩' }
-        ]
-      }
-    ];
-
-    const ADDONS_DATA = [
-      {
-        id: 'island-hopping',
-        type: 'per_pax',
-        price: 120,
-        name: {
-          en: 'Kudat Island Hopping & Snorkeling Trip',
-          bm: 'Lawatan Pulau Kudat & Snorkeling',
-          zh: '古达跳岛与浮潜之旅'
-        },
-        unitLabel: { en: 'Per Pax', bm: 'Seorang (Pax)', zh: '每位宾客' },
-        desc: {
-          en: 'Explore clear turquoise waters and coral reefs around Kudat’s outer islands.',
-          bm: 'Terokai air jernih dan terumbu karang di sekitar pulau-pulau Kudat.',
-          zh: '探索古达外海清澈碧绿水域与珊瑚礁生态。'
-        }
-      },
-      {
-        id: 'sunset-bbq',
-        type: 'per_pax',
-        price: 55,
-        name: {
-          en: 'Sunset Beachfront Seafood BBQ Dinner',
-          bm: 'Makan Malam BBQ Makanan Laut Tepi Pantai',
-          zh: '海滩落日海鲜烧烤晚餐'
-        },
-        unitLabel: { en: 'Per Pax', bm: 'Seorang (Pax)', zh: '每位宾客' },
-        desc: {
-          en: 'Grilled coastal catches served as the sun dips over Simpang Mengayau.',
-          bm: 'Hasil laut panggang segar ketika matahari terbenam di Simpang Mengayau.',
-          zh: '在丹绒辛邦孟加瑶落日余晖中享用炭烤新鲜海鲜。'
-        }
-      },
-      {
-        id: 'firefly-cruise',
-        type: 'per_pax',
-        price: 45,
-        name: {
-          en: 'Mangrove Firefly River Cruise',
-          bm: 'Pelayaran Sungai Kelip-Kelip Bakau',
-          zh: '红树林萤火虫游船'
-        },
-        unitLabel: { en: 'Per Pax', bm: 'Seorang (Pax)', zh: '每位宾客' },
-        desc: {
-          en: 'Gentle evening river boat ride past twinkling mangroves under Kudat stars.',
-          bm: 'Pelayaran malam yang tenang menyusuri pokok bakau berkilauan kelip-kelip.',
-          zh: '夜幕下泛舟红树林河道，邂逅点点星光般的萤火虫。'
-        }
-      },
-      {
-        id: 'kk-transfer',
-        type: 'per_car',
-        price: 350,
-        name: {
-          en: 'Private Return Transfer from Kota Kinabalu / KKIA',
-          bm: 'Pengangkutan Pergi-Balik Persendirian dari KK / KKIA',
-          zh: '亚庇 / KKIA 私人往返接送'
-        },
-        unitLabel: { en: 'Per Car', bm: 'Setiap Kereta', zh: '每辆车' },
-        desc: {
-          en: 'Direct round-trip vehicle transfer between Kota Kinabalu / KKIA and Tampat Do Aman.',
-          bm: 'Perkhidmatan kenderaan pergi-balik terus antara KK / KKIA dan Tampat Do Aman.',
-          zh: '亚庇市区或机场往返 Tampat Do Aman 专车接送。'
-        }
-      }
-    ];
-
-    // =====================================================================
-    // TRILINGUAL DICTIONARY (EN / BM / 中文)
-    // =====================================================================
-    const I18N = {
-      en: {
-        navStays: 'Chalets & Stays',
-        navAddons: 'Kudat Experiences',
-        navFacilities: 'Facilities & Rules',
-        bookNowBtn: 'Book Stay',
-        heroBadge: 'Tip of Borneo · Kudat Eco-Retreat',
-        heroLocationTag: 'Kampung Bavanggazo, Simpang Mengayau · Sabah',
-        heroTitle: 'Golden horizons & timber calm at the northern tip of Borneo.',
-        heroSubtitle: 'An authentic Rungus-inspired coastal eco-camp steps from Kalampunian’s surf and sunset glow—crafted for slow mornings, sea-glass breezes, and unhurried island nights.',
-        checkInLabel: 'Check-In',
-        checkOutLabel: 'Check-Out',
-        depositShort: 'Refundable Deposit',
-        searchCheckIn: 'Check-In Date',
-        searchCheckOut: 'Check-Out Date',
-        searchAdults: 'Adults',
-        searchChildren: 'Children',
-        checkChaletsBtn: 'Check Chalets',
-        resetFilter: 'Show All Stays',
-        staysEyebrow: 'Coastal Timber Stays',
-        staysTitle: 'Chalets, Villas & Rungus Longhouse',
-        staysSubtitle: 'Every stay includes complimentary morning breakfast. Choose your preferred rate tier below—100% full stay payment locks your dates directly.',
-        rateTierLabel: 'Select Rate Tier (100% Full Payment)',
-        saverTitle: 'Direct Saver Rate',
-        bestPriceTag: 'Best Price',
-        saverDesc: '100% upfront · Non-refundable · 1x free reschedule (7d notice)',
-        saverShortSub: 'Best price · 100% upfront',
-        flexTitle: 'Instant Priority / Flexible',
-        flexDesc: '100% upfront · Priority confirmation · Free change/cancel ≤48h',
-        flexShortSub: '+15% · Free change ≤48h',
-        tabAll: 'All Stays',
-        tabChalets: 'Private Chalets (2–3 Pax)',
-        tabBungalows: 'Family Bungalows (4–6 Pax)',
-        tabLonghouse: 'Rungus Longhouse',
-        viewDetailsBtn: 'View Unit Details',
-        selectStayBtn: 'Select Stay',
-        closeBtn: 'Close',
-        modalIncludedTitle: 'Included with Every Stay:',
-        modalIncludedBody: 'Complimentary breakfast · Check-In 2:00 PM · Check-Out 11:00 AM · RM 100 Refundable Security Deposit returned at checkout · 100% full stay payment locks dates.',
-        addonsEyebrow: 'Curated Northern Sabah Adventures',
-        addonsTitle: 'Optional Kudat Experience Add-Ons',
-        addonsSubtitle: 'Toggle experiences to include directly in your booking summary—guided locally around Simpang Mengayau & Kudat.',
-        reviewInDrawer: 'Review selected add-ons in booking drawer →',
-        addToStayBtn: 'Add to Booking',
-        addedToStayBtn: 'Added ✓',
-        facEyebrow: 'Coastal Comforts & Sustainability',
-        facTitle: 'Eco-Lodge Facilities',
-        fac1Title: '5-Min Walk to Beach',
-        fac1Desc: 'Easy sandy path to coastal coves and golden sunset viewpoints.',
-        fac2Title: 'On-Site Sunset Café & Bar',
-        fac2Desc: 'Fresh local brew, island bites, and chilled evening drinks by the breeze.',
-        fac3Title: 'Complimentary Breakfast',
-        fac3Desc: 'Included daily for every chalet, villa, and longhouse guest.',
-        fac4Title: 'Snorkeling & Surf Gear Rental',
-        fac4Desc: 'Masks, fins, and coastal boards ready for reef and surf days.',
-        fac5Title: 'Free Private Parking',
-        fac5Desc: 'Convenient on-site parking space for self-drive cars and vans.',
-        fac6Title: 'Eco-Friendly Solar & Rainwater System',
-        fac6Desc: 'Thoughtful low-impact utilities preserving Kudat’s coastal ecosystem.',
-        rulesEyebrow: 'Good to Know Before You Arrive',
-        rulesTitle: 'House Rules & Kudat Travel Tips',
-        ruleHoursTitle: 'Check-In, Check-Out & Security Deposit',
-        ruleHoursText: 'Check-In is from <strong>2:00 PM</strong> and Check-Out is until <strong>11:00 AM</strong>. A <strong>RM 100 Refundable Security Deposit</strong> applies to each stay and is returned at check-out once the unit is inspected in good order.',
-        ruleDriveTitle: 'Drive Time Advisory (~3 Hours from Kota Kinabalu)',
-        ruleDriveText: 'Plan roughly a <strong>3-hour scenic drive north</strong> from Kota Kinabalu City via Kota Belud and Kudat. The road is <strong>paved right up to Kampung Bavanggazo</strong> and is <strong>sedan-friendly</strong>—we recommend arriving before dusk for easy coastal navigation.',
-        ruleEcoTitle: 'Eco-Retreat Note (Coastal Nature & Reef Care)',
-        ruleEcoText: 'Nestled within lush coastal greenery near the tip of Borneo, natural wildlife and tropical breezes are part of daily life. Please pack <strong>reef-safe sunscreen</strong> to protect local corals and <strong>mosquito repellent</strong> for golden-hour beach walks.',
-        navCardEyebrow: 'Northern Sabah Coordinates',
-        navCardTitle: 'Kampung Bavanggazo, Simpang Mengayau',
-        mapCaption: 'Simpang Mengayau · Kudat, Sabah',
-        openGoogleMaps: 'Open in Google Maps',
-        openWaze: 'Open in Waze',
-        drawerEyebrow: 'Direct Coastal Booking',
-        step1Heading: 'Step 1 · Stay & Guest Details',
-        step2Heading: 'Step 2 · 100% Payment & Slip',
-        step1Short: 'Stay & Guest',
-        step2Short: '100% Payment & Slip',
-        chooseUnitLabel: 'Selected Chalet / Unit',
-        stayDatesLabel: 'Stay Dates',
-        guestsLabel: 'Guests',
-        drawerAddonsTitle: 'Optional Kudat Add-Ons',
-        guestInfoHeading: 'Guest & Arrival Information',
-        guestNameLabel: 'Guest Full Name',
-        guestWhatsappLabel: 'WhatsApp Number',
-        arrivalTimeLabel: 'Estimated Arrival Time',
-        specialRequestsLabel: 'Special Requests',
-        fullPaymentRuleNotice: '<strong>100% Full Stay Payment Required:</strong> 100% full stay payment is required to confirm & lock your chalet dates (no partial deposits). The RM 100 Refundable Security Deposit is itemized separately and returned at check-out.',
-        accountHolderLabel: 'Account Name',
-        accountNumberLabel: 'Account / DuitNow ID',
-        copyAcctBtn: 'Copy Account',
-        copiedBtn: 'Copied ✓',
-        totalTransferLabel: 'Total Transfer Amount (100% + Deposit)',
-        uploadSlipLabel: 'Upload Payment Slip Screenshot',
-        chooseSlipPrompt: 'Tap to attach transfer receipt (JPG, PNG, WEBP)',
-        slipAttachedTag: 'Receipt Preview Attached',
-        removeSlipBtn: 'Remove',
-        generateVoucherBtn: 'Generate Demo Booking Voucher',
-        doubleCheckPrefix: 'Want to double-check chalet availability before transferring?',
-        chatWhatsappLink: 'Chat with us on WhatsApp',
-        backStepBtn: '← Back',
-        totalLabel: 'Total',
-        continuePaymentBtn: 'Continue to Payment →',
-        voucherEyebrow: 'Demo Booking E-Voucher',
-        saveVoucherPngBtn: 'Save Voucher (PNG)',
-        shareVoucherBtn: 'Share Voucher',
-        sendWhatsappBtn: 'Send Booking to WhatsApp',
-        copySummaryBtn: 'Copy Booking Summary',
-        copiedSummaryBtn: 'Summary Copied ✓',
-        nightWord: 'Night',
-        nightsWord: 'Nights',
-        perNightSuffix: '/ night',
-        modeInstantText: '<strong>Instant 100% Lock Mode:</strong> Transfer 100% of the stay + add-ons + RM 100 deposit now and upload your payment slip to generate your confirmed booking voucher immediately.',
-        modeHoldText: '<strong>2-Hour Payment Hold Rule:</strong> Submit your booking voucher to WhatsApp first—your dates are held for <strong>2 hours</strong> and must be paid 100% with slip uploaded before release to other guests.'
-      },
-      bm: {
-        navStays: 'Chalet & Penginapan',
-        navAddons: 'Pengalaman Kudat',
-        navFacilities: 'Fasiliti & Peraturan',
-        bookNowBtn: 'Tempah Kini',
-        heroBadge: 'Tip of Borneo · Eko-Retret Kudat',
-        heroLocationTag: 'Kampung Bavanggazo, Simpang Mengayau · Sabah',
-        heroTitle: 'Ufuk keemasan & ketenangan kayu di hujung utara Borneo.',
-        heroSubtitle: 'Eko-kem pesisir berinspirasikan Rungus berhampiran pantai Kalampunian—direka untuk pagi yang tenang, bayu laut, dan malam pulau yang damai.',
-        checkInLabel: 'Daftar Masuk',
-        checkOutLabel: 'Daftar Keluar',
-        depositShort: 'Deposit Boleh Dipulangkan',
-        searchCheckIn: 'Tarikh Daftar Masuk',
-        searchCheckOut: 'Tarikh Daftar Keluar',
-        searchAdults: 'Dewasa',
-        searchChildren: 'Kanak-Kanak',
-        checkChaletsBtn: 'Semak Chalet',
-        resetFilter: 'Papar Semua Unit',
-        staysEyebrow: 'Penginapan Kayu Pesisir',
-        staysTitle: 'Chalet, Vila & Rumah Panjang Rungus',
-        staysSubtitle: 'Setiap penginapan termasuk sarapan pagi percuma. Pilih kadar anda di bawah—bayaran penuh 100% mengunci tarikh anda terus.',
-        rateTierLabel: 'Pilih Jenis Kadar (Bayaran Penuh 100%)',
-        saverTitle: 'Kadar Penjimatan Terus',
-        bestPriceTag: 'Harga Terbaik',
-        saverDesc: '100% pendahuluan · Tidak dipulangkan · 1x tukar tarikh percuma (notis 7 hari)',
-        saverShortSub: 'Harga terbaik · 100% pendahuluan',
-        flexTitle: 'Keutamaan Segera / Fleksibel',
-        flexDesc: '100% pendahuluan · Pengesahan keutamaan · Tukar/batal percuma ≤48 jam',
-        flexShortSub: '+15% · Tukar percuma ≤48j',
-        tabAll: 'Semua Unit',
-        tabChalets: 'Chalet Persendirian (2–3 Pax)',
-        tabBungalows: 'Banglo Keluarga (4–6 Pax)',
-        tabLonghouse: 'Rumah Panjang Rungus',
-        viewDetailsBtn: 'Lihat Butiran Unit',
-        selectStayBtn: 'Pilih Unit',
-        closeBtn: 'Tutup',
-        modalIncludedTitle: 'Termasuk Dalam Setiap Penginapan:',
-        modalIncludedBody: 'Sarapan pagi percuma · Daftar Masuk 2:00 PM · Daftar Keluar 11:00 AM · Deposit Keselamatan RM 100 dipulangkan semasa daftar keluar · Bayaran penuh 100% mengunci tarikh.',
-        addonsEyebrow: 'Pengembaraan Pilihan Utara Sabah',
-        addonsTitle: 'Tambahan Pengalaman Kudat',
-        addonsSubtitle: 'Pilih aktiviti tambahan untuk dimasukkan terus dalam ringkasan tempahan anda di sekitar Simpang Mengayau & Kudat.',
-        reviewInDrawer: 'Semak tambahan terpilih dalam laci tempahan →',
-        addToStayBtn: 'Tambah Tempahan',
-        addedToStayBtn: 'Ditambah ✓',
-        facEyebrow: 'Keselesaan Pesisir & Kelestarian',
-        facTitle: 'Fasiliti Eko-Lodge',
-        fac1Title: '5 Minit Berjalan ke Pantai',
-        fac1Desc: 'Laluan berpasir mudah ke teluk pesisir dan pemandangan matahari terbenam.',
-        fac2Title: 'Kafe & Bar Sunset di Tapak',
-        fac2Desc: 'Kopi tempatan segar, snek pulau, dan minuman petang menyegarkan.',
-        fac3Title: 'Sarapan Pagi Percuma',
-        fac3Desc: 'Disediakan setiap hari untuk tetamu chalet, vila, dan rumah panjang.',
-        fac4Title: 'Sewa Peralatan Snorkeling & Surf',
-        fac4Desc: 'Mask, sirip, dan papan pantai sedia untuk aktiviti laut dan ombak.',
-        fac5Title: 'Parkir Persendirian Percuma',
-        fac5Desc: 'Ruang parkir mudah di lokasi untuk kereta pandu sendiri dan van.',
-        fac6Title: 'Sistem Solar & Air Hujan Mesra Alam',
-        fac6Desc: 'Kemudahan berimpak rendah bagi memelihara ekosistem pesisir Kudat.',
-        rulesEyebrow: 'Maklumat Penting Sebelum Tiba',
-        rulesTitle: 'Peraturan Rumah & Tips Perjalanan Kudat',
-        ruleHoursTitle: 'Daftar Masuk, Daftar Keluar & Deposit Keselamatan',
-        ruleHoursText: 'Daftar Masuk bermula <strong>2:00 PM</strong> dan Daftar Keluar sehingga <strong>11:00 AM</strong>. <strong>Deposit Keselamatan Boleh Dipulangkan RM 100</strong> dikenakan bagi setiap tempahan dan dikembalikan semasa daftar keluar setelah unit diperiksa.',
-        ruleDriveTitle: 'Nasihat Perjalanan (~3 Jam dari Kota Kinabalu)',
-        ruleDriveText: 'Jangkakan pemanduan sekitar <strong>3 jam ke utara</strong> dari Bandaraya Kota Kinabalu melalui Kota Belud dan Kudat. Jalan <strong>berturap hingga ke Kampung Bavanggazo</strong> dan <strong>sesuai untuk kereta sedan</strong>—disarankan tiba sebelum senja.',
-        ruleEcoTitle: 'Nota Eko-Retret (Alam Pesisir & Terumbu Karang)',
-        ruleEcoText: 'Berada di kawasan hijau pesisir berhampiran hujung Borneo, hidupan liar semula jadi dan bayu tropika adalah sebahagian pengalaman. Sila bawa <strong>losyen pelindung matahari mesra terumbu</strong> dan <strong>penghalau nyamuk</strong>.',
-        navCardEyebrow: 'Koordinat Utara Sabah',
-        navCardTitle: 'Kampung Bavanggazo, Simpang Mengayau',
-        mapCaption: 'Simpang Mengayau · Kudat, Sabah',
-        openGoogleMaps: 'Buka di Google Maps',
-        openWaze: 'Buka di Waze',
-        drawerEyebrow: 'Tempahan Terus Pesisir',
-        step1Heading: 'Langkah 1 · Unit & Butiran Tetamu',
-        step2Heading: 'Langkah 2 · Bayaran 100% & Resit',
-        step1Short: 'Unit & Tetamu',
-        step2Short: 'Bayaran 100% & Resit',
-        chooseUnitLabel: 'Chalet / Unit Terpilih',
-        stayDatesLabel: 'Tarikh Menginap',
-        guestsLabel: 'Tetamu',
-        drawerAddonsTitle: 'Tambahan Pengalaman Kudat',
-        guestInfoHeading: 'Maklumat Tetamu & Ketibaan',
-        guestNameLabel: 'Nama Penuh Tetamu',
-        guestWhatsappLabel: 'Nombor WhatsApp',
-        arrivalTimeLabel: 'Anggaran Masa Ketibaan',
-        specialRequestsLabel: 'Permintaan Khas',
-        fullPaymentRuleNotice: '<strong>Bayaran Penuh 100% Diperlukan:</strong> Bayaran penuh 100% diperlukan untuk mengesahkan & mengunci tarikh chalet anda (tiada deposit separa). Deposit Keselamatan RM 100 dipulangkan semasa daftar keluar.',
-        accountHolderLabel: 'Nama Akaun',
-        accountNumberLabel: 'No. Akaun / ID DuitNow',
-        copyAcctBtn: 'Salin Akaun',
-        copiedBtn: 'Disalin ✓',
-        totalTransferLabel: 'Jumlah Pindahan (100% + Deposit)',
-        uploadSlipLabel: 'Muat Naik Tangkap Layar Resit Bayaran',
-        chooseSlipPrompt: 'Ketik untuk muat naik resit pindahan (JPG, PNG, WEBP)',
-        slipAttachedTag: 'Pratonton Resit Dilampirkan',
-        removeSlipBtn: 'Buang',
-        generateVoucherBtn: 'Jana E-Baucar Tempahan Demo',
-        doubleCheckPrefix: 'Ingin menyemak kekosongan chalet sebelum membuat pindahan?',
-        chatWhatsappLink: 'Sembang dengan kami di WhatsApp',
-        backStepBtn: '← Kembali',
-        totalLabel: 'Jumlah',
-        continuePaymentBtn: 'Teruskan ke Pembayaran →',
-        voucherEyebrow: 'E-Baucar Tempahan Demo',
-        saveVoucherPngBtn: 'Simpan Baucar (PNG)',
-        shareVoucherBtn: 'Kongsi Baucar',
-        sendWhatsappBtn: 'Hantar Tempahan ke WhatsApp',
-        copySummaryBtn: 'Salin Ringkasan Tempahan',
-        copiedSummaryBtn: 'Ringkasan Disalin ✓',
-        nightWord: 'Malam',
-        nightsWord: 'Malam',
-        perNightSuffix: '/ malam',
-        modeInstantText: '<strong>Mod Kunci Segera 100%:</strong> Pindahkan 100% jumlah penginapan + tambahan + deposit RM 100 sekarang dan muat naik resit untuk menjana baucar demo segera.',
-        modeHoldText: '<strong>Peraturan Pegangan 2 Jam:</strong> Hantar tiket tempahan ke WhatsApp dahulu—tarikh dipegang selama <strong>2 jam</strong> dan perlu dibayar 100% beserta resit sebelum dilepaskan kepada tetamu lain.'
-      },
-      zh: {
-        navStays: '木屋与住宿',
-        navAddons: '古达特色体验',
-        navFacilities: '设施与须知',
-        bookNowBtn: '立即预订',
-        heroBadge: '婆罗洲之角 · 古达生态度假屋',
-        heroLocationTag: '甘榜巴旺加佐，辛邦孟加瑶 · 沙巴',
-        heroTitle: '婆罗洲最北端的金色海平线与静谧原木时光',
-        heroSubtitle: '坐落于卡兰布连海滩与落日余晖旁的龙古斯风格海岸生态营地，邀您享受慢节奏晨光、海风与宁静海岛夜晚。',
-        checkInLabel: '入住时间',
-        checkOutLabel: '退房时间',
-        depositShort: '可退还押金',
-        searchCheckIn: '入住日期',
-        searchCheckOut: '退房日期',
-        searchAdults: '成人',
-        searchChildren: '儿童',
-        checkChaletsBtn: '查询木屋',
-        resetFilter: '显示全部房型',
-        staysEyebrow: '海岸原木住宿',
-        staysTitle: '木屋、别墅与龙古斯长屋',
-        staysSubtitle: '所有房型均含免费早餐。请在下方选择房价方案——支付 100% 全额房费即可锁定日期。',
-        rateTierLabel: '选择房价方案（100% 全额支付）',
-        saverTitle: '直销优惠价',
-        bestPriceTag: '最超值',
-        saverDesc: '100% 全额预付 · 不可退款 · 提前7天可免费改期1次',
-        saverShortSub: '最超值 · 100% 预付',
-        flexTitle: '优先确认 / 弹性方案',
-        flexDesc: '100% 全额预付 · 优先确认 · 入住前48小时内可免费改期/取消',
-        flexShortSub: '+15% · 48小时内免费调整',
-        tabAll: '全部房型',
-        tabChalets: '私人木屋（2–3人）',
-        tabBungalows: '家庭平房（4–6人）',
-        tabLonghouse: '龙古斯长屋',
-        viewDetailsBtn: '查看房型详情',
-        selectStayBtn: '选择此房型',
-        closeBtn: '关闭',
-        modalIncludedTitle: '每晚入住均包含：',
-        modalIncludedBody: '免费早餐 · 入住 2:00 PM · 退房 11:00 AM · 退房检查无损后退还 RM 100 押金 · 支付 100% 全额锁定日期。',
-        addonsEyebrow: '北沙巴精选体验',
-        addonsTitle: '古达可选体验项目',
-        addonsSubtitle: '勾选您想加入的当地体验，将自动计入您的预订明细中。',
-        reviewInDrawer: '前往预订栏查看已选体验 →',
-        addToStayBtn: '加入预订',
-        addedToStayBtn: '已加入 ✓',
-        facEyebrow: '海岸舒适与永续环保',
-        facTitle: '生态营地设施',
-        fac1Title: '步行 5 分钟至海滩',
-        fac1Desc: '沿着海岸沙径轻松前往海湾与观赏日落佳处。',
-        fac2Title: '营地日落咖啡馆与酒吧',
-        fac2Desc: '供应现煮本地咖啡、海岛小食与海风晚间饮品。',
-        fac3Title: '免费营养早餐',
-        fac3Desc: '每位入住木屋、别墅或长屋的宾客皆享每日早餐。',
-        fac4Title: '浮潜与冲浪装备租借',
-        fac4Desc: '提供面镜、脚蹼与海滩板，随时畅玩珊瑚与海浪。',
-        fac5Title: '免费私人停车位',
-        fac5Desc: '营地内设有便利停车区，适合自驾轿车与休旅车。',
-        fac6Title: '环保太阳能与雨水收集系统',
-        fac6Desc: '采用低碳永续设施，用心守护古达海岸生态。',
-        rulesEyebrow: '出发前实用须知',
-        rulesTitle: '入住守则与古达自驾贴士',
-        ruleHoursTitle: '入住、退房时间与押金说明',
-        ruleHoursText: '入住时间为 <strong>2:00 PM</strong>，退房时间为 <strong>11:00 AM</strong>。每笔预订需缴交 <strong>RM 100 可退还押金</strong>，退房检查客房完好后即退还。',
-        ruleDriveTitle: '车程提示（距亚庇市区约 3 小时）',
-        ruleDriveText: '从亚庇市区经古打毛律与古达北上车程约 <strong>3 小时</strong>。道路<strong>全程铺设柏油直达 Kampung Bavanggazo</strong>，<strong>轿车亦可顺畅通行</strong>，建议黄昏前抵达更安心。',
-        ruleEcoTitle: '生态营地提示（海岸自然与珊瑚保护）',
-        ruleEcoText: '营地紧邻婆罗洲北端海岸绿意，自然生态与海风相伴。请自备<strong>对珊瑚友善的防晒霜</strong>以及<strong>防蚊液</strong>，安心享受海滩漫步。',
-        navCardEyebrow: '北沙巴位置坐标',
-        navCardTitle: '甘榜巴旺加佐，辛邦孟加瑶',
-        mapCaption: '辛邦孟加瑶 · 古达，沙巴',
-        openGoogleMaps: '在 Google Maps 中打开',
-        openWaze: '在 Waze 中打开',
-        drawerEyebrow: '海岸直订系统',
-        step1Heading: '第一步 · 房型与宾客资料',
-        step2Heading: '第二步 · 100% 付款与上传凭证',
-        step1Short: '房型与资料',
-        step2Short: '100% 付款与凭证',
-        chooseUnitLabel: '已选木屋 / 房型',
-        stayDatesLabel: '入住日期',
-        guestsLabel: '宾客人数',
-        drawerAddonsTitle: '古达可选体验项目',
-        guestInfoHeading: '宾客与抵达信息',
-        guestNameLabel: '宾客全名',
-        guestWhatsappLabel: 'WhatsApp 号码',
-        arrivalTimeLabel: '预计抵达时间',
-        specialRequestsLabel: '特殊需求',
-        fullPaymentRuleNotice: '<strong>需支付 100% 全额房费：</strong> 须支付 100% 全额房费方可确认并锁定日期（不设部分定金）。RM 100 可退还押金将于退房时退还。',
-        accountHolderLabel: '账户名称',
-        accountNumberLabel: '银行账号 / DuitNow ID',
-        copyAcctBtn: '复制账号',
-        copiedBtn: '已复制 ✓',
-        totalTransferLabel: '转账总额（100% 房费 + 押金）',
-        uploadSlipLabel: '上传付款凭证截图',
-        chooseSlipPrompt: '点击上传转账截图（JPG、PNG、WEBP）',
-        slipAttachedTag: '已附上付款凭证预览',
-        removeSlipBtn: '移除',
-        generateVoucherBtn: '生成演示预订电子凭证',
-        doubleCheckPrefix: '转账前想再次确认房态？',
-        chatWhatsappLink: '通过 WhatsApp 联系我们',
-        backStepBtn: '← 返回',
-        totalLabel: '合计',
-        continuePaymentBtn: '前往付款 →',
-        voucherEyebrow: '演示预订电子凭证',
-        saveVoucherPngBtn: '保存凭证（PNG）',
-        shareVoucherBtn: '分享凭证',
-        sendWhatsappBtn: '发送预订至 WhatsApp',
-        copySummaryBtn: '复制预订摘要',
-        copiedSummaryBtn: '摘要已复制 ✓',
-        nightWord: '晚',
-        nightsWord: '晚',
-        perNightSuffix: '/ 晚',
-        modeInstantText: '<strong>即时 100% 锁房模式：</strong> 请立即转账 100% 房费、体验项目及 RM 100 押金，并上传凭证截图即可生成确认电子凭证。',
-        modeHoldText: '<strong>2 小时保留规则：</strong> 请先将预订信息发送至 WhatsApp——系统将为您的日期保留 <strong>2 小时</strong>，须于时限内完成 100% 付款并上传凭证，逾期将释出给其他宾客。'
-      }
-    };
-
-    // =====================================================================
-    // APPLICATION STATE
-    // =====================================================================
-    const todayStr = getTodayISO();
-    const tomorrowStr = addDaysISO(todayStr, 1);
-
-    const state = {
-      lang: 'en',
-      rateTier: 'saver', // 'saver' | 'flex'
-      categoryFilter: 'all', // 'all' | 'chalets' | 'bungalows' | 'longhouse'
-      searchActive: false,
-      searchAdults: 2,
-      searchChildren: 0,
-      selectedUnitId: STAYS_DATA[1].id, // Default to Garden Timber Chalet
-      checkIn: todayStr,
-      checkOut: tomorrowStr,
-      adults: 2,
-      children: 0,
-      selectedAddons: {}, // { [addonId]: boolean }
-      guestName: '',
-      guestWhatsapp: '',
-      arrivalTime: '',
-      specialRequests: '',
-      slipDataUrl: '',
-      slipFileName: '',
-      currentDrawerStep: 1,
-      currentVoucher: null
-    };
-
-    // =====================================================================
-    // DATE & CURRENCY HELPERS
-    // =====================================================================
-    function getTodayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function addDaysISO(isoDate, daysToAdd) {
-      const parts = isoDate.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      dt.setDate(dt.getDate() + daysToAdd);
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, '0');
-      const d = String(dt.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function calculateNights(checkInStr, checkOutStr) {
-      if (!checkInStr || !checkOutStr) return 1;
-      const inParts = checkInStr.split('-').map(Number);
-      const outParts = checkOutStr.split('-').map(Number);
-      const t1 = Date.UTC(inParts[0], inParts[1] - 1, inParts[2]);
-      const t2 = Date.UTC(outParts[0], outParts[1] - 1, outParts[2]);
-      const diffDays = Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
-      return Math.max(1, diffDays);
-    }
-
-    function getUnitNightlyRate(unit, tier = state.rateTier) {
-      if (!unit) return 0;
-      return tier === 'flex' ? Math.round(unit.baseRate * FLEX_RATE_MULTIPLIER) : unit.baseRate;
-    }
-
-    function getUnitById(id) {
-      return STAYS_DATA.find(u => u.id === id) || STAYS_DATA[0];
-    }
-
-    function formatRM(amount) {
-      return `RM ${Number(amount || 0).toLocaleString('en-MY')}`;
-    }
-
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
-    }
-
-    // =====================================================================
-    // LANGUAGE SWITCHER (EN / BM / 中文)
-    // =====================================================================
-    function setLanguage(lang) {
-      if (!I18N[lang]) return;
-      state.lang = lang;
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
-
-      // Update active pill styling
-      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-        const isActive = btn.getAttribute('data-lang-btn') === lang;
-        btn.className = isActive
-          ? 'px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer bg-navy text-white shadow-2xs'
-          : 'px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer text-navySoft hover:text-navy';
-      });
-
-      // Translate all elements with data-i18n
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (val.includes('<strong>')) {
-          el.innerHTML = val;
-        } else {
-          el.textContent = val;
-        }
-      });
-
-      renderRateTierButtons();
-      renderFilterTabs();
-      renderUnitsGrid();
-      renderAddonsGrid();
-      populateDrawerUnitSelect();
-      renderDrawerAddons();
-      updateBookingCalculations();
-      renderBookingModeNotice();
-      updateSavedVoucherPill();
-      if (state.currentVoucher) {
-        renderVoucherModalContent(state.currentVoucher);
-      }
-    }
-
-    // =====================================================================
-    // RATE TIER & CATEGORY FILTERING
-    // =====================================================================
-    function setRateTier(tier) {
-      state.rateTier = tier === 'flex' ? 'flex' : 'saver';
-      renderRateTierButtons();
-      renderUnitsGrid();
-      updateBookingCalculations();
-    }
-
-    function renderRateTierButtons() {
-      const saverBtn = document.getElementById('tierBtnSaver');
-      const flexBtn = document.getElementById('tierBtnFlex');
-      const dSaver = document.getElementById('drawerTierSaver');
-      const dFlex = document.getElementById('drawerTierFlex');
-
-      const activeClass = 'bg-navy text-white border-navy shadow-sm';
-      const inactiveClass = 'bg-sand text-navy border-navy/15 hover:border-navy/35';
-
-      if (saverBtn && flexBtn) {
-        saverBtn.className = `text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${state.rateTier === 'saver' ? activeClass : inactiveClass}`;
-        flexBtn.className = `text-left px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${state.rateTier === 'flex' ? activeClass : inactiveClass}`;
-      }
-      if (dSaver && dFlex) {
-        dSaver.className = `p-2.5 rounded-xl border text-left transition cursor-pointer ${state.rateTier === 'saver' ? activeClass : inactiveClass}`;
-        dFlex.className = `p-2.5 rounded-xl border text-left transition cursor-pointer ${state.rateTier === 'flex' ? activeClass : inactiveClass}`;
-      }
-    }
-
-    function setCategoryFilter(category) {
-      state.categoryFilter = category;
-      renderFilterTabs();
-      renderUnitsGrid();
-    }
-
-    function renderFilterTabs() {
-      document.querySelectorAll('.filter-tab').forEach(btn => {
-        const isSelected = btn.getAttribute('data-filter-tab') === state.categoryFilter;
-        btn.className = isSelected
-          ? 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-seaglass text-white shadow-sm'
-          : 'filter-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-sandCard text-navy border border-navy/10 hover:border-seaglass/50';
-      });
-    }
-
-    function handleQuickSearch(event) {
-      event.preventDefault();
-      const checkInVal = document.getElementById('searchCheckIn').value || todayStr;
-      let checkOutVal = document.getElementById('searchCheckOut').value;
-      if (!checkOutVal || checkOutVal <= checkInVal) {
-        checkOutVal = addDaysISO(checkInVal, 1);
-        document.getElementById('searchCheckOut').value = checkOutVal;
-      }
-
-      const adultsVal = parseInt(document.getElementById('searchAdults').value, 10) || 2;
-      const childrenVal = parseInt(document.getElementById('searchChildren').value, 10) || 0;
-      const totalGuests = adultsVal + childrenVal;
-
-      state.checkIn = checkInVal;
-      state.checkOut = checkOutVal;
-      state.adults = adultsVal;
-      state.children = childrenVal;
-      state.searchAdults = adultsVal;
-      state.searchChildren = childrenVal;
-      state.searchActive = true;
-
-      // Sync drawer dates & guest counts
-      document.getElementById('drawerCheckIn').value = state.checkIn;
-      document.getElementById('drawerCheckOut').min = addDaysISO(state.checkIn, 1);
-      document.getElementById('drawerCheckOut').value = state.checkOut;
-      document.getElementById('drawerAdultsCount').textContent = state.adults;
-      document.getElementById('drawerChildrenCount').textContent = state.children;
-
-      // Pre-select first unit that fits total guests if current unit doesn't fit
-      const currentUnit = getUnitById(state.selectedUnitId);
-      if (currentUnit.maxPax < totalGuests) {
-        const fitting = STAYS_DATA.find(u => u.maxPax >= totalGuests);
-        if (fitting) {
-          state.selectedUnitId = fitting.id;
-          document.getElementById('drawerUnitSelect').value = fitting.id;
-        }
-      }
-
-      const banner = document.getElementById('searchStatusBanner');
-      const statusText = document.getElementById('searchStatusText');
-      const nights = calculateNights(checkInVal, checkOutVal);
-      banner.classList.remove('hidden');
-      statusText.textContent = `${checkInVal} → ${checkOutVal} (${nights} ${nights === 1 ? t('nightWord') : t('nightsWord')}) · ${adultsVal} ${t('searchAdults')}, ${childrenVal} ${t('searchChildren')} · Showing units fitting up to ${totalGuests} pax.`;
-
-      updateBookingCalculations();
-      renderUnitsGrid();
-      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetSearchFilter() {
-      state.searchActive = false;
-      document.getElementById('searchStatusBanner').classList.add('hidden');
-      renderUnitsGrid();
-    }
-
-    // =====================================================================
-    // RENDER UNITS GRID & UNIT DETAILS MODAL
-    // =====================================================================
-    function renderUnitsGrid() {
-      const grid = document.getElementById('unitsGrid');
-      const totalSearchedGuests = state.searchAdults + state.searchChildren;
-
-      const filteredUnits = STAYS_DATA.filter(unit => {
-        const matchesCat = state.categoryFilter === 'all' || unit.category === state.categoryFilter;
-        const matchesPax = !state.searchActive || unit.maxPax >= totalSearchedGuests;
-        return matchesCat && matchesPax;
-      });
-
-      if (filteredUnits.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-sandCard rounded-3xl p-8 text-center border border-navy/10">
-            <p class="font-editorial text-lg font-semibold text-navy mb-2">No single unit fits ${totalSearchedGuests} guests in this category.</p>
-            <p class="text-sm text-navySoft mb-4">Try switching to "All Stays" or booking two coastal units together via WhatsApp.</p>
-            <button type="button" onclick="setCategoryFilter('all'); resetSearchFilter();"
-              class="bg-terracotta text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl cursor-pointer">
-              Show All Stays
-            </button>
-          </div>`;
-        return;
-      }
-
-      grid.innerHTML = filteredUnits.map(unit => {
-        const nightlyPrice = getUnitNightlyRate(unit, state.rateTier);
-        const isSelected = state.selectedUnitId === unit.id;
-        const pillsHtml = unit.pills.map(p => `
-          <span class="text-[11px] font-semibold bg-seaglassLight text-seaglass px-2.5 py-1 rounded-full">
-            ${p[state.lang] || p.en}
-          </span>
-        `).join('');
-
-        return `
-          <article class="coastal-card bg-sandCard rounded-3xl overflow-hidden border ${isSelected ? 'border-terracotta ring-2 ring-terracotta/25' : 'border-navy/10'} shadow-coastal flex flex-col">
-            <div class="relative h-52 sm:h-60 bg-navy shrink-0">
-              <img src="${unit.image}" alt="${unit.name[state.lang] || unit.name.en}"
-                onerror="this.onerror=null;this.src='https://placehold.co/1000x650/182B32/FBF8F3?text=Tampat+Do+Aman';"
-                class="w-full h-full object-cover" />
-              <span class="absolute top-3.5 left-3.5 bg-sand/95 text-navy text-xs font-bold px-3 py-1 rounded-full shadow-2xs">
-                ${unit.badge[state.lang] || unit.badge.en}
-              </span>
-              <span class="absolute bottom-3.5 right-3.5 bg-navy/85 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full">
-                Max ${unit.maxPax} Pax
-              </span>
-            </div>
-
-            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2.5">
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-navy leading-snug">
-                      ${unit.name[state.lang] || unit.name.en}
-                    </h3>
-                    <p class="text-xs font-semibold text-seaglass mt-0.5">
-                      ${unit.idealText[state.lang] || unit.idealText.en} · ${unit.bedText[state.lang] || unit.bedText.en}
-                    </p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="text-lg sm:text-xl font-bold text-terracotta">${formatRM(nightlyPrice)}</div>
-                    <div class="text-[11px] text-navySoft">${t('perNightSuffix')}</div>
-                  </div>
-                </div>
-
-                <p class="text-xs sm:text-sm text-navySoft leading-relaxed">
-                  ${unit.description[state.lang] || unit.description.en}
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${pillsHtml}
-                </div>
-              </div>
-
-              <div class="pt-3 border-t border-navy/10 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="openUnitModal('${unit.id}')"
-                  class="py-2.5 px-3.5 rounded-xl border border-navy/15 hover:bg-sandDeep text-xs sm:text-sm font-semibold text-navy transition cursor-pointer">
-                  ${t('viewDetailsBtn')}
-                </button>
-                <button type="button" onclick="selectStayAndOpenDrawer('${unit.id}')"
-                  class="py-2.5 px-3.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-                  ${t('selectStayBtn')}
-                </button>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-    }
-
-    function openUnitModal(unitId) {
-      const unit = getUnitById(unitId);
-      const nightlyPrice = getUnitNightlyRate(unit, state.rateTier);
-
-      document.getElementById('unitModalImg').src = unit.image;
-      document.getElementById('unitModalImg').alt = unit.name[state.lang] || unit.name.en;
-      document.getElementById('unitModalBadge').textContent = `${unit.idealText[state.lang] || unit.idealText.en} · Max ${unit.maxPax} Pax`;
-      document.getElementById('unitModalTitle').textContent = unit.name[state.lang] || unit.name.en;
-      document.getElementById('unitModalBed').textContent = unit.bedText[state.lang] || unit.bedText.en;
-      document.getElementById('unitModalPrice').textContent = `${formatRM(nightlyPrice)} ${t('perNightSuffix')}`;
-      document.getElementById('unitModalTierNote').textContent = state.rateTier === 'flex' ? t('flexTitle') : t('saverTitle');
-      document.getElementById('unitModalDesc').textContent = unit.description[state.lang] || unit.description.en;
-
-      document.getElementById('unitModalPills').innerHTML = unit.pills.map(p => `
-        <span class="text-xs font-semibold bg-seaglassLight text-seaglass px-3 py-1 rounded-full">
-          ${p[state.lang] || p.en}
-        </span>
-      `).join('');
-
-      const selectBtn = document.getElementById('unitModalSelectBtn');
-      selectBtn.onclick = () => {
-        closeUnitModal();
-        selectStayAndOpenDrawer(unit.id);
-      };
-
-      const modal = document.getElementById('unitModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeUnitModal(event) {
-      if (event && event.target !== event.currentTarget) return;
-      const modal = document.getElementById('unitModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // =====================================================================
-    // RENDER KUDAT EXPERIENCE ADD-ONS
-    // =====================================================================
-    function renderAddonsGrid() {
-      const grid = document.getElementById('addonsGrid');
-      grid.innerHTML = ADDONS_DATA.map(addon => {
-        const isSelected = Boolean(state.selectedAddons[addon.id]);
-        const unitSuffix = addon.unitLabel[state.lang] || addon.unitLabel.en;
-
-        return `
-          <div class="bg-sandCard rounded-2xl p-5 border ${isSelected ? 'border-seaglass ring-2 ring-seaglass/20' : 'border-navy/10'} shadow-sm flex flex-col justify-between space-y-4">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-seaglass">${unitSuffix}</span>
-                <span class="text-sm font-bold text-terracotta">+${formatRM(addon.price)}</span>
-              </div>
-              <h3 class="font-editorial text-base sm:text-lg font-semibold text-navy leading-snug">
-                ${addon.name[state.lang] || addon.name.en}
-              </h3>
-              <p class="text-xs text-navySoft leading-relaxed">
-                ${addon.desc[state.lang] || addon.desc.en}
-              </p>
-            </div>
-
-            <button type="button" onclick="toggleAddon('${addon.id}')"
-              class="w-full py-2.5 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-                isSelected
-                  ? 'bg-seaglass text-white'
-                  : 'bg-sandDeep hover:bg-navy/10 text-navy border border-navy/10'
-              }">
-              ${isSelected ? t('addedToStayBtn') : t('addToStayBtn')}
-            </button>
-          </div>`;
-      }).join('');
-    }
-
-    function toggleAddon(addonId) {
-      state.selectedAddons[addonId] = !state.selectedAddons[addonId];
-      renderAddonsGrid();
-      renderDrawerAddons();
-      updateBookingCalculations();
-      updateDrawerBadge();
-    }
-
-    function renderDrawerAddons() {
-      const container = document.getElementById('drawerAddonsList');
-      const totalPax = Math.max(1, state.adults + state.children);
-      document.getElementById('addonPaxNote').textContent = `${totalPax} Pax`;
-
-      container.innerHTML = ADDONS_DATA.map(addon => {
-        const checked = Boolean(state.selectedAddons[addon.id]);
-        const lineCost = addon.type === 'per_car' ? addon.price : addon.price * totalPax;
-        const unitLabel = addon.unitLabel[state.lang] || addon.unitLabel.en;
-
-        return `
-          <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl bg-sand border ${checked ? 'border-seaglass' : 'border-navy/10'} cursor-pointer">
-            <div class="flex items-start gap-2.5 min-w-0">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAddon('${addon.id}')"
-                class="mt-1 rounded text-seaglass focus:ring-seaglass cursor-pointer" />
-              <div class="min-w-0">
-                <div class="text-xs font-semibold text-navy leading-snug">${addon.name[state.lang] || addon.name.en}</div>
-                <div class="text-[11px] text-navySoft">+${formatRM(addon.price)} (${unitLabel})</div>
-              </div>
-            </div>
-            <span class="text-xs font-bold text-navy shrink-0">+${formatRM(lineCost)}</span>
-          </label>`;
-      }).join('');
-    }
-
-    function updateDrawerBadge() {
-      const badge = document.getElementById('drawerBadgeCount');
-      const addonCount = Object.values(state.selectedAddons).filter(Boolean).length;
-      if (addonCount > 0) {
-        badge.textContent = String(addonCount);
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    // =====================================================================
-    // BOOKING DRAWER CONTROLS, DATES, GUESTS & PRICING
-    // =====================================================================
-    function populateDrawerUnitSelect() {
-      const select = document.getElementById('drawerUnitSelect');
-      select.innerHTML = STAYS_DATA.map(u => {
-        const rate = getUnitNightlyRate(u, state.rateTier);
-        return `<option value="${u.id}" ${u.id === state.selectedUnitId ? 'selected' : ''}>
-          ${u.name[state.lang] || u.name.en} — ${formatRM(rate)} ${t('perNightSuffix')} (Max ${u.maxPax} Pax)
-        </option>`;
-      }).join('');
-    }
-
-    function selectStayAndOpenDrawer(unitId) {
-      state.selectedUnitId = unitId;
-      populateDrawerUnitSelect();
-      openBookingDrawer(1);
-    }
-
-    function openBookingDrawer(step = 1) {
-      loadSavedGuestInfo();
-      updateSavedVoucherPill();
-      populateDrawerUnitSelect();
-      renderRateTierButtons();
-      renderDrawerAddons();
-      renderBookingModeNotice();
-
-      document.getElementById('drawerCheckIn').min = todayStr;
-      document.getElementById('drawerCheckIn').value = state.checkIn;
-      enforceMinCheckOutAndRecalc();
-
-      document.getElementById('drawerAdultsCount').textContent = state.adults;
-      document.getElementById('drawerChildrenCount').textContent = state.children;
-
-      goToDrawerStep(step);
-
-      const backdrop = document.getElementById('bookingDrawerBackdrop');
-      const panel = document.getElementById('bookingDrawerPanel');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        panel.classList.remove('translate-x-full');
-      });
-    }
-
-    function closeBookingDrawer() {
-      const backdrop = document.getElementById('bookingDrawerBackdrop');
-      const panel = document.getElementById('bookingDrawerPanel');
-      panel.classList.add('translate-x-full');
-      setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 280);
-    }
-
-    function goToDrawerStep(stepNum) {
-      state.currentDrawerStep = stepNum;
-      const step1El = document.getElementById('drawerStep1');
-      const step2El = document.getElementById('drawerStep2');
-      const backBtn = document.getElementById('drawerBackBtn');
-      const nextBtn = document.getElementById('drawerNextBtn');
-      const heading = document.getElementById('drawerStepHeading');
-      const tab1 = document.getElementById('stepTab1');
-      const tab2 = document.getElementById('stepTab2');
-
-      if (stepNum === 1) {
-        step1El.classList.remove('hidden');
-        step2El.classList.add('hidden');
-        backBtn.classList.add('hidden');
-        nextBtn.classList.remove('hidden');
-        heading.textContent = t('step1Heading');
-        tab1.className = 'py-2 px-3 rounded-xl text-center border transition bg-navy text-white border-navy';
-        tab2.className = 'py-2 px-3 rounded-xl text-center border transition bg-sandCard text-navySoft border-navy/10';
-      } else {
-        step1El.classList.add('hidden');
-        step2El.classList.remove('hidden');
-        backBtn.classList.remove('hidden');
-        nextBtn.classList.add('hidden');
-        heading.textContent = t('step2Heading');
-        tab1.className = 'py-2 px-3 rounded-xl text-center border transition bg-sandCard text-navy border-navy/15';
-        tab2.className = 'py-2 px-3 rounded-xl text-center border transition bg-navy text-white border-navy';
-      }
-      updateBookingCalculations();
-    }
-
-    function onDrawerUnitChange() {
-      state.selectedUnitId = document.getElementById('drawerUnitSelect').value;
-      renderUnitsGrid();
-      updateBookingCalculations();
-    }
-
-    function enforceMinCheckOutAndRecalc() {
-      const checkInInput = document.getElementById('drawerCheckIn');
-      const checkOutInput = document.getElementById('drawerCheckOut');
-
-      const inVal = checkInInput.value || todayStr;
-      state.checkIn = inVal;
-
-      const minOutVal = addDaysISO(inVal, 1);
-      checkOutInput.min = minOutVal;
-
-      if (!checkOutInput.value || checkOutInput.value < minOutVal) {
-        checkOutInput.value = minOutVal;
-      }
-      state.checkOut = checkOutInput.value;
-
-      updateBookingCalculations();
-    }
-
-    function adjustGuests(type, delta) {
-      if (type === 'adults') {
-        state.adults = Math.max(1, Math.min(10, state.adults + delta));
-        document.getElementById('drawerAdultsCount').textContent = state.adults;
-      } else {
-        state.children = Math.max(0, Math.min(8, state.children + delta));
-        document.getElementById('drawerChildrenCount').textContent = state.children;
-      }
-      renderDrawerAddons();
-      updateBookingCalculations();
-    }
-
-    function computeBookingTotals() {
-      const unit = getUnitById(state.selectedUnitId);
-      const nights = calculateNights(state.checkIn, state.checkOut);
-      const nightlyRate = getUnitNightlyRate(unit, state.rateTier);
-      const staySubtotal = nightlyRate * nights;
-
-      const totalPax = Math.max(1, state.adults + state.children);
-      let addonsTotal = 0;
-      const chosenAddons = [];
-
-      ADDONS_DATA.forEach(addon => {
-        if (state.selectedAddons[addon.id]) {
-          const cost = addon.type === 'per_car' ? addon.price : addon.price * totalPax;
-          addonsTotal += cost;
-          chosenAddons.push({
-            id: addon.id,
-            name: addon.name[state.lang] || addon.name.en,
-            unitPrice: addon.price,
-            type: addon.type,
-            cost
-          });
-        }
-      });
-
-      const grandTotal = staySubtotal + addonsTotal + REFUNDABLE_DEPOSIT_RM;
-
-      return {
-        unit,
-        nights,
-        nightlyRate,
-        staySubtotal,
-        chosenAddons,
-        addonsTotal,
-        deposit: REFUNDABLE_DEPOSIT_RM,
-        grandTotal
-      };
-    }
-
-    function updateBookingCalculations() {
-      const calc = computeBookingTotals();
-      const totalGuests = state.adults + state.children;
-
-      // Update nights badge
-      const nightsLabel = `${calc.nights} ${calc.nights === 1 ? t('nightWord') : t('nightsWord')}`;
-      const badgeEl = document.getElementById('calculatedNightsBadge');
-      if (badgeEl) badgeEl.textContent = nightsLabel;
-
-      // Update unit capacity hint & warning
-      const hintEl = document.getElementById('unitCapacityHint');
-      const warnEl = document.getElementById('capacityWarning');
-      if (hintEl) {
-        hintEl.textContent = `${calc.unit.idealText[state.lang] || calc.unit.idealText.en} (Max ${calc.unit.maxPax})`;
-      }
-      if (warnEl) {
-        if (totalGuests > calc.unit.maxPax) {
-          warnEl.classList.remove('hidden');
-          warnEl.textContent = `Warning: ${totalGuests} guests exceeds ${calc.unit.name[state.lang] || calc.unit.name.en}'s recommended max of ${calc.unit.maxPax} pax. You may still proceed or pick a larger bungalow.`;
-        } else {
-          warnEl.classList.add('hidden');
-        }
-      }
-
-      // Itemized breakdown box in Step 1
-      const addonsRows = calc.chosenAddons.map(item => `
-        <div class="flex justify-between text-navySoft">
-          <span>${item.name}</span>
-          <span class="font-semibold text-navy">${formatRM(item.cost)}</span>
-        </div>
-      `).join('');
-
-      const breakdownBox = document.getElementById('priceBreakdownBox');
-      if (breakdownBox) {
-        breakdownBox.innerHTML = `
-          <div class="flex justify-between text-navySoft">
-            <span>${calc.unit.name[state.lang] || calc.unit.name.en} (${formatRM(calc.nightlyRate)} × ${nightsLabel})</span>
-            <span class="font-semibold text-navy">${formatRM(calc.staySubtotal)}</span>
-          </div>
-          ${addonsRows}
-          <div class="flex justify-between text-navySoft pt-1 border-t border-navy/10">
-            <span>${t('depositShort')} (Returned at Checkout)</span>
-            <span class="font-semibold text-seaglass">${formatRM(calc.deposit)}</span>
-          </div>
-          <div class="flex justify-between items-center pt-2 border-t border-navy/15 text-sm sm:text-base font-bold text-navy">
-            <span>${t('totalLabel')} (100% Stay + Deposit)</span>
-            <span class="text-terracotta">${formatRM(calc.grandTotal)}</span>
-          </div>`;
-      }
-
-      // Footer & Step 2 totals
-      const footerTotalEl = document.getElementById('footerTotalDisplay');
-      if (footerTotalEl) footerTotalEl.textContent = formatRM(calc.grandTotal);
-
-      const step2TotalEl = document.getElementById('step2TotalAmount');
-      if (step2TotalEl) step2TotalEl.textContent = formatRM(calc.grandTotal);
-
-      const step2SubEl = document.getElementById('step2TotalSub');
-      if (step2SubEl) {
-        step2SubEl.textContent = `${nightsLabel} · ${state.rateTier === 'flex' ? t('flexTitle') : t('saverTitle')} · Incl. ${formatRM(calc.deposit)} refundable deposit`;
-      }
-    }
-
-    function proceedToStep2() {
-      const nameInput = document.getElementById('guestFullName');
-      const waInput = document.getElementById('guestWhatsapp');
-      const msgEl = document.getElementById('step1ValidationMsg');
-
-      const nameVal = nameInput.value.trim();
-      const waVal = waInput.value.trim();
-
-      if (!nameVal || !waVal) {
-        msgEl.classList.remove('hidden');
-        msgEl.textContent = 'Please enter both your Guest Full Name (*) and WhatsApp Number (*) to continue to payment.';
-        if (!nameVal) nameInput.focus();
-        else waInput.focus();
-        return;
-      }
-
-      msgEl.classList.add('hidden');
-      state.guestName = nameVal;
-      state.guestWhatsapp = waVal;
-      state.arrivalTime = document.getElementById('guestArrivalTime').value.trim();
-      state.specialRequests = document.getElementById('guestSpecialRequests').value.trim();
-
-      saveGuestInfoToStorage();
-      goToDrawerStep(2);
-    }
-
-    function renderBookingModeNotice() {
-      const box = document.getElementById('bookingModeNotice');
-      if (!box) return;
-
-      if (BOOKING_MODE === 'HOLD_2HR') {
-        box.className = 'rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed bg-terracotta/10 border-terracotta/30 text-navy';
-        box.innerHTML = t('modeHoldText');
-      } else {
-        box.className = 'rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed bg-seaglassLight border-seaglass/30 text-navy';
-        box.innerHTML = t('modeInstantText');
-      }
-    }
-
-    // =====================================================================
-    // BANK ACCOUNT COPY & PAYMENT SLIP UPLOAD
-    // =====================================================================
-    function copyBankAccount() {
-      const acctText = document.getElementById('bankAccountNumber').textContent.trim();
-      copyStringToClipboard(acctText, () => {
-        const btnLabel = document.getElementById('copyAcctBtnText');
-        btnLabel.textContent = t('copiedBtn');
-        showToast(`Copied account: ${acctText}`);
-        setTimeout(() => {
-          btnLabel.textContent = t('copyAcctBtn');
-        }, 2000);
-      });
-    }
-
-    function handleSlipUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      if (!file.type.startsWith('image/')) {
-        showToast('Please select an image receipt (JPG, PNG, WEBP).');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        state.slipDataUrl = e.target.result;
-        state.slipFileName = file.name;
-
-        document.getElementById('slipFileNameLabel').textContent = file.name;
-        document.getElementById('slipPreviewImg').src = state.slipDataUrl;
-        document.getElementById('slipPreviewBox').classList.remove('hidden');
-        document.getElementById('generateVoucherBtn').disabled = false;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearSlipUpload() {
-      state.slipDataUrl = '';
-      state.slipFileName = '';
-      document.getElementById('paymentSlipInput').value = '';
-      document.getElementById('slipPreviewBox').classList.add('hidden');
-      document.getElementById('slipPreviewImg').src = '';
-      document.getElementById('generateVoucherBtn').disabled = true;
-    }
-
-    // =====================================================================
-    // VOUCHER GENERATION, LOCALSTORAGE PERSISTENCE & VOUCHER MODAL
-    // =====================================================================
-    function generateBookingId() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      return `TDA-${y}${m}${d}-${rand}`;
-    }
-
-    function generateOfficialVoucher() {
-      if (!state.slipDataUrl) {
-        showToast('Please upload your payment slip screenshot first.');
-        return;
-      }
-
-      const calc = computeBookingTotals();
-      const voucher = {
-        bookingId: generateBookingId(),
-        createdAt: new Date().toISOString(),
-        bookingMode: BOOKING_MODE,
-        rateTier: state.rateTier,
-        rateTierLabel: state.rateTier === 'flex' ? I18N.en.flexTitle : I18N.en.saverTitle,
-        unitId: calc.unit.id,
-        unitName: calc.unit.name.en,
-        checkIn: state.checkIn,
-        checkOut: state.checkOut,
-        nights: calc.nights,
-        adults: state.adults,
-        children: state.children,
-        addons: calc.chosenAddons,
-        staySubtotal: calc.staySubtotal,
-        addonsTotal: calc.addonsTotal,
-        deposit: calc.deposit,
-        grandTotal: calc.grandTotal,
-        guestName: state.guestName || document.getElementById('guestFullName').value.trim(),
-        guestWhatsapp: state.guestWhatsapp || document.getElementById('guestWhatsapp').value.trim(),
-        arrivalTime: state.arrivalTime || document.getElementById('guestArrivalTime').value.trim(),
-        specialRequests: state.specialRequests || document.getElementById('guestSpecialRequests').value.trim(),
-        slipDataUrl: state.slipDataUrl,
-        slipFileName: state.slipFileName
-      };
-
-      state.currentVoucher = voucher;
-
-      try {
-        localStorage.setItem(STORAGE_KEY_VOUCHER, JSON.stringify(voucher));
-      } catch (err) {
-        // Ignore storage quota errors (e.g. very large receipt image)
-      }
-
-      updateSavedVoucherPill();
-      closeBookingDrawer();
-      renderVoucherModalContent(voucher);
-      openVoucherModal();
-    }
-
-    function updateSavedVoucherPill() {
-      const container = document.getElementById('savedVoucherPillContainer');
-      const label = document.getElementById('savedVoucherPillLabel');
-      if (!container || !label) return;
-
-      let saved = state.currentVoucher;
-      if (!saved) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY_VOUCHER);
-          if (raw) saved = JSON.parse(raw);
-        } catch (err) {
-          saved = null;
-        }
-      }
-
-      if (saved && saved.bookingId) {
-        container.classList.remove('hidden');
-        label.textContent = `Saved Voucher ${saved.bookingId} · View`;
-      } else {
-        container.classList.add('hidden');
-      }
-    }
-
-    function openSavedVoucherModal() {
-      let saved = state.currentVoucher;
-      if (!saved) {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY_VOUCHER);
-          if (raw) saved = JSON.parse(raw);
-        } catch (err) {
-          saved = null;
-        }
-      }
-      if (!saved) return;
-      state.currentVoucher = saved;
-      closeBookingDrawer();
-      renderVoucherModalContent(saved);
-      openVoucherModal();
-    }
-
-    function renderVoucherModalContent(v) {
-      const container = document.getElementById('voucherContent');
-      const nightsLabel = `${v.nights} ${v.nights === 1 ? t('nightWord') : t('nightsWord')}`;
-      const tierDisplay = v.rateTier === 'flex' ? t('flexTitle') : t('saverTitle');
-      const unitObj = getUnitById(v.unitId);
-      const unitDisplay = unitObj.name[state.lang] || unitObj.name.en;
-
-      const addonsSummary = v.addons && v.addons.length > 0
-        ? v.addons.map(a => `${a.name} (${formatRM(a.cost)})`).join(', ')
-        : '—';
-
-      const statusBadgeText = v.bookingMode === 'HOLD_2HR'
-        ? '2-Hr Hold · Slip Attached'
-        : 'Demo: no payment made';
-
-      container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-sand p-3.5 rounded-2xl border border-navy/10">
-          <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-navySoft">Booking ID</div>
-            <div class="font-mono text-base font-bold text-terracotta">${v.bookingId}</div>
-          </div>
-          <span class="bg-seaglassLight text-seaglass text-xs font-bold px-3 py-1 rounded-full border border-seaglass/25">
-            ${statusBadgeText}
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-sand p-3.5 rounded-2xl border border-navy/10">
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('guestNameLabel')}</div>
-            <div class="font-semibold text-navy">${escapeHtml(v.guestName)}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('guestWhatsappLabel')}</div>
-            <div class="font-semibold text-navy">${escapeHtml(v.guestWhatsapp)}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('chooseUnitLabel')}</div>
-            <div class="font-semibold text-navy">${escapeHtml(unitDisplay)}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('rateTierLabel')}</div>
-            <div class="font-semibold text-navy">${escapeHtml(tierDisplay)}</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('stayDatesLabel')}</div>
-            <div class="font-semibold text-navy">${v.checkIn} → ${v.checkOut} (${nightsLabel})</div>
-          </div>
-          <div>
-            <div class="text-[11px] font-semibold text-navySoft">${t('guestsLabel')}</div>
-            <div class="font-semibold text-navy">${v.adults} ${t('searchAdults')}, ${v.children} ${t('searchChildren')}</div>
-          </div>
-        </div>
-
-        <div class="bg-sand p-3.5 rounded-2xl border border-navy/10 space-y-1.5 text-xs">
-          <div class="flex justify-between">
-            <span class="text-navySoft">Add-Ons:</span>
-            <span class="font-medium text-navy text-right max-w-[65%]">${escapeHtml(addonsSummary)}</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-navySoft">Check-In / Check-Out:</span>
-            <span class="font-medium text-navy">2:00 PM / 11:00 AM</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-navySoft">${t('depositShort')}:</span>
-            <span class="font-semibold text-seaglass">${formatRM(v.deposit)} (Returned at Checkout)</span>
-          </div>
-          <div class="flex justify-between pt-1.5 border-t border-navy/10 text-sm font-bold text-navy">
-            <span>Demo Total (no payment made) (Incl. Deposit):</span>
-            <span class="text-terracotta">${formatRM(v.grandTotal)}</span>
-          </div>
-        </div>
-
-        ${v.slipDataUrl ? `
-          <div class="bg-sand p-3 rounded-2xl border border-navy/10">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-navySoft mb-1.5">${t('slipAttachedTag')}</div>
-            <img src="${v.slipDataUrl}" alt="Payment slip preview" class="w-full max-h-36 object-contain rounded-xl bg-white" />
-          </div>` : ''}
-      `;
-
-      // Build pre-filled WhatsApp ticket to +60 11-3150 2826
-      const ticketText = buildBookingSummaryText(v);
-      const waLink = document.getElementById('voucherWhatsappLink');
-      waLink.href = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${encodeURIComponent(ticketText)}`;
-    }
-
-    function openVoucherModal() {
-      const modal = document.getElementById('voucherModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeVoucherModal(event) {
-      if (event && event.target !== event.currentTarget) return;
-      const modal = document.getElementById('voucherModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function buildBookingSummaryText(v) {
-      const nightsLabel = `${v.nights} ${v.nights === 1 ? 'Night' : 'Nights'}`;
-      const addonsStr = v.addons && v.addons.length > 0
-        ? v.addons.map(a => `${a.name} (${formatRM(a.cost)})`).join(', ')
-        : 'None';
-
-      return [
-        `*TAMPAT DO AMAN — BOOKING VOUCHER*`,
-        `Booking ID: ${v.bookingId}`,
-        `Guest: ${v.guestName} (${v.guestWhatsapp})`,
-        `Unit: ${v.unitName} (${v.rateTierLabel})`,
-        `Dates: ${v.checkIn} to ${v.checkOut} (${nightsLabel})`,
-        `Guests: ${v.adults} Adults, ${v.children} Children`,
-        `Add-Ons: ${addonsStr}`,
-        `Demo Total (no payment made): ${formatRM(v.grandTotal)} (Incl. RM 100 Refundable Security Deposit)`,
-        `Arrival / Notes: ${v.arrivalTime || '-'} | ${v.specialRequests || '-'}`,
-        `Location: Kampung Bavanggazo, Simpang Mengayau, Kudat, Sabah`
-      ].join('\n');
-    }
-
-    // =====================================================================
-    // SAVE VOUCHER (PNG DOWNLOAD VIA HTML5 CANVAS), SHARE & COPY SUMMARY
-    // =====================================================================
-    function downloadVoucherPNG() {
-      const v = state.currentVoucher;
-      if (!v) return;
-
-      const canvas = document.createElement('canvas');
-      canvas.width = 900;
-      canvas.height = 1120;
-      const ctx = canvas.getContext('2d');
-
-      // Warm coral-sand background
-      ctx.fillStyle = '#FBF8F3';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Deep ocean-navy header
-      ctx.fillStyle = '#182B32';
-      ctx.fillRect(0, 0, canvas.width, 190);
-
-      // Terracotta accent stripe
-      ctx.fillStyle = '#D46A4E';
-      ctx.fillRect(0, 190, canvas.width, 10);
-
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('DEMO BOOKING E-VOUCHER', 56, 62);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 42px Georgia, serif';
-      ctx.fillText('Tampat Do Aman', 56, 118);
-
-      ctx.fillStyle = '#E5E7EB';
-      ctx.font = '20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Kampung Bavanggazo, Simpang Mengayau, 89050 Kudat, Sabah', 56, 158);
-
-      // Booking ID & Status Card
-      ctx.fillStyle = '#FFFDF9';
-      ctx.strokeStyle = '#D6CFC4';
-      ctx.lineWidth = 2;
-      ctx.fillRect(56, 235, 788, 96);
-      ctx.strokeRect(56, 235, 788, 96);
-
-      ctx.fillStyle = '#435861';
-      ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('BOOKING REFERENCE ID', 84, 272);
-
-      ctx.fillStyle = '#D46A4E';
-      ctx.font = 'bold 28px monospace';
-      ctx.fillText(v.bookingId, 84, 308);
-
-      ctx.fillStyle = '#2E7D7B';
-      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('DEMO: NO PAYMENT MADE', 560, 292);
-
-      // Details list
-      const lines = [
-        ['Guest Name', v.guestName],
-        ['WhatsApp', v.guestWhatsapp],
-        ['Chalet / Stay', v.unitName],
-        ['Rate Tier', v.rateTierLabel],
-        ['Check-In / Out', `${v.checkIn}  →  ${v.checkOut} (${v.nights}N)`],
-        ['Guests', `${v.adults} Adults, ${v.children} Children`],
-        ['Hours & Deposit', 'Check-In 2:00 PM · Check-Out 11:00 AM · RM 100 Deposit'],
-        ['Demo Total (no payment made)', formatRM(v.grandTotal)]
-      ];
-
-      let yPos = 385;
-      lines.forEach(([label, value]) => {
-        ctx.fillStyle = '#435861';
-        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${label}:`, 56, yPos);
-
-        ctx.fillStyle = label === 'Demo Total (no payment made)' ? '#D46A4E' : '#182B32';
-        ctx.font = label === 'Demo Total (no payment made)' ? 'bold 24px "Plus Jakarta Sans", sans-serif' : 'bold 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(String(value), 275, yPos);
-        yPos += 58;
-      });
-
-      // Note & Footer
-      ctx.fillStyle = '#2E7D7B';
-      ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Refundable Security Deposit (RM 100) returned at check-out upon inspection.', 56, yPos + 20);
-
-      ctx.fillStyle = '#435861';
-      ctx.font = '16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('WhatsApp: +60 11-3150 2826 · Interactive Web Demo crafted by @_HSTUDIO24', 56, 1055);
-
-      const link = document.createElement('a');
-      link.download = `${v.bookingId}-Tampat-Do-Aman.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Voucher PNG downloaded!');
-    }
-
-    async function shareVoucher() {
-      const v = state.currentVoucher;
-      if (!v) return;
-      const summaryText = buildBookingSummaryText(v);
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: `Tampat Do Aman Voucher ${v.bookingId}`,
-            text: summaryText
-          });
-          showToast('Voucher shared!');
-          return;
-        } catch (err) {
-          // User cancelled or share unsupported; fall back to copy
-        }
-      }
-
-      copyStringToClipboard(summaryText, () => {
-        showToast('Voucher summary copied to clipboard!');
-      });
-    }
-
-    function copyBookingSummary() {
-      const v = state.currentVoucher;
-      if (!v) return;
-      const summaryText = buildBookingSummaryText(v);
-
-      copyStringToClipboard(summaryText, () => {
-        const btnText = document.getElementById('copySummaryBtnText');
-        btnText.textContent = t('copiedSummaryBtn');
-        showToast('Booking summary copied!');
-        setTimeout(() => {
-          btnText.textContent = t('copySummaryBtn');
-        }, 2000);
-      });
-    }
-
-    function copyStringToClipboard(text, onSuccess) {
-      const tempArea = document.createElement('textarea');
-      tempArea.value = text;
-      tempArea.setAttribute('readonly', '');
-      tempArea.style.position = 'fixed';
-      tempArea.style.opacity = '0';
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        // Fallback silent
-      }
-      document.body.removeChild(tempArea);
-      if (typeof onSuccess === 'function') onSuccess();
-    }
-
-    // =====================================================================
-    // GUEST STORAGE, TOAST & ESCAPE KEY HANDLERS
-    // =====================================================================
-    function saveGuestInfoToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY_GUEST, JSON.stringify({
-          guestName: state.guestName,
-          guestWhatsapp: state.guestWhatsapp
-        }));
-      } catch (err) {
-        // Ignore storage error
-      }
-    }
-
-    function loadSavedGuestInfo() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_GUEST);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.guestName && !document.getElementById('guestFullName').value) {
-          document.getElementById('guestFullName').value = parsed.guestName;
-          state.guestName = parsed.guestName;
-        }
-        if (parsed.guestWhatsapp && !document.getElementById('guestWhatsapp').value) {
-          document.getElementById('guestWhatsapp').value = parsed.guestWhatsapp;
-          state.guestWhatsapp = parsed.guestWhatsapp;
-        }
-      } catch (err) {
-        // Ignore parse error
-      }
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-      const banner = document.getElementById('toastBanner');
-      banner.textContent = message;
-      banner.classList.remove('hidden');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 2400);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') {
-        closeUnitModal();
-        closeBookingDrawer();
-        closeVoucherModal();
-      }
-    });
-
-    // =====================================================================
-    // INITIALIZATION
-    // =====================================================================
-    (function initApp() {
-      forceScrollTop();
-
-      // Initialize search dates
-      const inSearch = document.getElementById('searchCheckIn');
-      const outSearch = document.getElementById('searchCheckOut');
-      inSearch.min = todayStr;
-      inSearch.value = state.checkIn;
-      outSearch.min = addDaysISO(state.checkIn, 1);
-      outSearch.value = state.checkOut;
-
-      inSearch.addEventListener('change', () => {
-        const chosenIn = inSearch.value || todayStr;
-        const minOut = addDaysISO(chosenIn, 1);
-        outSearch.min = minOut;
-        if (!outSearch.value || outSearch.value < minOut) {
-          outSearch.value = minOut;
-        }
-      });
-
-      loadSavedGuestInfo();
-      setLanguage('en');
-    })();
-  </script>
+<body>
+<div class="sample" role="note" data-i18n="sample"></div>
+<div class="wrap top"><div class="logo">The M Wanderlust</div><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div></div>
+
+<header class="hero"><div class="ph"><img id="heroImg" alt="The M Wanderlust Private Cabin surrounded by Kundasang highland forest" onerror="this.remove()"></div>
+<div class="wrap"><span class="badge" data-i18n="badge"></span><h1 data-i18n="h1"></h1><p data-i18n="sub" style="max-width:560px;margin:0"></p>
+<form class="search" id="hf" novalidate>
+<div><label for="hci" data-i18n="ci"></label><input type="date" id="hci"></div>
+<div><label for="hco" data-i18n="co"></label><input type="date" id="hco"></div>
+<div><label for="had" data-i18n="ad"></label><select id="had"></select></div>
+<div><label for="hch" data-i18n="ch"></label><select id="hch"></select></div>
+<div class="err" id="herr" role="alert" style="grid-column:1/-1"></div>
+<button class="btn amber" type="submit" data-i18n="check"></button></form></div></header>
+
+<main>
+<section class="blk"><div class="wrap reveal"><h2 data-i18n="facT"></h2><div class="grid" id="fac"></div></div></section>
+<section class="blk" id="stays" style="padding-top:0"><div class="wrap reveal"><h2 data-i18n="stayT"></h2>
+<div class="tabs" role="tablist" id="tabs"></div><div class="cards" id="grid" role="tabpanel"></div></div></section>
+<section class="blk" style="padding-top:0"><div class="wrap two reveal">
+<div class="box"><h2 data-i18n="rulesT"></h2><ul id="rules"></ul></div>
+<div class="box"><h2 data-i18n="navT"></h2><p data-i18n="addr"></p><div class="navb"><a class="btn" id="gm" target="_blank" rel="noopener" data-i18n="gmaps"></a><a class="btn ghost" id="wz" target="_blank" rel="noopener" data-i18n="waze"></a></div></div>
+</div></section></main>
+
+<footer><div class="wrap"><p data-i18n="craft"></p><p>Jalan Kundasang Kauluan, 89300 Ranau, Sabah</p><p><a id="fwa" target="_blank" rel="noopener">WhatsApp [+60 XX-XXXX XXXX]</a></p></div></footer>
+
+<!-- Drawer -->
+<div class="layer side" id="drawer" hidden><div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dT">
+<div class="sh"><h2 id="dT" data-i18n="bTitle"></h2><button class="x" id="dX" aria-label="Close">×</button></div>
+<button class="pill" id="pill" hidden></button>
+<div id="s1">
+<div class="fld"><label for="fs" data-i18n="stay"></label><select id="fs"></select></div>
+<fieldset><legend data-i18n="tier"></legend><div class="opt"><label><input type="radio" name="tr" value="save"><span><b data-i18n="t_save"></b><small data-i18n="t_saveD"></small></span></label><b id="p_save"></b></div>
+<div class="opt"><label><input type="radio" name="tr" value="flex"><span><b data-i18n="t_flex"></b><small data-i18n="t_flexD"></small></span></label><b id="p_flex"></b></div></fieldset>
+<fieldset><legend data-i18n="addons"></legend><div id="ads"></div><p class="note" data-i18n="walkNote"></p></fieldset>
+<div class="row2"><div class="fld"><label for="ci" data-i18n="ci"></label><input type="date" id="ci"></div><div class="fld"><label for="co" data-i18n="co"></label><input type="date" id="co"></div></div>
+<p class="note"><b id="nn"></b> · <span data-i18n="cio"></span></p><p class="err" id="e_d" role="alert"></p>
+<div class="row2"><div class="fld"><label id="lad" data-i18n="ad"></label><div class="step"><button type="button" data-c="ad" data-d="-1" aria-label="−">−</button><output id="vad" aria-labelledby="lad"></output><button type="button" data-c="ad" data-d="1" aria-label="+">+</button></div></div>
+<div class="fld"><label id="lch" data-i18n="ch"></label><div class="step"><button type="button" data-c="ch" data-d="-1" aria-label="−">−</button><output id="vch" aria-labelledby="lch"></output><button type="button" data-c="ch" data-d="1" aria-label="+">+</button></div></div></div>
+<p class="note" id="capn"></p><p class="err" id="e_g" role="alert"></p>
+<div class="fld"><label for="nm"><span data-i18n="name"></span> *</label><input id="nm" autocomplete="name"><p class="err" id="e_n" role="alert"></p></div>
+<div class="fld"><label for="ph"><span data-i18n="phone"></span> *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+60 12-345 6789"><p class="err" id="e_p" role="alert"></p></div>
+<div class="fld"><label for="ar" data-i18n="arr"></label><input id="ar" type="time"></div>
+<div class="fld"><label for="nt" data-i18n="notes"></label><textarea id="nt" rows="2"></textarea></div>
+</div>
+<div id="s2" hidden>
+<div class="alert" data-i18n="n100"></div>
+<div class="bank"><h3>DuitNow QR / Bank Transfer</h3><div class="note" style="color:#cfd8d2" data-i18n="accN"></div><div id="an"></div><div class="note" style="color:#cfd8d2;margin-top:8px" data-i18n="accNo"></div><div class="num" id="anum"></div><button class="btn amber" type="button" id="cp" data-i18n="copy"></button></div>
+<p class="note" data-i18n="demoPay"></p>
+<div class="alert" id="hold" hidden><b data-i18n="holdT"></b> <b id="tm"></b></div>
+<div class="fld"><label for="slip"><span data-i18n="slip"></span> <span id="req">*</span></label><input type="file" id="slip" accept="image/*"><p class="err" id="e_s" role="alert"></p><div class="prev" id="prev" hidden><img id="pimg" alt="Payment slip preview"><button class="btn ghost" type="button" id="rm" data-i18n="rm"></button></div></div>
+<p class="note" data-i18n="waNote"></p>
+<p class="note"><a href="#" id="unsure" data-i18n="unsure"></a></p>
+</div>
+<div class="stick"><div class="ln"><span data-i18n="stayTot"></span><span id="m1"></span></div><div class="ln"><span data-i18n="addTot"></span><span id="m2"></span></div><div class="ln t"><span data-i18n="payNow"></span><span id="m3"></span></div><div class="ln d"><span data-i18n="dep"></span><span id="m4"></span></div>
+<button class="btn" id="next" data-i18n="cont"></button><button class="btn" id="gen" hidden data-i18n="gen"></button><button class="btn ghost" id="back" hidden data-i18n="back"></button></div>
+</div></div>
+
+<!-- Voucher -->
+<div class="layer mod" id="vm" hidden><div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="vT">
+<div class="sh"><h2 id="vT" data-i18n="vT"></h2><button class="x" id="vX" aria-label="Close">×</button></div>
+<div id="vcard"></div>
+<div class="acts"><button class="btn" id="vs" data-i18n="save"></button><button class="btn ghost" id="vsh" data-i18n="share"></button><button class="btn amber" id="vwa" data-i18n="sendWA"></button><button class="btn ghost" id="vcp" data-i18n="copySum"></button></div>
+<p class="note" data-i18n="hint"></p>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* ===== CONFIG ===== */
+const WHATSAPP_NUMBER='60XXXXXXXXX',DEPOSIT=200,BOOKING_MODE='INSTANT_100',ACCOUNT_NAME='The M Wanderlust Private Cabin',ACCOUNT_NUMBER='0000 0000 0000',HALAL_CLAIM=false,MAPS_QUERY='The M Wanderlust Private Cabin Jalan Kundasang Kauluan Ranau Sabah';
+const IMG={hero:'[HERO_CABIN_URL]',cabin:'[CABIN_EXTERIOR_URL]',suite:'[BEDROOM_SUITE_URL]',loft:'[BUNK_LOFT_URL]'};
+const P={cabin:480,suite:160,loft:260,bbq:60,bed:25,walk:40}; // sample placeholder prices (RM)
+/* ===== SCROLL TOP ===== */
+try{history.scrollRestoration='manual'}catch(e){}
+function toTop(){const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{scrollTo(0,0);h.style.scrollBehavior=''},100)}
+toTop();['DOMContentLoaded','load','pageshow'].forEach(e=>addEventListener(e,toTop));
+/* ===== i18n ===== */
+const D={en:{},ms:{},zh:{}};
+function A(k,s){const p=s.split('|');D.en[k]=p[0];D.ms[k]=p[1]||p[0];D.zh[k]=p[2]||p[0]}
+A('sample','Sample design · Unofficial demo|Reka bentuk contoh · Demo tidak rasmi|设计样本 · 非官方演示');
+A('badge','Kundasang & Ranau · Private Cabin|Kundasang & Ranau · Kabin Persendirian|昆达山与拉瑙 · 私人木屋');
+A('h1','Mist, timber and a stream at your door|Kabus, kayu dan sungai di depan pintu|薄雾、木屋与门前溪流');
+A('sub','A private highland cabin near Ranau, Sabah.|Kabin tanah tinggi persendirian berhampiran Ranau, Sabah.|沙巴拉瑙附近的高地私人木屋。');
+A('ci','Check-In Date|Tarikh Daftar Masuk|入住日期');A('co','Check-Out Date|Tarikh Daftar Keluar|退房日期');
+A('ad','Adults|Dewasa|成人');A('ch','Children|Kanak-kanak|儿童');
+A('check','Check Cabin Availability|Semak Ketersediaan Kabin|查询木屋空房');
+A('facT','Facilities|Kemudahan|设施');
+A('f1','Private Parking|Parkir Persendirian|私人停车位');A('f2','Free Wi-Fi|Wi-Fi Percuma|免费 Wi-Fi');A('f3','Kitchenette & Dining Area|Dapur Kecil & Ruang Makan|小厨房与用餐区');
+A('f4','Balcony & Mountain/Stream Views (weather permitting)|Balkoni & Pemandangan Gunung/Sungai (bergantung cuaca)|阳台与山景/溪景（视天气而定）');
+A('f5','Barbecue Area|Kawasan Barbeku|烧烤区');A('f6','Washing Machine|Mesin Basuh|洗衣机');
+A('stayT','Choose Your Stay|Pilih Penginapan|选择住宿');
+A('tAll','All|Semua|全部');A('tWhole','Whole Cabin|Seluruh Kabin|整栋木屋');A('tSuites','Suites & Rooms|Suite & Bilik|套房与客房');A('tGroup','Group Stays|Penginapan Kumpulan|团体住宿');
+A('n_full','Full Private Cabin (3 Bedrooms)|Kabin Persendirian Penuh (3 Bilik)|整栋私人木屋（3 卧室）');
+A('n_gar','Garden Double Suite|Suite Berkembar Taman|花园双人套房');A('n_ridge','Ridge Double Suite|Suite Berkembar Bukit|山脊双人套房');A('n_loft','Bunk & Family Loft Suite|Suite Loteng Katil Bertingkat & Keluarga|双层床家庭阁楼套房');
+A('d_full','2 double beds + 1 bunk bed, 2 bathrooms, kitchenette, coffee/kettle, dining table, balcony with mountain & river views, washing machine|2 katil double + 1 katil bertingkat, 2 bilik air, dapur kecil, kopi/cerek, meja makan, balkoni pemandangan gunung & sungai, mesin basuh|2 张双人床 + 1 张双层床，2 间浴室，小厨房，咖啡/电水壶，餐桌，可看山景与河景的阳台，洗衣机');
+A('d_gar','1 double bed, private/shared bath access, Wi-Fi, mountain view (weather permitting)|1 katil double, akses bilik air persendirian/kongsi, Wi-Fi, pemandangan gunung (bergantung cuaca)|1 张双人床，独立/共用浴室，Wi-Fi，山景（视天气而定）');
+A('d_ridge','1 double bed, Wi-Fi, balcony access|1 katil double, Wi-Fi, akses balkoni|1 张双人床，Wi-Fi，可使用阳台');
+A('d_loft','1 bunk bed + extra floor/loft space, family-friendly layout|1 katil bertingkat + ruang lantai/loteng tambahan, susun atur mesra keluarga|1 张双层床 + 额外地铺/阁楼空间，适合家庭');
+A('pax','Up to {n} guests|Sehingga {n} tetamu|最多 {n} 位客人');A('night','/ night (Direct Saver)|/ malam (Direct Saver)|/ 晚（直订优惠价）');A('book','Book This Stay|Tempah Penginapan Ini|预订此住宿');
+A('rulesT','House Rules|Peraturan Rumah|入住须知');
+A('r1','Check-In 14:00 · Check-Out 12:00|Daftar masuk 14:00 · Daftar keluar 12:00|入住 14:00 · 退房 12:00');
+A('r2','RM 200 refundable security deposit (paid on arrival)|Deposit keselamatan RM 200 boleh dikembalikan (dibayar semasa tiba)|RM 200 可退还押金（抵达时支付）');
+A('r3','Non-smoking indoors|Dilarang merokok di dalam|室内禁烟');A('r4','No parties or events|Tiada parti atau acara|禁止派对或活动');
+A('r5','Uneven/rural access road near stream — drive carefully|Jalan luar bandar tidak rata berhampiran sungai — pandu berhati-hati|溪边乡间道路不平，请小心驾驶');
+A('r6','[Other host rule — to be confirmed by owner]|[Peraturan tuan rumah lain — akan disahkan pemilik]|[其他房东规定 — 待屋主确认]');
+A('navT','Getting Here|Cara ke Sini|前往方式');A('addr','Jalan Kundasang Kauluan, 89300 Ranau, Sabah (approx. 101 km / ~2 hrs from Kota Kinabalu Airport; ~11.1 km from Ranau town).|Jalan Kundasang Kauluan, 89300 Ranau, Sabah (kira-kira 101 km / ~2 jam dari Lapangan Terbang Kota Kinabalu; ~11.1 km dari pekan Ranau).|Jalan Kundasang Kauluan, 89300 Ranau, Sabah（距亚庇机场约 101 公里/约 2 小时车程；距拉瑙镇约 11.1 公里）。');
+A('gmaps','Open in Google Maps|Buka di Google Maps|在 Google 地图打开');A('waze','Open in Waze|Buka di Waze|在 Waze 打开');
+A('craft','Interactive Web Demo crafted by @_HSTUDIO24|Demo Web Interaktif dicipta oleh @_HSTUDIO24|互动网页演示由 @_HSTUDIO24 制作');
+A('bTitle','Book Your Stay|Tempah Penginapan|预订住宿');A('stay','Stay|Penginapan|住宿');A('tier','Rate|Kadar|价格方案');
+A('t_save','Direct Saver|Direct Saver|直订优惠');A('t_saveD','100% payment, best price. 1 free reschedule if notified 7 days before check-in.|Bayaran 100%, harga terbaik. 1 kali tukar tarikh percuma jika dimaklumkan 7 hari sebelum daftar masuk.|全额付款，最优价。入住前 7 天通知可免费改期 1 次。');
+A('t_flex','Instant Priority / Flexible (+15%)|Keutamaan Segera / Fleksibel (+15%)|优先确认/灵活（+15%）');A('t_flexD','Priority confirmation; free date change or cancellation up to 48 hours before check-in.|Pengesahan keutamaan; tukar tarikh atau batal percuma sehingga 48 jam sebelum daftar masuk.|优先确认；入住前 48 小时可免费改期或取消。');
+A('addons','Add-ons|Tambahan|加购项目');A('a_bbq','Barbecue Setup & Charcoal|Set Barbeku & Arang|烧烤设备与木炭');A('a_bed','Extra Bedding / Pillow Set|Set Tilam/Bantal Tambahan|加床/枕头组');A('a_walk','Guided Highland & Stream Walk|Jalan Berpandu Tanah Tinggi & Sungai|高地与溪流导览步行');
+A('u_set','per set|setiap set|每套');A('u_pax','per pax|setiap orang|每人');
+A('walkNote','Per pax = participants (min 1, max total guests). Subject to age/weight limits, safety briefing and weather. We confirm the slot on WhatsApp.|Setiap orang = peserta (min 1, maks jumlah tetamu). Tertakluk kepada had umur/berat, taklimat keselamatan dan cuaca. Kami sahkan slot melalui WhatsApp.|每人 = 参加人数（至少 1，最多为总人数）。须符合年龄/体重限制、安全说明及天气条件，时段将通过 WhatsApp 确认。');
+A('nights','night(s)|malam|晚');A('cio','Check-in 14:00 · Check-out 12:00|Daftar masuk 14:00 · Daftar keluar 12:00|入住 14:00 · 退房 12:00');
+A('capn','Max {n} guests for this stay|Maks {n} tetamu untuk penginapan ini|此住宿最多 {n} 位客人');
+A('name','Guest Full Name|Nama Penuh Tetamu|客人全名');A('phone','WhatsApp Number|Nombor WhatsApp|WhatsApp 号码');A('arr','Arrival Time|Masa Ketibaan|抵达时间');A('notes','Notes|Catatan|备注');
+A('stayTot','Stay total|Jumlah penginapan|住宿总额');A('addTot','Add-ons|Tambahan|加购总额');A('payNow','Pay online|Bayar dalam talian|在线支付');A('dep','Payable on arrival (refundable)|Dibayar semasa tiba (boleh dikembalikan)|抵达时支付（可退还）');
+A('cont','Continue to Payment|Teruskan ke Bayaran|继续付款');A('back','Back|Kembali|返回');A('gen','Generate Official Booking Voucher|Jana Baucar Tempahan Rasmi|生成预订凭证');
+A('n100','100% full stay payment required to lock dates (no partial deposits).|Bayaran penuh 100% diperlukan untuk mengunci tarikh (tiada deposit separa).|需全额支付 100% 住宿费用以锁定日期（无部分订金）。');
+A('accN','Account name|Nama akaun|户名');A('accNo','Account number|Nombor akaun|账号');A('copy','Copy account number|Salin nombor akaun|复制账号');A('copied','Copied|Disalin|已复制');
+A('demoPay','Demo only — placeholder payment details|Demo sahaja — butiran bayaran contoh|仅为演示 — 示例付款信息');
+A('holdT','Dates held for|Tarikh ditahan selama|日期保留时间');A('expired','Hold expired. Please start again.|Tahanan tamat. Sila mula semula.|保留已过期，请重新开始。');
+A('slip','Payment Slip Screenshot|Tangkapan Skrin Slip Bayaran|付款凭证截图');A('rm','Remove|Buang|移除');
+A('waNote','WhatsApp can\'t attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.|WhatsApp tidak boleh melampirkan imej secara automatik. Selepas tekan Hantar, sila lampirkan tangkapan skrin slip bayaran dalam sembang.|WhatsApp 无法自动附加图片。点击发送后，请在聊天中附上付款凭证截图。');
+A('unsure','Unsure about cabin availability or road access? Chat with us on WhatsApp|Tidak pasti tentang ketersediaan atau akses jalan? Sembang di WhatsApp|不确定空房或道路状况？欢迎 WhatsApp 联系我们');
+A('vT','Booking Voucher|Baucar Tempahan|预订凭证');A('save','Save Voucher (PNG)|Simpan Baucar (PNG)|保存凭证 (PNG)');A('share','Share Voucher|Kongsi Baucar|分享凭证');A('sendWA','Send Booking to WhatsApp|Hantar Tempahan ke WhatsApp|发送预订到 WhatsApp');A('copySum','Copy Booking Summary|Salin Ringkasan Tempahan|复制预订摘要');
+A('hint','Open in Chrome/Safari for downloads.|Buka dalam Chrome/Safari untuk muat turun.|请在 Chrome/Safari 中打开以下载。');
+A('shot','Please take a screenshot|Sila tangkap skrin|请截图保存');A('sumCopied','Summary copied|Ringkasan disalin|摘要已复制');
+A('saved','Saved Voucher {id} · View|Baucar Disimpan {id} · Lihat|已保存凭证 {id} · 查看');
+A('eN','Please enter your full name.|Sila masukkan nama penuh.|请输入全名。');A('eP','Enter a valid Malaysian number (e.g. 012-345 6789).|Masukkan nombor Malaysia yang sah (cth. 012-345 6789).|请输入有效的马来西亚号码（如 012-345 6789）。');
+A('ePast','Check-in cannot be in the past.|Tarikh daftar masuk tidak boleh lampau.|入住日期不能是过去。');A('eRange','Check-out must be at least 1 night after check-in.|Daftar keluar mesti sekurang-kurangnya 1 malam selepas daftar masuk.|退房日期须至少晚于入住 1 晚。');
+A('eG','Need at least 1 adult; total guests cannot exceed the limit.|Perlu sekurang-kurangnya 1 dewasa; jumlah tetamu tidak boleh melebihi had.|至少 1 位成人；总人数不可超过上限。');A('eS','Please upload your payment slip screenshot.|Sila muat naik tangkapan skrin slip bayaran.|请上传付款凭证截图。');
+A('eImg','Please choose an image file.|Sila pilih fail imej.|请选择图片文件。');
+A('v_stay','Stay|Penginapan|住宿');A('v_tier','Rate|Kadar|方案');A('v_dates','Dates|Tarikh|日期');A('v_guests','Guests|Tetamu|人数');A('v_ao','Add-ons|Tambahan|加购');A('v_none','None|Tiada|无');A('v_guest','Guest|Tetamu|客人');
+A('v_depn','RM 200 refundable security deposit is payable on arrival.|Deposit keselamatan RM 200 boleh dikembalikan dibayar semasa tiba.|RM 200 可退还押金于抵达时支付。');
+A('v_demo','Sample design · Unofficial demo|Reka bentuk contoh · Demo tidak rasmi|设计样本 · 非官方演示');
+const CUR={v:'en'};let L='en';try{L=localStorage.getItem('mwl_lang')||'en'}catch(e){}if(!D[L])L='en';
+const t=(k,r)=>{let s=(D[L]&&D[L][k])??D.en[k]??k;if(r)for(const x in r)s=s.replace('{'+x+'}',r[x]);return s};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const m=n=>'RM '+Math.round(n).toLocaleString('en-US');
+/* ===== DATA ===== */
+const ST=[{id:'full',cat:'whole',max:10,p:P.cabin,img:'cabin',pos:'center'},{id:'gar',cat:'suites',max:2,p:P.suite,img:'suite',pos:'15% 50%'},{id:'ridge',cat:'suites',max:2,p:P.suite,img:'suite',pos:'85% 40%'},{id:'loft',cat:'group',max:4,p:P.loft,img:'loft',pos:'center'}];
+const AD=[{k:'bbq',p:P.bbq,u:'u_set'},{k:'bed',p:P.bed,u:'u_set'},{k:'walk',p:P.walk,u:'u_pax'}];
+const kl=(off=0)=>{const d=new Date(Date.now()+off*864e5);return d.toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'})};
+const addD=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const S={stay:'full',tier:'save',q:{bbq:0,bed:0,walk:0},ci:kl(1),co:kl(2),ad:2,ch:0,slip:null};
+let tab='all';
+const gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(MAPS_QUERY),wz='https://waze.com/ul?q='+encodeURIComponent(MAPS_QUERY)+'&navigate=yes';
+const waLink=txt=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(txt);
+const stay=()=>ST.find(s=>s.id===S.stay);
+const nights=()=>S.ci&&S.co?Math.round((Date.parse(S.co)-Date.parse(S.ci))/864e5):0;
+const rate=(s,tr)=>tr==='flex'?Math.round(s.p*1.15):s.p;
+function calc(){const s=stay(),n=Math.max(0,nights()),st=rate(s,S.tier)*n;const at=AD.reduce((a,x)=>a+x.p*S.q[x.k]*(x.night?n:1),0);return{n,st,at,pay:st+at}}
+/* ===== UI helpers ===== */
+let tt;function toast(msg){const e=$('#toast');e.textContent=msg;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){try{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}}
+let act=null,lastF=null;
+function openL(el){lastF=document.activeElement;el.hidden=false;act=el;document.body.style.overflow='hidden';setTimeout(()=>el.querySelector('.sheet').focus(),30)}
+function closeL(el){el.hidden=true;act=null;document.body.style.overflow='';if(lastF&&lastF.focus)lastF.focus()}
+document.addEventListener('keydown',e=>{if(!act)return;if(e.key==='Escape'){closeL(act);return}
+if(e.key==='Tab'){const f=[...act.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+if(e.shiftKey&&(document.activeElement===a||document.activeElement===act.querySelector('.sheet'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+/* ===== Render ===== */
+const ICONS=['<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 010 5h-3"/>','<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r=".8"/>','<path d="M6 3v7a2 2 0 004 0V3M8 10v11M17 3c-2 2-2 6 0 8v10"/>','<path d="M2 20l7-12 4 7 3-4 6 9z"/>','<path d="M4 10h16a8 8 0 01-16 0zM8 18l-2 3M16 18l2 3M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6.5h1"/>'];
+function renderStatic(){
+$$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+$('#capn').textContent=t('capn',{n:stay().max});
+$('#fac').innerHTML=ICONS.map((ic,i)=>`<div class="fac"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t('f'+(i+1))}</div>`).join('');
+$('#rules').innerHTML=[1,2,3,4,5,6].map(i=>`<li>${t('r'+i)}</li>`).join('');
+$('#tabs').innerHTML=[['all','tAll'],['whole','tWhole'],['suites','tSuites'],['group','tGroup']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${t(l)}</button>`).join('');
+$('#grid').innerHTML=ST.filter(s=>tab==='all'||s.cat===tab).map(s=>`<article class="card"><div class="ph"><img src="${IMG[s.img]}" alt="${t('n_'+s.id)}" loading="lazy" style="object-position:${s.pos}" onerror="this.remove()"></div><div class="cb"><h3>${t('n_'+s.id)}</h3><p class="cap">${t('pax',{n:s.max})}</p><p>${t('d_'+s.id)}</p><div class="pr"><b>${m(s.p)}</b> <small>${t('night')}</small></div><button class="btn" data-book="${s.id}">${t('book')}</button></div></article>`).join('');
+$('#fs').innerHTML=ST.map(s=>`<option value="${s.id}">${t('n_'+s.id)} (${t('pax',{n:s.max})})</option>`).join('');
+$('#ads').innerHTML=AD.map(a=>`<div class="ao"><label><input type="checkbox" data-ac="${a.k}"><span><b>${t('a_'+a.k)}</b><small>${m(a.p)} ${t(a.u)}</small></span></label><div class="step"><button type="button" data-as="${a.k}" data-d="-1" aria-label="−">−</button><output id="q_${a.k}">1</output><button type="button" data-as="${a.k}" data-d="1" aria-label="+">+</button></div></div>`).join('');
+$('#hci').parentNode.querySelector('label');$('#an').textContent=ACCOUNT_NAME;$('#anum').textContent=ACCOUNT_NUMBER;
+$('#gm').href=gm;$('#wz').href=wz;$('#fwa').href='https://wa.me/'+WHATSAPP_NUMBER;
+$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+document.documentElement.lang={en:'en',ms:'ms',zh:'zh-Hans'}[L];
+$('#req').hidden=BOOKING_MODE!=='INSTANT_100';
+renderPill();sync();
+}
+function renderPill(){const v=getV(),p=$('#pill');p.hidden=!v;if(v)p.textContent=t('saved',{id:v.id})}
+function sync(){
+const s=stay();const g=S.ad+S.ch;if(g>s.max){S.ch=Math.max(0,s.max-S.ad);if(S.ad+S.ch>s.max)S.ad=s.max}
+AD.forEach(a=>{if(a.k==='walk')S.q.walk=Math.min(S.q.walk,S.ad+S.ch)});
+$('#fs').value=S.stay;$$('input[name=tr]').forEach(r=>r.checked=r.value===S.tier);
+$('#p_save').textContent=m(rate(s,'save'));$('#p_flex').textContent=m(rate(s,'flex'));
+AD.forEach(a=>{const c=$(`[data-ac=${a.k}]`);if(c)c.checked=S.q[a.k]>0;const o=$('#q_'+a.k);if(o)o.textContent=Math.max(S.q[a.k],1)});
+$('#ci').min=kl();$('#ci').value=S.ci;$('#co').min=addD(S.ci||kl(),1);$('#co').value=S.co;
+const c=calc();$('#nn').textContent=c.n+' '+t('nights');
+$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;$('#capn').textContent=t('capn',{n:s.max});
+$('#m1').textContent=m(c.st);$('#m2').textContent=m(c.at);$('#m3').textContent=m(c.pay);$('#m4').textContent=m(DEPOSIT);
+$('#gen').disabled=BOOKING_MODE==='INSTANT_100'&&!S.slip;
+}
+/* ===== Hero search ===== */
+$('#had').innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('');$('#hch').innerHTML=Array.from({length:10},(_,i)=>`<option>${i}</option>`).join('');
+$('#hci').min=kl();$('#hci').value=S.ci;$('#hco').value=S.co;$('#had').value=2;$('#hch').value=0;
+$('#hci').addEventListener('change',e=>{if(!$('#hco').value||$('#hco').value<=e.target.value)$('#hco').value=addD(e.target.value,1)});
+$('#hf').addEventListener('submit',e=>{e.preventDefault();const ci=$('#hci').value,co=$('#hco').value,er=$('#herr');er.textContent='';
+if(!ci||ci<kl()){er.textContent=t('ePast');return}if(!co||Date.parse(co)-Date.parse(ci)<864e5){er.textContent=t('eRange');return}
+S.ci=ci;S.co=co;S.ad=+$('#had').value;S.ch=+$('#hch').value;sync();$('#stays').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+/* ===== Drawer ===== */
+function errs(){['e_d','e_g','e_n','e_p','e_s'].forEach(i=>$('#'+i).textContent='')}
+function openDrawer(id){if(id)S.stay=id;errs();goStep(1);sync();renderPill();openL($('#drawer'))}
+function goStep(n){$('#s1').hidden=n!==1;$('#s2').hidden=n!==2;$('#next').hidden=n!==1;$('#gen').hidden=n!==2;$('#back').hidden=n!==2;$('#drawer .sheet').scrollTop=0;
+if(n===2&&BOOKING_MODE==='HOLD_2HR')startHold();else stopHold();$('#hold').hidden=!(n===2&&BOOKING_MODE==='HOLD_2HR')}
+let hi,hend;function startHold(){stopHold();hend=Date.now()+72e5;const tick=()=>{const r=hend-Date.now();if(r<=0){stopHold();toast(t('expired'));goStep(1);return}const h=Math.floor(r/36e5),mi=Math.floor(r%36e5/6e4),se=Math.floor(r%6e4/1e3);$('#tm').textContent=[h,mi,se].map(x=>String(x).padStart(2,'0')).join(':')};tick();hi=setInterval(tick,1000)}
+function stopHold(){clearInterval(hi)}
+const phoneOk=v=>{const d=v.replace(/[\s\-()]/g,'').replace(/^\+/,'');return /^(60|0)1\d{8,9}$/.test(d)}
+function validate(){errs();let ok=true;const n=nights();
+if(!S.ci||S.ci<kl()){$('#e_d').textContent=t('ePast');ok=false}else if(n<1){$('#e_d').textContent=t('eRange');ok=false}
+if(S.ad<1||S.ad+S.ch>stay().max){$('#e_g').textContent=t('eG');ok=false}
+if(!$('#nm').value.trim()){$('#e_n').textContent=t('eN');ok=false}
+if(!phoneOk($('#ph').value)){$('#e_p').textContent=t('eP');ok=false}
+if(!ok){const f=$('.err:not(:empty)');f&&f.scrollIntoView({block:'center'})}return ok}
+/* ===== Voucher ===== */
+const getV=()=>{try{return JSON.parse(localStorage.getItem('mwl_voucher'))}catch(e){return null}};
+function vText(v){const s=ST.find(x=>x.id===v.stay),ao=AD.filter(a=>v.q[a.k]>0).map(a=>`${t('a_'+a.k)} ×${v.q[a.k]}`).join(', ')||t('v_none');
+return [`*${ACCOUNT_NAME}* (${t('v_demo')})`,`ID: ${v.id}`,`${t('v_stay')}: ${t('n_'+s.id)}`,`${t('v_tier')}: ${t(v.tier==='flex'?'t_flex':'t_save')}`,`${t('v_dates')}: ${v.ci} → ${v.co} (${v.n} ${t('nights')})`,`${t('v_guests')}: ${v.ad} ${t('ad')}, ${v.ch} ${t('ch')}`,`${t('v_ao')}: ${ao}`,`${t('stayTot')}: ${m(v.st)} | ${t('addTot')}: ${m(v.at)}`,`${t('payNow')}: ${m(v.pay)}`,`${t('dep')}: ${m(DEPOSIT)}`,`${t('v_guest')}: ${v.name} · ${v.phone}`,v.arr?`${t('arr')}: ${v.arr}`:'',v.notes?`${t('notes')}: ${v.notes}`:'',t('cio')].filter(Boolean).join('\n')}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showV(v){const s=ST.find(x=>x.id===v.stay),ao=AD.filter(a=>v.q[a.k]>0).map(a=>`<div class="ln"><span>${t('a_'+a.k)} ×${v.q[a.k]}</span><span>${m(a.p*v.q[a.k])}</span></div>`).join('');
+$('#vcard').innerHTML=`<h3>${ACCOUNT_NAME}</h3><div class="id">${v.id}</div><p class="note">${t('v_demo')}</p>
+<div class="ln"><span>${t('v_stay')}</span><b>${t('n_'+s.id)}</b></div><div class="ln"><span>${t('v_tier')}</span><b>${t(v.tier==='flex'?'t_flex':'t_save')}</b></div>
+<div class="ln"><span>${t('v_dates')}</span><b>${v.ci} → ${v.co} · ${v.n} ${t('nights')}</b></div><div class="ln"><span>${t('v_guests')}</span><b>${v.ad} ${t('ad')} · ${v.ch} ${t('ch')}</b></div>
+<div class="ln"><span>${t('v_guest')}</span><b>${esc(v.name)} · ${esc(v.phone)}</b></div><hr>
+<div class="ln"><span>${t('stayTot')}</span><span>${m(v.st)}</span></div>${ao}<div class="ln t"><span>${t('payNow')}</span><span>${m(v.pay)}</span></div>
+<div class="ln d"><span>${t('dep')}</span><span>${m(DEPOSIT)}</span></div><p class="note">${t('v_depn')}</p><p class="note">${t('cio')}</p>
+<p class="note"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wz}" target="_blank" rel="noopener">Waze</a></p>`;
+$('#vm').dataset.v=JSON.stringify(v);closeL($('#drawer'));openL($('#vm'))}
+const curV=()=>{try{return JSON.parse($('#vm').dataset.v)}catch(e){return getV()}};
+function genV(){if(BOOKING_MODE==='INSTANT_100'&&!S.slip){$('#e_s').textContent=t('eS');return}if(!validate()){goStep(1);return}
+const c=calc(),al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=al[Math.floor(Math.random()*al.length)];
+const v={id:'MWL-'+kl().replace(/-/g,'')+'-'+r,stay:S.stay,tier:S.tier,q:{...S.q},ci:S.ci,co:S.co,n:c.n,ad:S.ad,ch:S.ch,st:c.st,at:c.at,pay:c.pay,name:$('#nm').value.trim(),phone:$('#ph').value.trim(),arr:$('#ar').value,notes:$('#nt').value.trim()};
+try{localStorage.setItem('mwl_voucher',JSON.stringify(v));localStorage.setItem('mwl_phone',v.phone);localStorage.setItem('mwl_name',v.name)}catch(e){}
+stopHold();renderPill();showV(v)}
+/* ===== Events ===== */
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
+if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('mwl_lang',L)}catch(x){}renderStatic();if(!$('#vm').hidden)showV(curV())}
+else if(b.dataset.tab){tab=b.dataset.tab;renderStatic()}
+else if(b.dataset.book)openDrawer(b.dataset.book)
+else if(b.dataset.c){const k=b.dataset.c,d=+b.dataset.d;S[k]=Math.max(k==='ad'?1:0,S[k]+d);if(S.ad+S.ch>stay().max){S[k]-=d;toast(t('capn',{n:stay().max}))}sync()}
+else if(b.dataset.as){const k=b.dataset.as,d=+b.dataset.d,mx=k==='walk'?S.ad+S.ch:20;S.q[k]=Math.min(mx,Math.max(1,(S.q[k]||1)+d));sync()}
+else if(b.id==='dX')closeL($('#drawer'));else if(b.id==='vX')closeL($('#vm'));
+else if(b.id==='pill'){const v=getV();if(v)showV(v)}
+else if(b.id==='next'){if(validate())goStep(2)}else if(b.id==='back')goStep(1);else if(b.id==='gen')genV();
+else if(b.id==='cp')copy(ACCOUNT_NUMBER).then(ok=>toast(ok?t('copied'):ACCOUNT_NUMBER));
+else if(b.id==='rm'){S.slip=null;$('#slip').value='';$('#prev').hidden=true;sync()}
+else if(b.id==='unsure'){e.preventDefault();window.open(waLink(`${ACCOUNT_NAME}: ${t('n_'+S.stay)}, ${S.ci} → ${S.co}, ${S.ad}+${S.ch}. ${t('v_demo')}`),'_blank','noopener')}
+else if(b.id==='vwa')window.open(waLink(vText(curV())),'_blank','noopener');
+else if(b.id==='vcp')copy(vText(curV())).then(ok=>toast(ok?t('sumCopied'):t('shot')));
+else if(b.id==='vsh'){const v=curV(),txt=vText(v);if(navigator.share)navigator.share({title:v.id,text:txt}).catch(()=>{});else copy(txt).then(()=>toast(t('sumCopied')))}
+else if(b.id==='vs'){const v=curV();const go=()=>window.html2canvas($('#vcard'),{backgroundColor:'#ffffff',scale:2}).then(c=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=v.id+'.png';a.click()}).catch(()=>toast(t('shot')));
+if(window.html2canvas)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=go;s.onerror=()=>toast(t('shot'));document.head.appendChild(s)}}});
+document.addEventListener('change',e=>{const x=e.target;
+if(x.id==='fs'){S.stay=x.value;sync()}else if(x.name==='tr'){S.tier=x.value;sync()}
+else if(x.dataset.ac){S.q[x.dataset.ac]=x.checked?1:0;sync()}
+else if(x.id==='ci'){S.ci=x.value;if(!S.co||S.co<=S.ci)S.co=addD(S.ci,1);sync()}else if(x.id==='co'){S.co=x.value;sync()}
+else if(x.id==='slip'){const f=x.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('#e_s').textContent=t('eImg');x.value='';return}$('#e_s').textContent='';S.slip=f;$('#pimg').src=URL.createObjectURL(f);$('#prev').hidden=false;sync()}});
+try{const p=localStorage.getItem('mwl_phone'),n=localStorage.getItem('mwl_name');if(p)$('#ph').value=p;if(n)$('#nm').value=n}catch(e){}
+$('#heroImg').src=IMG.hero;
+renderStatic();
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1}):null;
+$$('.reveal').forEach(e=>io?io.observe(e):e.classList.add('in'));
+</script>
 </body>
 </html>
