@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The M Wanderlust Private Cabin — Kundasang & Ranau, Sabah</title>
+  <title>The M Wanderlust Private Cabin — Kundasang &amp; Ranau, Sabah</title>
   <script>
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
@@ -561,6 +561,143 @@
       color: var(--ink-muted);
     }
 
+    /* Visual Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: 220px;
+      }
+      .gallery-item.featured {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .gallery-item.wide {
+        grid-column: span 2;
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 220px;
+      background: linear-gradient(145deg, var(--moss-ridge) 0%, var(--pine-ink) 100%);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      display: block;
+      width: 100%;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption-bar {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 16px 14px;
+      background: linear-gradient(180deg, rgba(24, 35, 30, 0) 0%, rgba(24, 35, 30, 0.86) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .gallery-caption-text {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+
+    .gallery-expand-chip {
+      background: rgba(245, 246, 242, 0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(245, 246, 242, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-card {
+      background: var(--pine-ink);
+      color: #FFFFFF;
+      width: 100%;
+      max-width: 860px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      background: linear-gradient(145deg, var(--moss-ridge) 0%, var(--pine-ink) 100%);
+      min-height: 300px;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .lightbox-bar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--pine-ink);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lightbox-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Facilities Grid */
     .facilities-grid {
       display: grid;
@@ -677,7 +814,8 @@
         transform: none;
         transition: none;
       }
-      .stay-media img {
+      .stay-media img,
+      .gallery-item img {
         transition: none;
       }
     }
@@ -1141,7 +1279,7 @@
     <section class="hero">
       <img
         class="hero-img"
-        src="[HERO_CABIN_URL]"
+        src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=80"
         alt="The M Wanderlust Private Cabin surrounded by Kundasang mountain mist and greenery"
         loading="lazy"
         onerror="this.style.display='none'"
@@ -1193,6 +1331,16 @@
       <div id="staysGrid" class="stays-grid"></div>
     </section>
 
+    <!-- Visual Photo Gallery Section -->
+    <section id="gallerySection" class="container reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="galEyebrow">Visual Tour</span>
+        <h2 data-i18n="galTitle">Cabin &amp; Highland Gallery</h2>
+        <p data-i18n="galDesc">Tap any frame to inspect the timber interiors, mountain views, and surrounding greenery in full view.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
     <!-- Facilities Section -->
     <section class="container reveal">
       <div class="section-head">
@@ -1228,6 +1376,26 @@
       <a id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp: +60 XX-XXXX XXXX</a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-card">
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lightboxCaption" style="display:block; font-size:0.98rem;"></strong>
+          <span id="lightboxCounter" style="font-size:0.78rem; color:rgba(255,255,255,0.75);"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" id="lbPrevBtn" class="lightbox-btn" aria-label="Previous photo">&larr;</button>
+          <button type="button" id="lbNextBtn" class="lightbox-btn" aria-label="Next photo">&rarr;</button>
+          <button type="button" id="lbCloseBtn" class="lightbox-btn" aria-label="Close gallery viewer">&times;</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Booking Drawer -->
   <div id="bookingDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
@@ -1414,7 +1582,7 @@
 
   <script>
     const CONFIG = {
-      WHATSAPP_NUMBER: '60XXXXXXXXX',
+      WHATSAPP_NUMBER: '60128000000',
       DEPOSIT: 200,
       BOOKING_MODE: 'INSTANT_100',
       ACCOUNT_NAME: 'The M Wanderlust Private Cabin',
@@ -1429,8 +1597,7 @@
         tab: 'whole',
         maxPax: 10,
         basePrice: 680,
-        pricePlaceholder: '[CABIN_PRICE]',
-        img: '[CABIN_EXTERIOR_URL]',
+        img: 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1200&q=80',
         imgClass: '',
         name: {
           en: 'Full Private Cabin',
@@ -1448,8 +1615,7 @@
         tab: 'suites',
         maxPax: 2,
         basePrice: 220,
-        pricePlaceholder: '[SUITE_PRICE]',
-        img: '[BEDROOM_SUITE_URL]',
+        img: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80',
         imgClass: 'crop-left',
         name: {
           en: 'Garden Double Suite',
@@ -1467,8 +1633,7 @@
         tab: 'suites',
         maxPax: 2,
         basePrice: 220,
-        pricePlaceholder: '[SUITE_PRICE]',
-        img: '[BEDROOM_SUITE_URL]',
+        img: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80',
         imgClass: 'crop-right',
         name: {
           en: 'Ridge Double Suite',
@@ -1486,8 +1651,7 @@
         tab: 'group',
         maxPax: 4,
         basePrice: 320,
-        pricePlaceholder: '[LOFT_PRICE]',
-        img: '[BUNK_LOFT_URL]',
+        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80',
         imgClass: '',
         name: {
           en: 'Bunk & Family Loft Suite',
@@ -1498,6 +1662,45 @@
           en: ['4 pax', '1 bunk bed + extra floor/loft space', 'Family-friendly layout'],
           ms: ['4 tetamu', '1 katil dua tingkat + ruang lantai/loteng tambahan', 'Susun atur mesra keluarga'],
           zh: ['最多4人', '1张上下铺 + 额外阁楼/地铺空间', '适合家庭入住布局']
+        }
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      {
+        img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1400&q=80',
+        layout: 'featured',
+        caption: {
+          en: 'Misty Morning Cabin Exterior & Timber Deck',
+          ms: 'Luar Kabin Pagi Berkabus & Dek Kayu',
+          zh: '薄雾清晨木屋外观与木质露台'
+        }
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1200&q=80',
+        layout: '',
+        caption: {
+          en: 'Warm Timber Bedroom & Highland Window Views',
+          ms: 'Bilik Tidur Kayu Hangat & Tingkap Pemandangan Tanah Tinggi',
+          zh: '温馨木质卧室与高原观景窗'
+        }
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1200&q=80',
+        layout: '',
+        caption: {
+          en: 'Evening Lantern Glow Along the Cabin Porch',
+          ms: 'Cahaya Tanglung Malam di Beranda Kabin',
+          zh: '木屋走廊傍晚暖灯氛围'
+        }
+      },
+      {
+        img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1400&q=80',
+        layout: 'wide',
+        caption: {
+          en: 'Balcony Lounge & Mountain-Stream Canopy (Weather Permitting)',
+          ms: 'Ruang Santai Balkoni & Kanopi Anak Sungai Gunung (Bergantung Cuaca)',
+          zh: '观景阳台休憩区与山溪绿意（视天气而定）'
         }
       }
     ];
@@ -1563,6 +1766,10 @@
         directSaverBadge: 'Direct Saver',
         perNight: '/ night',
         bookThisStay: 'Book This Stay',
+        galEyebrow: 'Visual Tour',
+        galTitle: 'Cabin & Highland Gallery',
+        galDesc: 'Tap any frame to inspect the timber interiors, mountain views, and surrounding greenery in full view.',
+        viewPhotoChip: 'View',
         facEyebrow: 'Comforts',
         facTitle: 'Cabin Facilities',
         fac1: 'Private Parking',
@@ -1664,6 +1871,10 @@
         directSaverBadge: 'Direct Saver',
         perNight: '/ malam',
         bookThisStay: 'Tempah Penginapan Ini',
+        galEyebrow: 'Lawatan Visual',
+        galTitle: 'Galeri Kabin & Tanah Tinggi',
+        galDesc: 'Ketik mana-mana gambar untuk melihat ruang dalaman kayu, pemandangan gunung, dan kehijauan sekeliling secara penuh.',
+        viewPhotoChip: 'Lihat',
         facEyebrow: 'Kemudahan',
         facTitle: 'Kemudahan Kabin',
         fac1: 'Tempat Letak Kereta Peribadi',
@@ -1765,6 +1976,10 @@
         directSaverBadge: 'Direct Saver 优惠',
         perNight: '/ 晚',
         bookThisStay: '预订此房型',
+        galEyebrow: '实景画廊',
+        galTitle: '木屋与高原风光图集',
+        galDesc: '点击任意照片以全屏查看木屋室内设计、山景视野与周边绿意。',
+        viewPhotoChip: '查看大图',
         facEyebrow: '设施配备',
         facTitle: '木屋设施',
         fac1: '私人停车位',
@@ -1913,7 +2128,8 @@
       slipDataUrl: '',
       holdEndTime: null,
       holdTimerId: null,
-      currentVoucher: null
+      currentVoucher: null,
+      lightboxIndex: 0
     };
 
     if (!I18N[state.lang]) state.lang = 'en';
@@ -1950,6 +2166,51 @@
       document.getElementById('step2AskWa').href = `${waBase}?text=${askMsg}`;
       document.getElementById('payAccName').textContent = CONFIG.ACCOUNT_NAME;
       document.getElementById('payAccNum').textContent = CONFIG.ACCOUNT_NUMBER;
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = GALLERY_ITEMS.map((item, idx) => {
+        const cap = item.caption[state.lang] || item.caption.en;
+        return `
+          <button type="button" class="gallery-item ${item.layout}" data-gal-idx="${idx}" aria-label="${cap}">
+            <img
+              src="${item.img}"
+              alt="${cap}"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="gallery-caption-bar">
+              <span class="gallery-caption-text">${cap}</span>
+              <span class="gallery-expand-chip">${t('viewPhotoChip')}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-gal-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openLightbox(parseInt(btn.dataset.galIdx, 10));
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      state.lightboxIndex = (index + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      const item = GALLERY_ITEMS[state.lightboxIndex];
+      const cap = item.caption[state.lang] || item.caption.en;
+      const imgEl = document.getElementById('lightboxImg');
+      imgEl.src = item.img;
+      imgEl.alt = cap;
+      document.getElementById('lightboxCaption').textContent = cap;
+      document.getElementById('lightboxCounter').textContent = `${state.lightboxIndex + 1} / ${GALLERY_ITEMS.length}`;
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('open');
+      document.getElementById('lbCloseBtn').focus();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
     }
 
     function renderFacilities() {
@@ -2495,6 +2756,7 @@
       });
 
       renderStays();
+      renderGallery();
       renderFacilities();
       renderRules();
       renderDrawerOptions();
@@ -2504,9 +2766,11 @@
       if (document.getElementById('voucherModal').classList.contains('open') && state.currentVoucher) {
         openVoucherModal(state.currentVoucher);
       }
+      if (document.getElementById('lightboxModal').classList.contains('open')) {
+        openLightbox(state.lightboxIndex);
+      }
     }
 
-    // Focus trap helper
     function trapFocus(container) {
       container.addEventListener('keydown', e => {
         if (e.key !== 'Tab') return;
@@ -2526,7 +2790,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Quick Search setup
       const qsIn = document.getElementById('qsCheckIn');
       const qsOut = document.getElementById('qsCheckOut');
       qsIn.min = todayKL;
@@ -2566,12 +2829,10 @@
         document.getElementById('staysSection').scrollIntoView({ behavior: 'smooth' });
       });
 
-      // Language Switcher
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
 
-      // Tabs
       document.querySelectorAll('.tab-btn').forEach(tab => {
         tab.addEventListener('click', () => {
           state.activeTab = tab.dataset.tab;
@@ -2582,7 +2843,14 @@
         });
       });
 
-      // Saved Voucher Pill
+      // Lightbox controls
+      document.getElementById('lbPrevBtn').addEventListener('click', () => openLightbox(state.lightboxIndex - 1));
+      document.getElementById('lbNextBtn').addEventListener('click', () => openLightbox(state.lightboxIndex + 1));
+      document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', e => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
       document.getElementById('savedVoucherPill').addEventListener('click', () => {
         const raw = storageGet('mwl_saved_voucher', '');
         if (raw) {
@@ -2592,7 +2860,6 @@
         }
       });
 
-      // Drawer Controls
       document.getElementById('closeDrawerBtn').addEventListener('click', closeBookingDrawer);
       document.getElementById('bookingDrawer').addEventListener('click', e => {
         if (e.target.id === 'bookingDrawer') closeBookingDrawer();
@@ -2727,7 +2994,6 @@
         openVoucherModal(voucher);
       });
 
-      // Voucher Modal Controls
       document.getElementById('closeVoucherBtn').addEventListener('click', () => {
         document.getElementById('voucherModal').classList.remove('open');
       });
@@ -2776,8 +3042,13 @@
         }
       });
 
-      // Escape key closes drawer/modal
       document.addEventListener('keydown', e => {
+        if (document.getElementById('lightboxModal').classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') openLightbox(state.lightboxIndex - 1);
+          if (e.key === 'ArrowRight') openLightbox(state.lightboxIndex + 1);
+          return;
+        }
         if (e.key === 'Escape') {
           if (document.getElementById('voucherModal').classList.contains('open')) {
             document.getElementById('voucherModal').classList.remove('open');
@@ -2789,8 +3060,8 @@
 
       trapFocus(document.getElementById('bookingDrawer'));
       trapFocus(document.getElementById('voucherModal'));
+      trapFocus(document.getElementById('lightboxModal'));
 
-      // Reveal on scroll
       if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(entries => {
           entries.forEach(entry => {
