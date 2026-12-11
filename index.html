@@ -1,350 +1,2813 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The M Wanderlust Private Cabin · Sample Design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--mist-linen:#F5F6F2;--pine-ink:#18231E;--moss-ridge:#2C4A3E;--sunlit-amber:#C88A3B;--card:#fff;--line:#dde2da;--muted:#55645c;--err:#a62d2d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--mist-linen);color:var(--pine-ink);font:400 16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5rem}
-img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--sunlit-amber);outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
-section.blk{padding:56px 0}
-.sample{position:sticky;top:0;z-index:50;background:var(--pine-ink);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:8px}
-.logo{font:700 18px Fraunces,serif;color:var(--moss-ridge)}
-.lang{display:flex;gap:4px}.lang button{min-height:44px;min-width:44px;border:1px solid var(--line);background:#fff;border-radius:999px;font:600 14px inherit;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--moss-ridge);color:#fff;border-color:var(--moss-ridge)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--moss-ridge);color:#fff;font:700 15px inherit;cursor:pointer;text-decoration:none}
-.btn:hover{background:#223a30}.btn.amber{background:var(--sunlit-amber);color:#1b1206}.btn.ghost{background:#fff;color:var(--moss-ridge);border:1.5px solid var(--moss-ridge)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.ph{background:linear-gradient(135deg,var(--moss-ridge),var(--pine-ink));position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
-.hero{position:relative;min-height:520px;color:#fff;display:flex;align-items:flex-end}
-.hero .ph{position:absolute;inset:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,35,30,.85),rgba(24,35,30,.2))}
-.hero .wrap{position:relative;z-index:2;padding-bottom:32px;padding-top:80px}
-.badge{display:inline-block;background:var(--sunlit-amber);color:#1b1206;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
-.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:12px 0 6px;max-width:700px}
-.search{background:rgba(245,246,242,.97);color:var(--pine-ink);border-radius:20px;padding:16px;margin-top:20px;display:grid;gap:10px;grid-template-columns:1fr 1fr;box-shadow:0 12px 34px rgba(0,0,0,.25)}
-.search .btn{grid-column:1/-1}
-label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px}
-input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--pine-ink)}
-.err{color:var(--err);font-size:13px;min-height:1px;margin:3px 0 0}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.fac{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 4px 18px rgba(24,35,30,.07);text-align:center;font-weight:600;font-size:14px}
-.fac svg{width:32px;height:32px;stroke:var(--moss-ridge);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
-.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 14px inherit;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--moss-ridge);color:#fff;border-color:var(--moss-ridge)}
-.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px rgba(24,35,30,.1);display:flex;flex-direction:column}
-.card .ph{height:190px}.cb{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.cb p{margin:0;font-size:14px;color:var(--muted)}
-.cb .btn{margin-top:auto}.pr b{font:700 22px Fraunces,serif;color:var(--moss-ridge)}.cap{color:var(--sunlit-amber)!important;font-weight:700}
-.box{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 8px 26px rgba(24,35,30,.08)}
-.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.box ul{padding-left:18px;margin:0}.box li{margin:6px 0}
-.navb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-footer{background:var(--pine-ink);color:#d9e0da;padding:32px 0;text-align:center;font-size:14px}footer a{color:var(--sunlit-amber)}
-.reveal{opacity:0;transform:translateY(18px);transition:.6s}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-/* drawer & modal */
-.layer{position:fixed;inset:0;z-index:100;background:rgba(24,35,30,.55);display:flex;align-items:flex-end;justify-content:center}
-.layer[hidden]{display:none}
-.sheet{background:var(--mist-linen);width:100%;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px 0;outline:0;position:relative}
-@media(min-width:800px){.layer.side{justify-content:flex-end;align-items:stretch}.layer.side .sheet{width:540px;max-height:none;height:100%;border-radius:24px 0 0 24px}.layer.mod{align-items:center}.layer.mod .sheet{max-width:560px;border-radius:24px;max-height:92vh;padding-bottom:18px}}
-.sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.x{min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
-.pill{width:100%;min-height:44px;border:1.5px dashed var(--sunlit-amber);background:#fff7ea;border-radius:999px;font:600 14px inherit;cursor:pointer;margin:8px 0}
-.fld{margin:12px 0}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-fieldset{border:0;padding:0;margin:14px 0}legend{font-weight:700;margin-bottom:6px}
-.opt,.ao{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;min-height:44px}
-.opt label,.ao label{display:flex;gap:10px;align-items:center;margin:0;color:var(--pine-ink);font-size:14px;flex:1;cursor:pointer}
-.opt input,.ao input[type=checkbox]{width:22px;min-height:22px;flex:none}
-.opt small,.ao small{display:block;color:var(--muted);font-weight:400}
-.step{display:flex;align-items:center;gap:8px}.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--moss-ridge);background:#fff;font-size:20px;cursor:pointer}
-.step output{min-width:24px;text-align:center;font-weight:700}
-.note{font-size:13px;color:var(--muted)}
-.stick{position:sticky;bottom:0;background:#fff;margin:14px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(24,35,30,.12);border-radius:18px 18px 0 0}
-.ln{display:flex;justify-content:space-between;font-size:14px;margin:2px 0}.ln.t{font-weight:700;font-size:17px;color:var(--moss-ridge)}.ln.d{color:var(--muted)}
-.stick .btn{width:100%;margin-top:8px}
-.bank{background:linear-gradient(135deg,var(--moss-ridge),var(--pine-ink));color:#fff;border-radius:20px;padding:20px;margin:12px 0}
-.bank h3{color:var(--sunlit-amber)}.bank .num{font:700 24px/1.2 Fraunces,serif;letter-spacing:.05em;margin:6px 0 12px}
-.alert{background:#fff7ea;border-left:4px solid var(--sunlit-amber);padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}
-.prev{position:relative;margin-top:8px}.prev img{max-height:220px;border-radius:12px;margin:auto}
-#vcard{background:#fff;border-radius:18px;padding:20px;border:2px solid var(--moss-ridge);margin:12px 0}
-#vcard h3{color:var(--moss-ridge)}#vcard .id{font:700 20px Fraunces,serif;color:var(--sunlit-amber)}
-.acts{display:grid;gap:8px;grid-template-columns:1fr 1fr;padding-bottom:6px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pine-ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:200;max-width:90vw;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.toast[hidden]{display:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The M Wanderlust Private Cabin — Kundasang & Ranau, Sabah</title>
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    (function () {
+      function forceTop() {
+        var html = document.documentElement;
+        var prevBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        if (window.location.hash) {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (e) {}
+        }
+        html.style.scrollBehavior = prevBehavior;
+      }
+      forceTop();
+      document.addEventListener('DOMContentLoaded', forceTop);
+      window.addEventListener('load', forceTop);
+      window.addEventListener('pageshow', forceTop);
+      setTimeout(forceTop, 100);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --mist-linen: #F5F6F2;
+      --pine-ink: #18231E;
+      --moss-ridge: #2C4A3E;
+      --sunlit-amber: #C88A3B;
+      --surface-card: #FFFFFF;
+      --surface-muted: #EAECE5;
+      --border-soft: rgba(24, 35, 30, 0.12);
+      --ink-muted: #4A5A52;
+      --danger: #B9382C;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 10px 30px rgba(24, 35, 30, 0.07);
+      --shadow-elevated: 0 20px 50px rgba(24, 35, 30, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--mist-linen);
+      color: var(--pine-ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sunlit-amber);
+      outline-offset: 2px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    /* Sample Banner */
+    .sample-banner {
+      background: var(--pine-ink);
+      color: var(--mist-linen);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 7px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    /* Top Header */
+    .site-header {
+      background: rgba(245, 246, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 30px;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--pine-ink);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-muted);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--pine-ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      min-height: 36px;
+      min-width: 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--moss-ridge);
+      color: #FFFFFF;
+    }
+
+    .saved-voucher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sunlit-amber);
+      color: var(--pine-ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 13px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .saved-voucher-pill[hidden] {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: flex-end;
+      background: linear-gradient(155deg, var(--moss-ridge) 0%, var(--pine-ink) 100%);
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24, 35, 30, 0.35) 0%, rgba(24, 35, 30, 0.84) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 16px 36px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245, 246, 242, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(245, 246, 242, 0.3);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      max-width: 720px;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: rgba(245, 246, 242, 0.92);
+      max-width: 620px;
+      margin: 0 0 24px;
+    }
+
+    /* Quick Stay Search Bar */
+    .search-bar {
+      background: var(--surface-card);
+      color: var(--pine-ink);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-elevated);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .search-bar {
+        grid-template-columns: 1.1fr 1.1fr 0.8fr 0.8fr 1.2fr;
+        align-items: end;
+      }
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .search-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .search-field input,
+    .search-field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--mist-linen);
+      color: var(--pine-ink);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--moss-ridge);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      min-height: 46px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--pine-ink);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-amber {
+      background: var(--sunlit-amber);
+      color: var(--pine-ink);
+      border: none;
+      border-radius: var(--radius-sm);
+      min-height: 46px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-amber:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pine-ink);
+      border: 1.5px solid var(--moss-ridge);
+      border-radius: var(--radius-sm);
+      min-height: 44px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 16px;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--moss-ridge);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      margin: 0 0 8px;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 650px;
+    }
+
+    /* Filter Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-card);
+      color: var(--pine-ink);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--moss-ridge);
+      color: #FFFFFF;
+      border-color: var(--moss-ridge);
+    }
+
+    /* Stays Grid */
+    .stays-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .stays-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stay-card {
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stay-card[hidden] {
+      display: none;
+    }
+
+    .stay-media {
+      position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, var(--moss-ridge) 0%, var(--pine-ink) 100%);
+      overflow: hidden;
+    }
+
+    .stay-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .stay-card:hover .stay-media img {
+      transform: scale(1.03);
+    }
+
+    .crop-left {
+      object-position: 18% center;
+    }
+
+    .crop-right {
+      object-position: 82% center;
+    }
+
+    .cap-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(24, 35, 30, 0.85);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .stay-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .stay-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .stay-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stay-features li {
+      background: var(--mist-linen);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .stay-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .price-tag {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .price-amount {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--moss-ridge);
+    }
+
+    .price-unit {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Facilities Grid */
+    .facilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .facilities-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .facility-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .facility-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      color: var(--moss-ridge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .facility-text {
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* House Rules & Location Split */
+    .info-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 820px) {
+      .info-split {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .info-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0 0 14px;
+    }
+
+    .rules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-list li {
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.94rem;
+    }
+
+    .rules-list li::before {
+      content: "•";
+      color: var(--sunlit-amber);
+      font-weight: 700;
+      position: absolute;
+      left: 4px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .stay-media img {
+        transition: none;
+      }
+    }
+
+    /* Booking Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 35, 30, 0.6);
+      z-index: 80;
+      display: none;
+      justify-content: flex-end;
+      align-items: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 760px) {
+      .drawer-backdrop {
+        align-items: stretch;
+      }
+    }
+
+    .drawer-panel {
+      background: var(--mist-linen);
+      width: 100%;
+      max-height: 92vh;
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    @media (min-width: 760px) {
+      .drawer-panel {
+        width: 520px;
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+      }
+    }
+
+    .drawer-header {
+      background: var(--surface-card);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .icon-close {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--mist-linen);
+      color: var(--pine-ink);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-card);
+      color: var(--pine-ink);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .counter-box {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stepper-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--mist-linen);
+      color: var(--pine-ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tier-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tier-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .tier-card.selected {
+      border-color: var(--moss-ridge);
+      background: rgba(44, 74, 62, 0.06);
+    }
+
+    .tier-card input[type="radio"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--moss-ridge);
+    }
+
+    .addon-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .addon-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .addon-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .addon-check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--moss-ridge);
+    }
+
+    .addon-qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .drawer-sticky-footer {
+      background: var(--surface-card);
+      border-top: 1px solid var(--border-soft);
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .breakdown-box {
+      background: var(--mist-linen);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 5px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .breakdown-total {
+      font-weight: 700;
+      font-size: 0.98rem;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 6px;
+      margin-top: 2px;
+      color: var(--moss-ridge);
+    }
+
+    /* DuitNow Payment Card */
+    .payment-card {
+      background: var(--surface-card);
+      border: 2px solid #ED2C67;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .duitnow-badge {
+      background: #ED2C67;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .qr-box {
+      width: 148px;
+      height: 148px;
+      border: 2px dashed #ED2C67;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFF5F8;
+      padding: 10px;
+    }
+
+    .acc-copy-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mist-linen);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hold-banner {
+      background: #FFF4E5;
+      border: 1px solid var(--sunlit-amber);
+      color: var(--pine-ink);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .slip-preview {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      max-height: 180px;
+    }
+
+    .slip-preview img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      background: #111;
+    }
+
+    /* Voucher Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 35, 30, 0.72);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--mist-linen);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .voucher-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      color: var(--pine-ink);
+    }
+
+    .voucher-top {
+      border-bottom: 2px dashed var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .voucher-id {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface-muted);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .voucher-grid {
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .voucher-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 500px) {
+      .voucher-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: calc(100% - 32px);
+      max-width: 420px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--pine-ink);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-elevated);
+      text-align: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--pine-ink);
+      color: var(--mist-linen);
+      padding: 36px 16px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner a {
+      color: var(--sunlit-amber);
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-<div class="sample" role="note" data-i18n="sample"></div>
-<div class="wrap top"><div class="logo">The M Wanderlust</div><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ms">BM</button><button data-l="zh">中文</button></div></div>
+  <div class="sample-banner" data-i18n="sampleBanner">Sample design · Unofficial demo</div>
 
-<header class="hero"><div class="ph"><img id="heroImg" alt="The M Wanderlust Private Cabin surrounded by Kundasang highland forest" onerror="this.remove()"></div>
-<div class="wrap"><span class="badge" data-i18n="badge"></span><h1 data-i18n="h1"></h1><p data-i18n="sub" style="max-width:560px;margin:0"></p>
-<form class="search" id="hf" novalidate>
-<div><label for="hci" data-i18n="ci"></label><input type="date" id="hci"></div>
-<div><label for="hco" data-i18n="co"></label><input type="date" id="hco"></div>
-<div><label for="had" data-i18n="ad"></label><select id="had"></select></div>
-<div><label for="hch" data-i18n="ch"></label><select id="hch"></select></div>
-<div class="err" id="herr" role="alert" style="grid-column:1/-1"></div>
-<button class="btn amber" type="submit" data-i18n="check"></button></form></div></header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="The M Wanderlust Private Cabin">
+        <span class="brand-title">The M Wanderlust Private Cabin</span>
+        <span class="brand-sub" data-i18n="brandLocation">Kundasang · Ranau, Sabah</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" id="savedVoucherPill" class="saved-voucher-pill" hidden></button>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ms" aria-pressed="false">BM</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<main>
-<section class="blk"><div class="wrap reveal"><h2 data-i18n="facT"></h2><div class="grid" id="fac"></div></div></section>
-<section class="blk" id="stays" style="padding-top:0"><div class="wrap reveal"><h2 data-i18n="stayT"></h2>
-<div class="tabs" role="tablist" id="tabs"></div><div class="cards" id="grid" role="tabpanel"></div></div></section>
-<section class="blk" style="padding-top:0"><div class="wrap two reveal">
-<div class="box"><h2 data-i18n="rulesT"></h2><ul id="rules"></ul></div>
-<div class="box"><h2 data-i18n="navT"></h2><p data-i18n="addr"></p><div class="navb"><a class="btn" id="gm" target="_blank" rel="noopener" data-i18n="gmaps"></a><a class="btn ghost" id="wz" target="_blank" rel="noopener" data-i18n="waze"></a></div></div>
-</div></section></main>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <img
+        class="hero-img"
+        src="[HERO_CABIN_URL]"
+        alt="The M Wanderlust Private Cabin surrounded by Kundasang mountain mist and greenery"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-badge" data-i18n="heroBadge">Kundasang &amp; Ranau · Private Cabin</span>
+        <h1 data-i18n="heroHeadline">Misty Highland Mornings &amp; Quiet Mountain-Stream Timber Stays</h1>
+        <p class="hero-lead" data-i18n="heroSub">A peaceful timber retreat tucked along Jalan Kundasang Kauluan, Ranau—crafted for slow highland air, family gatherings, and starlit evenings.</p>
 
-<footer><div class="wrap"><p data-i18n="craft"></p><p>Jalan Kundasang Kauluan, 89300 Ranau, Sabah</p><p><a id="fwa" target="_blank" rel="noopener">WhatsApp [+60 XX-XXXX XXXX]</a></p></div></footer>
+        <form id="quickSearchForm" class="search-bar" novalidate>
+          <div class="search-field">
+            <label for="qsCheckIn" data-i18n="labelCheckIn">Check-In</label>
+            <input type="date" id="qsCheckIn" required />
+          </div>
+          <div class="search-field">
+            <label for="qsCheckOut" data-i18n="labelCheckOut">Check-Out</label>
+            <input type="date" id="qsCheckOut" required />
+          </div>
+          <div class="search-field">
+            <label for="qsAdults" data-i18n="labelAdults">Adults</label>
+            <select id="qsAdults"></select>
+          </div>
+          <div class="search-field">
+            <label for="qsChildren" data-i18n="labelChildren">Children</label>
+            <select id="qsChildren"></select>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="heroCta">Check Cabin Availability</button>
+        </form>
+        <p id="qsError" class="error-msg" role="alert" style="margin-top:8px; color:#FFD2CC;"></p>
+      </div>
+    </section>
 
-<!-- Drawer -->
-<div class="layer side" id="drawer" hidden><div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dT">
-<div class="sh"><h2 id="dT" data-i18n="bTitle"></h2><button class="x" id="dX" aria-label="Close">×</button></div>
-<button class="pill" id="pill" hidden></button>
-<div id="s1">
-<div class="fld"><label for="fs" data-i18n="stay"></label><select id="fs"></select></div>
-<fieldset><legend data-i18n="tier"></legend><div class="opt"><label><input type="radio" name="tr" value="save"><span><b data-i18n="t_save"></b><small data-i18n="t_saveD"></small></span></label><b id="p_save"></b></div>
-<div class="opt"><label><input type="radio" name="tr" value="flex"><span><b data-i18n="t_flex"></b><small data-i18n="t_flexD"></small></span></label><b id="p_flex"></b></div></fieldset>
-<fieldset><legend data-i18n="addons"></legend><div id="ads"></div><p class="note" data-i18n="walkNote"></p></fieldset>
-<div class="row2"><div class="fld"><label for="ci" data-i18n="ci"></label><input type="date" id="ci"></div><div class="fld"><label for="co" data-i18n="co"></label><input type="date" id="co"></div></div>
-<p class="note"><b id="nn"></b> · <span data-i18n="cio"></span></p><p class="err" id="e_d" role="alert"></p>
-<div class="row2"><div class="fld"><label id="lad" data-i18n="ad"></label><div class="step"><button type="button" data-c="ad" data-d="-1" aria-label="−">−</button><output id="vad" aria-labelledby="lad"></output><button type="button" data-c="ad" data-d="1" aria-label="+">+</button></div></div>
-<div class="fld"><label id="lch" data-i18n="ch"></label><div class="step"><button type="button" data-c="ch" data-d="-1" aria-label="−">−</button><output id="vch" aria-labelledby="lch"></output><button type="button" data-c="ch" data-d="1" aria-label="+">+</button></div></div></div>
-<p class="note" id="capn"></p><p class="err" id="e_g" role="alert"></p>
-<div class="fld"><label for="nm"><span data-i18n="name"></span> *</label><input id="nm" autocomplete="name"><p class="err" id="e_n" role="alert"></p></div>
-<div class="fld"><label for="ph"><span data-i18n="phone"></span> *</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+60 12-345 6789"><p class="err" id="e_p" role="alert"></p></div>
-<div class="fld"><label for="ar" data-i18n="arr"></label><input id="ar" type="time"></div>
-<div class="fld"><label for="nt" data-i18n="notes"></label><textarea id="nt" rows="2"></textarea></div>
-</div>
-<div id="s2" hidden>
-<div class="alert" data-i18n="n100"></div>
-<div class="bank"><h3>DuitNow QR / Bank Transfer</h3><div class="note" style="color:#cfd8d2" data-i18n="accN"></div><div id="an"></div><div class="note" style="color:#cfd8d2;margin-top:8px" data-i18n="accNo"></div><div class="num" id="anum"></div><button class="btn amber" type="button" id="cp" data-i18n="copy"></button></div>
-<p class="note" data-i18n="demoPay"></p>
-<div class="alert" id="hold" hidden><b data-i18n="holdT"></b> <b id="tm"></b></div>
-<div class="fld"><label for="slip"><span data-i18n="slip"></span> <span id="req">*</span></label><input type="file" id="slip" accept="image/*"><p class="err" id="e_s" role="alert"></p><div class="prev" id="prev" hidden><img id="pimg" alt="Payment slip preview"><button class="btn ghost" type="button" id="rm" data-i18n="rm"></button></div></div>
-<p class="note" data-i18n="waNote"></p>
-<p class="note"><a href="#" id="unsure" data-i18n="unsure"></a></p>
-</div>
-<div class="stick"><div class="ln"><span data-i18n="stayTot"></span><span id="m1"></span></div><div class="ln"><span data-i18n="addTot"></span><span id="m2"></span></div><div class="ln t"><span data-i18n="payNow"></span><span id="m3"></span></div><div class="ln d"><span data-i18n="dep"></span><span id="m4"></span></div>
-<button class="btn" id="next" data-i18n="cont"></button><button class="btn" id="gen" hidden data-i18n="gen"></button><button class="btn ghost" id="back" hidden data-i18n="back"></button></div>
-</div></div>
+    <!-- Stays Section -->
+    <section id="staysSection" class="container reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="staysEyebrow">Accommodations</span>
+        <h2 data-i18n="staysTitle">Choose Your Highland Stay</h2>
+        <p data-i18n="staysDesc">All listed nightly rates reflect our Direct Saver rate with 100% full payment.</p>
+      </div>
 
-<!-- Voucher -->
-<div class="layer mod" id="vm" hidden><div class="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="vT">
-<div class="sh"><h2 id="vT" data-i18n="vT"></h2><button class="x" id="vX" aria-label="Close">×</button></div>
-<div id="vcard"></div>
-<div class="acts"><button class="btn" id="vs" data-i18n="save"></button><button class="btn ghost" id="vsh" data-i18n="share"></button><button class="btn amber" id="vwa" data-i18n="sendWA"></button><button class="btn ghost" id="vcp" data-i18n="copySum"></button></div>
-<p class="note" data-i18n="hint"></p>
-</div></div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      <div class="tabs-bar" role="tablist" aria-label="Stay categories">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="all" data-i18n="tabAll">All</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="whole" data-i18n="tabWhole">Whole Cabin</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="suites" data-i18n="tabSuites">Suites &amp; Rooms</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="group" data-i18n="tabGroup">Group Stays</button>
+      </div>
 
-<script>
-/* ===== CONFIG ===== */
-const WHATSAPP_NUMBER='60XXXXXXXXX',DEPOSIT=200,BOOKING_MODE='INSTANT_100',ACCOUNT_NAME='The M Wanderlust Private Cabin',ACCOUNT_NUMBER='0000 0000 0000',HALAL_CLAIM=false,MAPS_QUERY='The M Wanderlust Private Cabin Jalan Kundasang Kauluan Ranau Sabah';
-const IMG={hero:'[HERO_CABIN_URL]',cabin:'[CABIN_EXTERIOR_URL]',suite:'[BEDROOM_SUITE_URL]',loft:'[BUNK_LOFT_URL]'};
-const P={cabin:480,suite:160,loft:260,bbq:60,bed:25,walk:40}; // sample placeholder prices (RM)
-/* ===== SCROLL TOP ===== */
-try{history.scrollRestoration='manual'}catch(e){}
-function toTop(){const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,0);if(location.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{scrollTo(0,0);h.style.scrollBehavior=''},100)}
-toTop();['DOMContentLoaded','load','pageshow'].forEach(e=>addEventListener(e,toTop));
-/* ===== i18n ===== */
-const D={en:{},ms:{},zh:{}};
-function A(k,s){const p=s.split('|');D.en[k]=p[0];D.ms[k]=p[1]||p[0];D.zh[k]=p[2]||p[0]}
-A('sample','Sample design · Unofficial demo|Reka bentuk contoh · Demo tidak rasmi|设计样本 · 非官方演示');
-A('badge','Kundasang & Ranau · Private Cabin|Kundasang & Ranau · Kabin Persendirian|昆达山与拉瑙 · 私人木屋');
-A('h1','Mist, timber and a stream at your door|Kabus, kayu dan sungai di depan pintu|薄雾、木屋与门前溪流');
-A('sub','A private highland cabin near Ranau, Sabah.|Kabin tanah tinggi persendirian berhampiran Ranau, Sabah.|沙巴拉瑙附近的高地私人木屋。');
-A('ci','Check-In Date|Tarikh Daftar Masuk|入住日期');A('co','Check-Out Date|Tarikh Daftar Keluar|退房日期');
-A('ad','Adults|Dewasa|成人');A('ch','Children|Kanak-kanak|儿童');
-A('check','Check Cabin Availability|Semak Ketersediaan Kabin|查询木屋空房');
-A('facT','Facilities|Kemudahan|设施');
-A('f1','Private Parking|Parkir Persendirian|私人停车位');A('f2','Free Wi-Fi|Wi-Fi Percuma|免费 Wi-Fi');A('f3','Kitchenette & Dining Area|Dapur Kecil & Ruang Makan|小厨房与用餐区');
-A('f4','Balcony & Mountain/Stream Views (weather permitting)|Balkoni & Pemandangan Gunung/Sungai (bergantung cuaca)|阳台与山景/溪景（视天气而定）');
-A('f5','Barbecue Area|Kawasan Barbeku|烧烤区');A('f6','Washing Machine|Mesin Basuh|洗衣机');
-A('stayT','Choose Your Stay|Pilih Penginapan|选择住宿');
-A('tAll','All|Semua|全部');A('tWhole','Whole Cabin|Seluruh Kabin|整栋木屋');A('tSuites','Suites & Rooms|Suite & Bilik|套房与客房');A('tGroup','Group Stays|Penginapan Kumpulan|团体住宿');
-A('n_full','Full Private Cabin (3 Bedrooms)|Kabin Persendirian Penuh (3 Bilik)|整栋私人木屋（3 卧室）');
-A('n_gar','Garden Double Suite|Suite Berkembar Taman|花园双人套房');A('n_ridge','Ridge Double Suite|Suite Berkembar Bukit|山脊双人套房');A('n_loft','Bunk & Family Loft Suite|Suite Loteng Katil Bertingkat & Keluarga|双层床家庭阁楼套房');
-A('d_full','2 double beds + 1 bunk bed, 2 bathrooms, kitchenette, coffee/kettle, dining table, balcony with mountain & river views, washing machine|2 katil double + 1 katil bertingkat, 2 bilik air, dapur kecil, kopi/cerek, meja makan, balkoni pemandangan gunung & sungai, mesin basuh|2 张双人床 + 1 张双层床，2 间浴室，小厨房，咖啡/电水壶，餐桌，可看山景与河景的阳台，洗衣机');
-A('d_gar','1 double bed, private/shared bath access, Wi-Fi, mountain view (weather permitting)|1 katil double, akses bilik air persendirian/kongsi, Wi-Fi, pemandangan gunung (bergantung cuaca)|1 张双人床，独立/共用浴室，Wi-Fi，山景（视天气而定）');
-A('d_ridge','1 double bed, Wi-Fi, balcony access|1 katil double, Wi-Fi, akses balkoni|1 张双人床，Wi-Fi，可使用阳台');
-A('d_loft','1 bunk bed + extra floor/loft space, family-friendly layout|1 katil bertingkat + ruang lantai/loteng tambahan, susun atur mesra keluarga|1 张双层床 + 额外地铺/阁楼空间，适合家庭');
-A('pax','Up to {n} guests|Sehingga {n} tetamu|最多 {n} 位客人');A('night','/ night (Direct Saver)|/ malam (Direct Saver)|/ 晚（直订优惠价）');A('book','Book This Stay|Tempah Penginapan Ini|预订此住宿');
-A('rulesT','House Rules|Peraturan Rumah|入住须知');
-A('r1','Check-In 14:00 · Check-Out 12:00|Daftar masuk 14:00 · Daftar keluar 12:00|入住 14:00 · 退房 12:00');
-A('r2','RM 200 refundable security deposit (paid on arrival)|Deposit keselamatan RM 200 boleh dikembalikan (dibayar semasa tiba)|RM 200 可退还押金（抵达时支付）');
-A('r3','Non-smoking indoors|Dilarang merokok di dalam|室内禁烟');A('r4','No parties or events|Tiada parti atau acara|禁止派对或活动');
-A('r5','Uneven/rural access road near stream — drive carefully|Jalan luar bandar tidak rata berhampiran sungai — pandu berhati-hati|溪边乡间道路不平，请小心驾驶');
-A('r6','[Other host rule — to be confirmed by owner]|[Peraturan tuan rumah lain — akan disahkan pemilik]|[其他房东规定 — 待屋主确认]');
-A('navT','Getting Here|Cara ke Sini|前往方式');A('addr','Jalan Kundasang Kauluan, 89300 Ranau, Sabah (approx. 101 km / ~2 hrs from Kota Kinabalu Airport; ~11.1 km from Ranau town).|Jalan Kundasang Kauluan, 89300 Ranau, Sabah (kira-kira 101 km / ~2 jam dari Lapangan Terbang Kota Kinabalu; ~11.1 km dari pekan Ranau).|Jalan Kundasang Kauluan, 89300 Ranau, Sabah（距亚庇机场约 101 公里/约 2 小时车程；距拉瑙镇约 11.1 公里）。');
-A('gmaps','Open in Google Maps|Buka di Google Maps|在 Google 地图打开');A('waze','Open in Waze|Buka di Waze|在 Waze 打开');
-A('craft','Interactive Web Demo crafted by @_HSTUDIO24|Demo Web Interaktif dicipta oleh @_HSTUDIO24|互动网页演示由 @_HSTUDIO24 制作');
-A('bTitle','Book Your Stay|Tempah Penginapan|预订住宿');A('stay','Stay|Penginapan|住宿');A('tier','Rate|Kadar|价格方案');
-A('t_save','Direct Saver|Direct Saver|直订优惠');A('t_saveD','100% payment, best price. 1 free reschedule if notified 7 days before check-in.|Bayaran 100%, harga terbaik. 1 kali tukar tarikh percuma jika dimaklumkan 7 hari sebelum daftar masuk.|全额付款，最优价。入住前 7 天通知可免费改期 1 次。');
-A('t_flex','Instant Priority / Flexible (+15%)|Keutamaan Segera / Fleksibel (+15%)|优先确认/灵活（+15%）');A('t_flexD','Priority confirmation; free date change or cancellation up to 48 hours before check-in.|Pengesahan keutamaan; tukar tarikh atau batal percuma sehingga 48 jam sebelum daftar masuk.|优先确认；入住前 48 小时可免费改期或取消。');
-A('addons','Add-ons|Tambahan|加购项目');A('a_bbq','Barbecue Setup & Charcoal|Set Barbeku & Arang|烧烤设备与木炭');A('a_bed','Extra Bedding / Pillow Set|Set Tilam/Bantal Tambahan|加床/枕头组');A('a_walk','Guided Highland & Stream Walk|Jalan Berpandu Tanah Tinggi & Sungai|高地与溪流导览步行');
-A('u_set','per set|setiap set|每套');A('u_pax','per pax|setiap orang|每人');
-A('walkNote','Per pax = participants (min 1, max total guests). Subject to age/weight limits, safety briefing and weather. We confirm the slot on WhatsApp.|Setiap orang = peserta (min 1, maks jumlah tetamu). Tertakluk kepada had umur/berat, taklimat keselamatan dan cuaca. Kami sahkan slot melalui WhatsApp.|每人 = 参加人数（至少 1，最多为总人数）。须符合年龄/体重限制、安全说明及天气条件，时段将通过 WhatsApp 确认。');
-A('nights','night(s)|malam|晚');A('cio','Check-in 14:00 · Check-out 12:00|Daftar masuk 14:00 · Daftar keluar 12:00|入住 14:00 · 退房 12:00');
-A('capn','Max {n} guests for this stay|Maks {n} tetamu untuk penginapan ini|此住宿最多 {n} 位客人');
-A('name','Guest Full Name|Nama Penuh Tetamu|客人全名');A('phone','WhatsApp Number|Nombor WhatsApp|WhatsApp 号码');A('arr','Arrival Time|Masa Ketibaan|抵达时间');A('notes','Notes|Catatan|备注');
-A('stayTot','Stay total|Jumlah penginapan|住宿总额');A('addTot','Add-ons|Tambahan|加购总额');A('payNow','Pay online|Bayar dalam talian|在线支付');A('dep','Payable on arrival (refundable)|Dibayar semasa tiba (boleh dikembalikan)|抵达时支付（可退还）');
-A('cont','Continue to Payment|Teruskan ke Bayaran|继续付款');A('back','Back|Kembali|返回');A('gen','Generate Official Booking Voucher|Jana Baucar Tempahan Rasmi|生成预订凭证');
-A('n100','100% full stay payment required to lock dates (no partial deposits).|Bayaran penuh 100% diperlukan untuk mengunci tarikh (tiada deposit separa).|需全额支付 100% 住宿费用以锁定日期（无部分订金）。');
-A('accN','Account name|Nama akaun|户名');A('accNo','Account number|Nombor akaun|账号');A('copy','Copy account number|Salin nombor akaun|复制账号');A('copied','Copied|Disalin|已复制');
-A('demoPay','Demo only — placeholder payment details|Demo sahaja — butiran bayaran contoh|仅为演示 — 示例付款信息');
-A('holdT','Dates held for|Tarikh ditahan selama|日期保留时间');A('expired','Hold expired. Please start again.|Tahanan tamat. Sila mula semula.|保留已过期，请重新开始。');
-A('slip','Payment Slip Screenshot|Tangkapan Skrin Slip Bayaran|付款凭证截图');A('rm','Remove|Buang|移除');
-A('waNote','WhatsApp can\'t attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.|WhatsApp tidak boleh melampirkan imej secara automatik. Selepas tekan Hantar, sila lampirkan tangkapan skrin slip bayaran dalam sembang.|WhatsApp 无法自动附加图片。点击发送后，请在聊天中附上付款凭证截图。');
-A('unsure','Unsure about cabin availability or road access? Chat with us on WhatsApp|Tidak pasti tentang ketersediaan atau akses jalan? Sembang di WhatsApp|不确定空房或道路状况？欢迎 WhatsApp 联系我们');
-A('vT','Booking Voucher|Baucar Tempahan|预订凭证');A('save','Save Voucher (PNG)|Simpan Baucar (PNG)|保存凭证 (PNG)');A('share','Share Voucher|Kongsi Baucar|分享凭证');A('sendWA','Send Booking to WhatsApp|Hantar Tempahan ke WhatsApp|发送预订到 WhatsApp');A('copySum','Copy Booking Summary|Salin Ringkasan Tempahan|复制预订摘要');
-A('hint','Open in Chrome/Safari for downloads.|Buka dalam Chrome/Safari untuk muat turun.|请在 Chrome/Safari 中打开以下载。');
-A('shot','Please take a screenshot|Sila tangkap skrin|请截图保存');A('sumCopied','Summary copied|Ringkasan disalin|摘要已复制');
-A('saved','Saved Voucher {id} · View|Baucar Disimpan {id} · Lihat|已保存凭证 {id} · 查看');
-A('eN','Please enter your full name.|Sila masukkan nama penuh.|请输入全名。');A('eP','Enter a valid Malaysian number (e.g. 012-345 6789).|Masukkan nombor Malaysia yang sah (cth. 012-345 6789).|请输入有效的马来西亚号码（如 012-345 6789）。');
-A('ePast','Check-in cannot be in the past.|Tarikh daftar masuk tidak boleh lampau.|入住日期不能是过去。');A('eRange','Check-out must be at least 1 night after check-in.|Daftar keluar mesti sekurang-kurangnya 1 malam selepas daftar masuk.|退房日期须至少晚于入住 1 晚。');
-A('eG','Need at least 1 adult; total guests cannot exceed the limit.|Perlu sekurang-kurangnya 1 dewasa; jumlah tetamu tidak boleh melebihi had.|至少 1 位成人；总人数不可超过上限。');A('eS','Please upload your payment slip screenshot.|Sila muat naik tangkapan skrin slip bayaran.|请上传付款凭证截图。');
-A('eImg','Please choose an image file.|Sila pilih fail imej.|请选择图片文件。');
-A('v_stay','Stay|Penginapan|住宿');A('v_tier','Rate|Kadar|方案');A('v_dates','Dates|Tarikh|日期');A('v_guests','Guests|Tetamu|人数');A('v_ao','Add-ons|Tambahan|加购');A('v_none','None|Tiada|无');A('v_guest','Guest|Tetamu|客人');
-A('v_depn','RM 200 refundable security deposit is payable on arrival.|Deposit keselamatan RM 200 boleh dikembalikan dibayar semasa tiba.|RM 200 可退还押金于抵达时支付。');
-A('v_demo','Sample design · Unofficial demo|Reka bentuk contoh · Demo tidak rasmi|设计样本 · 非官方演示');
-const CUR={v:'en'};let L='en';try{L=localStorage.getItem('mwl_lang')||'en'}catch(e){}if(!D[L])L='en';
-const t=(k,r)=>{let s=(D[L]&&D[L][k])??D.en[k]??k;if(r)for(const x in r)s=s.replace('{'+x+'}',r[x]);return s};
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const m=n=>'RM '+Math.round(n).toLocaleString('en-US');
-/* ===== DATA ===== */
-const ST=[{id:'full',cat:'whole',max:10,p:P.cabin,img:'cabin',pos:'center'},{id:'gar',cat:'suites',max:2,p:P.suite,img:'suite',pos:'15% 50%'},{id:'ridge',cat:'suites',max:2,p:P.suite,img:'suite',pos:'85% 40%'},{id:'loft',cat:'group',max:4,p:P.loft,img:'loft',pos:'center'}];
-const AD=[{k:'bbq',p:P.bbq,u:'u_set'},{k:'bed',p:P.bed,u:'u_set'},{k:'walk',p:P.walk,u:'u_pax'}];
-const kl=(off=0)=>{const d=new Date(Date.now()+off*864e5);return d.toLocaleDateString('en-CA',{timeZone:'Asia/Kuala_Lumpur'})};
-const addD=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
-const S={stay:'full',tier:'save',q:{bbq:0,bed:0,walk:0},ci:kl(1),co:kl(2),ad:2,ch:0,slip:null};
-let tab='all';
-const gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(MAPS_QUERY),wz='https://waze.com/ul?q='+encodeURIComponent(MAPS_QUERY)+'&navigate=yes';
-const waLink=txt=>'https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(txt);
-const stay=()=>ST.find(s=>s.id===S.stay);
-const nights=()=>S.ci&&S.co?Math.round((Date.parse(S.co)-Date.parse(S.ci))/864e5):0;
-const rate=(s,tr)=>tr==='flex'?Math.round(s.p*1.15):s.p;
-function calc(){const s=stay(),n=Math.max(0,nights()),st=rate(s,S.tier)*n;const at=AD.reduce((a,x)=>a+x.p*S.q[x.k]*(x.night?n:1),0);return{n,st,at,pay:st+at}}
-/* ===== UI helpers ===== */
-let tt;function toast(msg){const e=$('#toast');e.textContent=msg;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)}
-async function copy(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){try{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e2){return false}}}
-let act=null,lastF=null;
-function openL(el){lastF=document.activeElement;el.hidden=false;act=el;document.body.style.overflow='hidden';setTimeout(()=>el.querySelector('.sheet').focus(),30)}
-function closeL(el){el.hidden=true;act=null;document.body.style.overflow='';if(lastF&&lastF.focus)lastF.focus()}
-document.addEventListener('keydown',e=>{if(!act)return;if(e.key==='Escape'){closeL(act);return}
-if(e.key==='Tab'){const f=[...act.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
-if(e.shiftKey&&(document.activeElement===a||document.activeElement===act.querySelector('.sheet'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-/* ===== Render ===== */
-const ICONS=['<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 010 5h-3"/>','<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19.5" r=".8"/>','<path d="M6 3v7a2 2 0 004 0V3M8 10v11M17 3c-2 2-2 6 0 8v10"/>','<path d="M2 20l7-12 4 7 3-4 6 9z"/>','<path d="M4 10h16a8 8 0 01-16 0zM8 18l-2 3M16 18l2 3M9 3c-1 2 1 3 0 5M14 3c-1 2 1 3 0 5"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6.5h1"/>'];
-function renderStatic(){
-$$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
-$('#capn').textContent=t('capn',{n:stay().max});
-$('#fac').innerHTML=ICONS.map((ic,i)=>`<div class="fac"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${t('f'+(i+1))}</div>`).join('');
-$('#rules').innerHTML=[1,2,3,4,5,6].map(i=>`<li>${t('r'+i)}</li>`).join('');
-$('#tabs').innerHTML=[['all','tAll'],['whole','tWhole'],['suites','tSuites'],['group','tGroup']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${t(l)}</button>`).join('');
-$('#grid').innerHTML=ST.filter(s=>tab==='all'||s.cat===tab).map(s=>`<article class="card"><div class="ph"><img src="${IMG[s.img]}" alt="${t('n_'+s.id)}" loading="lazy" style="object-position:${s.pos}" onerror="this.remove()"></div><div class="cb"><h3>${t('n_'+s.id)}</h3><p class="cap">${t('pax',{n:s.max})}</p><p>${t('d_'+s.id)}</p><div class="pr"><b>${m(s.p)}</b> <small>${t('night')}</small></div><button class="btn" data-book="${s.id}">${t('book')}</button></div></article>`).join('');
-$('#fs').innerHTML=ST.map(s=>`<option value="${s.id}">${t('n_'+s.id)} (${t('pax',{n:s.max})})</option>`).join('');
-$('#ads').innerHTML=AD.map(a=>`<div class="ao"><label><input type="checkbox" data-ac="${a.k}"><span><b>${t('a_'+a.k)}</b><small>${m(a.p)} ${t(a.u)}</small></span></label><div class="step"><button type="button" data-as="${a.k}" data-d="-1" aria-label="−">−</button><output id="q_${a.k}">1</output><button type="button" data-as="${a.k}" data-d="1" aria-label="+">+</button></div></div>`).join('');
-$('#hci').parentNode.querySelector('label');$('#an').textContent=ACCOUNT_NAME;$('#anum').textContent=ACCOUNT_NUMBER;
-$('#gm').href=gm;$('#wz').href=wz;$('#fwa').href='https://wa.me/'+WHATSAPP_NUMBER;
-$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
-document.documentElement.lang={en:'en',ms:'ms',zh:'zh-Hans'}[L];
-$('#req').hidden=BOOKING_MODE!=='INSTANT_100';
-renderPill();sync();
-}
-function renderPill(){const v=getV(),p=$('#pill');p.hidden=!v;if(v)p.textContent=t('saved',{id:v.id})}
-function sync(){
-const s=stay();const g=S.ad+S.ch;if(g>s.max){S.ch=Math.max(0,s.max-S.ad);if(S.ad+S.ch>s.max)S.ad=s.max}
-AD.forEach(a=>{if(a.k==='walk')S.q.walk=Math.min(S.q.walk,S.ad+S.ch)});
-$('#fs').value=S.stay;$$('input[name=tr]').forEach(r=>r.checked=r.value===S.tier);
-$('#p_save').textContent=m(rate(s,'save'));$('#p_flex').textContent=m(rate(s,'flex'));
-AD.forEach(a=>{const c=$(`[data-ac=${a.k}]`);if(c)c.checked=S.q[a.k]>0;const o=$('#q_'+a.k);if(o)o.textContent=Math.max(S.q[a.k],1)});
-$('#ci').min=kl();$('#ci').value=S.ci;$('#co').min=addD(S.ci||kl(),1);$('#co').value=S.co;
-const c=calc();$('#nn').textContent=c.n+' '+t('nights');
-$('#vad').textContent=S.ad;$('#vch').textContent=S.ch;$('#capn').textContent=t('capn',{n:s.max});
-$('#m1').textContent=m(c.st);$('#m2').textContent=m(c.at);$('#m3').textContent=m(c.pay);$('#m4').textContent=m(DEPOSIT);
-$('#gen').disabled=BOOKING_MODE==='INSTANT_100'&&!S.slip;
-}
-/* ===== Hero search ===== */
-$('#had').innerHTML=Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('');$('#hch').innerHTML=Array.from({length:10},(_,i)=>`<option>${i}</option>`).join('');
-$('#hci').min=kl();$('#hci').value=S.ci;$('#hco').value=S.co;$('#had').value=2;$('#hch').value=0;
-$('#hci').addEventListener('change',e=>{if(!$('#hco').value||$('#hco').value<=e.target.value)$('#hco').value=addD(e.target.value,1)});
-$('#hf').addEventListener('submit',e=>{e.preventDefault();const ci=$('#hci').value,co=$('#hco').value,er=$('#herr');er.textContent='';
-if(!ci||ci<kl()){er.textContent=t('ePast');return}if(!co||Date.parse(co)-Date.parse(ci)<864e5){er.textContent=t('eRange');return}
-S.ci=ci;S.co=co;S.ad=+$('#had').value;S.ch=+$('#hch').value;sync();$('#stays').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-/* ===== Drawer ===== */
-function errs(){['e_d','e_g','e_n','e_p','e_s'].forEach(i=>$('#'+i).textContent='')}
-function openDrawer(id){if(id)S.stay=id;errs();goStep(1);sync();renderPill();openL($('#drawer'))}
-function goStep(n){$('#s1').hidden=n!==1;$('#s2').hidden=n!==2;$('#next').hidden=n!==1;$('#gen').hidden=n!==2;$('#back').hidden=n!==2;$('#drawer .sheet').scrollTop=0;
-if(n===2&&BOOKING_MODE==='HOLD_2HR')startHold();else stopHold();$('#hold').hidden=!(n===2&&BOOKING_MODE==='HOLD_2HR')}
-let hi,hend;function startHold(){stopHold();hend=Date.now()+72e5;const tick=()=>{const r=hend-Date.now();if(r<=0){stopHold();toast(t('expired'));goStep(1);return}const h=Math.floor(r/36e5),mi=Math.floor(r%36e5/6e4),se=Math.floor(r%6e4/1e3);$('#tm').textContent=[h,mi,se].map(x=>String(x).padStart(2,'0')).join(':')};tick();hi=setInterval(tick,1000)}
-function stopHold(){clearInterval(hi)}
-const phoneOk=v=>{const d=v.replace(/[\s\-()]/g,'').replace(/^\+/,'');return /^(60|0)1\d{8,9}$/.test(d)}
-function validate(){errs();let ok=true;const n=nights();
-if(!S.ci||S.ci<kl()){$('#e_d').textContent=t('ePast');ok=false}else if(n<1){$('#e_d').textContent=t('eRange');ok=false}
-if(S.ad<1||S.ad+S.ch>stay().max){$('#e_g').textContent=t('eG');ok=false}
-if(!$('#nm').value.trim()){$('#e_n').textContent=t('eN');ok=false}
-if(!phoneOk($('#ph').value)){$('#e_p').textContent=t('eP');ok=false}
-if(!ok){const f=$('.err:not(:empty)');f&&f.scrollIntoView({block:'center'})}return ok}
-/* ===== Voucher ===== */
-const getV=()=>{try{return JSON.parse(localStorage.getItem('mwl_voucher'))}catch(e){return null}};
-function vText(v){const s=ST.find(x=>x.id===v.stay),ao=AD.filter(a=>v.q[a.k]>0).map(a=>`${t('a_'+a.k)} ×${v.q[a.k]}`).join(', ')||t('v_none');
-return [`*${ACCOUNT_NAME}* (${t('v_demo')})`,`ID: ${v.id}`,`${t('v_stay')}: ${t('n_'+s.id)}`,`${t('v_tier')}: ${t(v.tier==='flex'?'t_flex':'t_save')}`,`${t('v_dates')}: ${v.ci} → ${v.co} (${v.n} ${t('nights')})`,`${t('v_guests')}: ${v.ad} ${t('ad')}, ${v.ch} ${t('ch')}`,`${t('v_ao')}: ${ao}`,`${t('stayTot')}: ${m(v.st)} | ${t('addTot')}: ${m(v.at)}`,`${t('payNow')}: ${m(v.pay)}`,`${t('dep')}: ${m(DEPOSIT)}`,`${t('v_guest')}: ${v.name} · ${v.phone}`,v.arr?`${t('arr')}: ${v.arr}`:'',v.notes?`${t('notes')}: ${v.notes}`:'',t('cio')].filter(Boolean).join('\n')}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showV(v){const s=ST.find(x=>x.id===v.stay),ao=AD.filter(a=>v.q[a.k]>0).map(a=>`<div class="ln"><span>${t('a_'+a.k)} ×${v.q[a.k]}</span><span>${m(a.p*v.q[a.k])}</span></div>`).join('');
-$('#vcard').innerHTML=`<h3>${ACCOUNT_NAME}</h3><div class="id">${v.id}</div><p class="note">${t('v_demo')}</p>
-<div class="ln"><span>${t('v_stay')}</span><b>${t('n_'+s.id)}</b></div><div class="ln"><span>${t('v_tier')}</span><b>${t(v.tier==='flex'?'t_flex':'t_save')}</b></div>
-<div class="ln"><span>${t('v_dates')}</span><b>${v.ci} → ${v.co} · ${v.n} ${t('nights')}</b></div><div class="ln"><span>${t('v_guests')}</span><b>${v.ad} ${t('ad')} · ${v.ch} ${t('ch')}</b></div>
-<div class="ln"><span>${t('v_guest')}</span><b>${esc(v.name)} · ${esc(v.phone)}</b></div><hr>
-<div class="ln"><span>${t('stayTot')}</span><span>${m(v.st)}</span></div>${ao}<div class="ln t"><span>${t('payNow')}</span><span>${m(v.pay)}</span></div>
-<div class="ln d"><span>${t('dep')}</span><span>${m(DEPOSIT)}</span></div><p class="note">${t('v_depn')}</p><p class="note">${t('cio')}</p>
-<p class="note"><a href="${gm}" target="_blank" rel="noopener">Google Maps</a> · <a href="${wz}" target="_blank" rel="noopener">Waze</a></p>`;
-$('#vm').dataset.v=JSON.stringify(v);closeL($('#drawer'));openL($('#vm'))}
-const curV=()=>{try{return JSON.parse($('#vm').dataset.v)}catch(e){return getV()}};
-function genV(){if(BOOKING_MODE==='INSTANT_100'&&!S.slip){$('#e_s').textContent=t('eS');return}if(!validate()){goStep(1);return}
-const c=calc(),al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=al[Math.floor(Math.random()*al.length)];
-const v={id:'MWL-'+kl().replace(/-/g,'')+'-'+r,stay:S.stay,tier:S.tier,q:{...S.q},ci:S.ci,co:S.co,n:c.n,ad:S.ad,ch:S.ch,st:c.st,at:c.at,pay:c.pay,name:$('#nm').value.trim(),phone:$('#ph').value.trim(),arr:$('#ar').value,notes:$('#nt').value.trim()};
-try{localStorage.setItem('mwl_voucher',JSON.stringify(v));localStorage.setItem('mwl_phone',v.phone);localStorage.setItem('mwl_name',v.name)}catch(e){}
-stopHold();renderPill();showV(v)}
-/* ===== Events ===== */
-document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;
-if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('mwl_lang',L)}catch(x){}renderStatic();if(!$('#vm').hidden)showV(curV())}
-else if(b.dataset.tab){tab=b.dataset.tab;renderStatic()}
-else if(b.dataset.book)openDrawer(b.dataset.book)
-else if(b.dataset.c){const k=b.dataset.c,d=+b.dataset.d;S[k]=Math.max(k==='ad'?1:0,S[k]+d);if(S.ad+S.ch>stay().max){S[k]-=d;toast(t('capn',{n:stay().max}))}sync()}
-else if(b.dataset.as){const k=b.dataset.as,d=+b.dataset.d,mx=k==='walk'?S.ad+S.ch:20;S.q[k]=Math.min(mx,Math.max(1,(S.q[k]||1)+d));sync()}
-else if(b.id==='dX')closeL($('#drawer'));else if(b.id==='vX')closeL($('#vm'));
-else if(b.id==='pill'){const v=getV();if(v)showV(v)}
-else if(b.id==='next'){if(validate())goStep(2)}else if(b.id==='back')goStep(1);else if(b.id==='gen')genV();
-else if(b.id==='cp')copy(ACCOUNT_NUMBER).then(ok=>toast(ok?t('copied'):ACCOUNT_NUMBER));
-else if(b.id==='rm'){S.slip=null;$('#slip').value='';$('#prev').hidden=true;sync()}
-else if(b.id==='unsure'){e.preventDefault();window.open(waLink(`${ACCOUNT_NAME}: ${t('n_'+S.stay)}, ${S.ci} → ${S.co}, ${S.ad}+${S.ch}. ${t('v_demo')}`),'_blank','noopener')}
-else if(b.id==='vwa')window.open(waLink(vText(curV())),'_blank','noopener');
-else if(b.id==='vcp')copy(vText(curV())).then(ok=>toast(ok?t('sumCopied'):t('shot')));
-else if(b.id==='vsh'){const v=curV(),txt=vText(v);if(navigator.share)navigator.share({title:v.id,text:txt}).catch(()=>{});else copy(txt).then(()=>toast(t('sumCopied')))}
-else if(b.id==='vs'){const v=curV();const go=()=>window.html2canvas($('#vcard'),{backgroundColor:'#ffffff',scale:2}).then(c=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=v.id+'.png';a.click()}).catch(()=>toast(t('shot')));
-if(window.html2canvas)go();else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=go;s.onerror=()=>toast(t('shot'));document.head.appendChild(s)}}});
-document.addEventListener('change',e=>{const x=e.target;
-if(x.id==='fs'){S.stay=x.value;sync()}else if(x.name==='tr'){S.tier=x.value;sync()}
-else if(x.dataset.ac){S.q[x.dataset.ac]=x.checked?1:0;sync()}
-else if(x.id==='ci'){S.ci=x.value;if(!S.co||S.co<=S.ci)S.co=addD(S.ci,1);sync()}else if(x.id==='co'){S.co=x.value;sync()}
-else if(x.id==='slip'){const f=x.files[0];if(!f)return;if(!f.type.startsWith('image/')){$('#e_s').textContent=t('eImg');x.value='';return}$('#e_s').textContent='';S.slip=f;$('#pimg').src=URL.createObjectURL(f);$('#prev').hidden=false;sync()}});
-try{const p=localStorage.getItem('mwl_phone'),n=localStorage.getItem('mwl_name');if(p)$('#ph').value=p;if(n)$('#nm').value=n}catch(e){}
-$('#heroImg').src=IMG.hero;
-renderStatic();
-const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1}):null;
-$$('.reveal').forEach(e=>io?io.observe(e):e.classList.add('in'));
-</script>
+      <div id="staysGrid" class="stays-grid"></div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="container reveal">
+      <div class="section-head">
+        <span class="section-eyebrow" data-i18n="facEyebrow">Comforts</span>
+        <h2 data-i18n="facTitle">Cabin Facilities</h2>
+      </div>
+      <div class="facilities-grid" id="facilitiesGrid"></div>
+    </section>
+
+    <!-- House Rules & Navigation -->
+    <section class="container reveal">
+      <div class="info-split">
+        <div class="info-card">
+          <h3 data-i18n="rulesTitle">House Rules &amp; Stay Notes</h3>
+          <ul class="rules-list" id="rulesList"></ul>
+        </div>
+        <div class="info-card">
+          <h3 data-i18n="locTitle">Getting Here</h3>
+          <p data-i18n="locAddress">Jalan Kundasang Kauluan, 89300 Ranau, Sabah (approx. 101 km / ~2 hrs drive from Kota Kinabalu International Airport; ~11.1 km from Ranau town).</p>
+          <div class="nav-buttons">
+            <a id="gmapsLink" class="btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="openGmaps">Open in Google Maps</a>
+            <a id="wazeLink" class="btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="openWaze">Open in Waze</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>Interactive Web Demo crafted by @_HSTUDIO24</strong>
+      <span data-i18n="footerAddress">Jalan Kundasang Kauluan, 89300 Ranau, Sabah</span>
+      <a id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp: +60 XX-XXXX XXXX</a>
+    </div>
+  </footer>
+
+  <!-- Booking Drawer -->
+  <div id="bookingDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="section-eyebrow" id="drawerStepLabel" style="margin:0;">Step 1 of 2</span>
+          <h2 class="drawer-title" id="drawerHeading" data-i18n="drawerTitle">Complete Your Reservation</h2>
+        </div>
+        <button type="button" id="closeDrawerBtn" class="icon-close" aria-label="Close booking drawer">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="drawerBody">
+        <!-- Step 1 -->
+        <div id="step1View">
+          <div class="form-group">
+            <label for="bkUnitSelect" data-i18n="labelSelectStay">Select Stay</label>
+            <select id="bkUnitSelect"></select>
+          </div>
+
+          <div class="row-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label for="bkCheckIn" data-i18n="labelCheckIn">Check-In</label>
+              <input type="date" id="bkCheckIn" />
+            </div>
+            <div class="form-group">
+              <label for="bkCheckOut" data-i18n="labelCheckOut">Check-Out</label>
+              <input type="date" id="bkCheckOut" />
+            </div>
+          </div>
+          <p id="bkDateInfo" style="font-size:0.84rem; font-weight:600; color:var(--moss-ridge); margin:6px 0 0;"></p>
+          <p id="bkDateError" class="error-msg" role="alert"></p>
+
+          <div class="row-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label id="adultsLabel" data-i18n="labelAdults">Adults</label>
+              <div class="counter-box" role="group" aria-labelledby="adultsLabel">
+                <button type="button" class="stepper-btn" id="adultsDec" aria-label="Decrease adults">-</button>
+                <span id="adultsVal" style="font-weight:700;">2</span>
+                <button type="button" class="stepper-btn" id="adultsInc" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label id="childrenLabel" data-i18n="labelChildren">Children</label>
+              <div class="counter-box" role="group" aria-labelledby="childrenLabel">
+                <button type="button" class="stepper-btn" id="childrenDec" aria-label="Decrease children">-</button>
+                <span id="childrenVal" style="font-weight:700;">0</span>
+                <button type="button" class="stepper-btn" id="childrenInc" aria-label="Increase children">+</button>
+              </div>
+            </div>
+          </div>
+          <p id="bkGuestError" class="error-msg" role="alert"></p>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label data-i18n="labelRateTier">Rate Tier</label>
+            <div class="tier-grid" id="tierGrid"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label data-i18n="labelAddons">Optional Add-Ons</label>
+            <div style="display:grid; gap:10px;" id="addonsList"></div>
+          </div>
+
+          <div class="form-group" style="margin-top:14px;">
+            <label for="bkGuestName"><span data-i18n="labelGuestName">Guest Full Name</span> *</label>
+            <input type="text" id="bkGuestName" autocomplete="name" required />
+            <p id="bkNameError" class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="form-group" style="margin-top:12px;">
+            <label for="bkPhone"><span data-i18n="labelWhatsApp">WhatsApp Number</span> *</label>
+            <input type="tel" id="bkPhone" placeholder="+60123456789" autocomplete="tel" required />
+            <p id="bkPhoneError" class="error-msg" role="alert"></p>
+          </div>
+
+          <div class="row-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label for="bkArrival" data-i18n="labelArrival">Estimated Arrival</label>
+              <input type="time" id="bkArrival" value="14:00" />
+            </div>
+            <div class="form-group">
+              <label for="bkNotes" data-i18n="labelNotes">Notes (Optional)</label>
+              <input type="text" id="bkNotes" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2View" hidden>
+          <div id="holdCountdownBox" class="hold-banner" hidden></div>
+
+          <div class="payment-card">
+            <span class="duitnow-badge">DuitNow QR / Bank Transfer</span>
+            <div class="qr-box" aria-label="Placeholder DuitNow QR Code">
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="6" y="6" width="32" height="32" rx="4" stroke="#ED2C67" stroke-width="5"/>
+                <rect x="15" y="15" width="14" height="14" fill="#ED2C67"/>
+                <rect x="82" y="6" width="32" height="32" rx="4" stroke="#ED2C67" stroke-width="5"/>
+                <rect x="91" y="15" width="14" height="14" fill="#ED2C67"/>
+                <rect x="6" y="82" width="32" height="32" rx="4" stroke="#ED2C67" stroke-width="5"/>
+                <rect x="15" y="91" width="14" height="14" fill="#ED2C67"/>
+                <rect x="48" y="12" width="10" height="10" fill="#18231E"/>
+                <rect x="64" y="24" width="10" height="18" fill="#18231E"/>
+                <rect x="46" y="46" width="28" height="28" rx="6" fill="#ED2C67"/>
+                <text x="60" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="sans-serif">QR</text>
+                <rect x="12" y="52" width="22" height="10" fill="#18231E"/>
+                <rect x="84" y="52" width="24" height="12" fill="#18231E"/>
+                <rect x="52" y="86" width="14" height="24" fill="#18231E"/>
+                <rect x="76" y="84" width="32" height="12" fill="#18231E"/>
+              </svg>
+            </div>
+            <div>
+              <div style="font-size:0.8rem; color:var(--ink-muted);" data-i18n="payAccNameLabel">Account Name</div>
+              <strong id="payAccName"></strong>
+            </div>
+            <div class="acc-copy-row">
+              <span id="payAccNum" style="font-family:monospace; font-weight:700; font-size:1rem;"></span>
+              <button type="button" id="copyAccBtn" class="btn-outline" style="min-height:36px; padding:4px 12px; font-size:0.82rem;" data-i18n="copyBtn">Copy</button>
+            </div>
+            <p style="font-size:0.78rem; color:var(--ink-muted); margin:0;" data-i18n="demoPaymentNote">Demo only — placeholder payment details</p>
+          </div>
+
+          <p style="font-size:0.86rem; font-weight:700; color:var(--moss-ridge); margin:12px 0;" data-i18n="fullPaymentNotice">100% full stay payment required to lock dates (no partial deposits)</p>
+
+          <div class="form-group">
+            <label for="slipInput" id="slipLabel" data-i18n="uploadSlipLabel">Upload Payment Slip Screenshot</label>
+            <input type="file" id="slipInput" accept="image/*" />
+            <p id="slipError" class="error-msg" role="alert"></p>
+            <div id="slipPreviewWrap" class="slip-preview" hidden>
+              <img id="slipPreviewImg" alt="Uploaded payment slip preview" />
+              <button type="button" id="removeSlipBtn" class="btn-amber" style="position:absolute; top:8px; right:8px; min-height:36px; padding:6px 12px; font-size:0.8rem;" data-i18n="removeSlip">Remove</button>
+            </div>
+          </div>
+
+          <p style="font-size:0.82rem; color:var(--ink-muted); background:var(--surface-card); padding:10px 12px; border-radius:var(--radius-sm); border:1px solid var(--border-soft);" data-i18n="waAttachNote">WhatsApp can't attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.</p>
+
+          <div style="text-align:center; margin-top:6px;">
+            <a id="step2AskWa" target="_blank" rel="noopener noreferrer" style="font-size:0.86rem; font-weight:600; color:var(--moss-ridge);" data-i18n="askAvailability">Unsure about cabin availability or road access? Chat with us on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-sticky-footer">
+        <div class="breakdown-box" id="priceBreakdown"></div>
+        <div style="display:flex; gap:10px;">
+          <button type="button" id="backToStep1Btn" class="btn-outline" hidden data-i18n="backBtn">Back</button>
+          <button type="button" id="continueStep2Btn" class="btn-primary" style="flex:1;" data-i18n="continuePayment">Continue to Payment</button>
+          <button type="button" id="generateVoucherBtn" class="btn-amber" style="flex:1;" hidden data-i18n="generateVoucher">Generate Official Booking Voucher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-Voucher Modal -->
+  <div id="voucherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 id="voucherModalTitle" style="font-family:var(--font-serif); margin:0; font-size:1.3rem;" data-i18n="voucherModalTitle">Official Booking E-Voucher</h2>
+        <button type="button" id="closeVoucherBtn" class="icon-close" aria-label="Close voucher modal">&times;</button>
+      </div>
+
+      <div id="voucherCaptureArea" class="voucher-sheet">
+        <div class="voucher-top">
+          <div>
+            <strong style="font-family:var(--font-serif); font-size:1.1rem; display:block;">The M Wanderlust Private Cabin</strong>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">Jalan Kundasang Kauluan, 89300 Ranau, Sabah</span>
+          </div>
+          <span id="vCode" class="voucher-id"></span>
+        </div>
+        <div id="voucherDetails" class="voucher-grid"></div>
+      </div>
+
+      <div class="voucher-actions">
+        <button type="button" id="savePngBtn" class="btn-primary" data-i18n="savePng">Save Voucher (PNG)</button>
+        <button type="button" id="shareVoucherBtn" class="btn-outline" data-i18n="shareVoucher">Share Voucher</button>
+        <a id="sendWaVoucherBtn" class="btn-amber" target="_blank" rel="noopener noreferrer" data-i18n="sendWa">Send Booking to WhatsApp</a>
+        <button type="button" id="copySummaryBtn" class="btn-outline" data-i18n="copySummary">Copy Booking Summary</button>
+      </div>
+      <p style="font-size:0.76rem; color:var(--ink-muted); margin:0; text-align:center;" data-i18n="inAppBrowserHint">Using Instagram or TikTok browser? Tap Copy Booking Summary or open in Chrome/Safari for downloads.</p>
+    </div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    const CONFIG = {
+      WHATSAPP_NUMBER: '60XXXXXXXXX',
+      DEPOSIT: 200,
+      BOOKING_MODE: 'INSTANT_100',
+      ACCOUNT_NAME: 'The M Wanderlust Private Cabin',
+      ACCOUNT_NUMBER: '0000 0000 0000',
+      HALAL_CLAIM: false,
+      MAPS_QUERY: 'The M Wanderlust Private Cabin Jalan Kundasang Kauluan Ranau Sabah'
+    };
+
+    const UNITS = [
+      {
+        id: 'full_cabin',
+        tab: 'whole',
+        maxPax: 10,
+        basePrice: 680,
+        pricePlaceholder: '[CABIN_PRICE]',
+        img: '[CABIN_EXTERIOR_URL]',
+        imgClass: '',
+        name: {
+          en: 'Full Private Cabin',
+          ms: 'Kabin Peribadi Penuh',
+          zh: '整栋私人木屋'
+        },
+        features: {
+          en: ['10 pax', '3 bedrooms (2 double beds, 1 bunk bed)', '2 bathrooms', 'Kitchenette & coffee/kettle', 'Dining table', 'Balcony with mountain & river views (weather permitting)', 'Washing machine'],
+          ms: ['10 tetamu', '3 bilik tidur (2 katil double, 1 katil dua tingkat)', '2 bilik air', 'Dapur kecil & cerek/kopi', 'Meja makan', 'Balkoni pemandangan gunung & sungai (bergantung cuaca)', 'Mesin basuh'],
+          zh: ['最多10人', '3间卧室（2张双人床、1张上下铺）', '2间浴室', '简易厨房与电水壶/咖啡', '餐桌', '山景与溪流景观阳台（视天气而定）', '洗衣机']
+        }
+      },
+      {
+        id: 'garden_suite',
+        tab: 'suites',
+        maxPax: 2,
+        basePrice: 220,
+        pricePlaceholder: '[SUITE_PRICE]',
+        img: '[BEDROOM_SUITE_URL]',
+        imgClass: 'crop-left',
+        name: {
+          en: 'Garden Double Suite',
+          ms: 'Suite Double Taman',
+          zh: '花园双人套房'
+        },
+        features: {
+          en: ['2 pax', '1 double bed', 'Private/shared bath access', 'Free Wi-Fi', 'Mountain view (weather permitting)'],
+          ms: ['2 tetamu', '1 katil double', 'Akses bilik air peribadi/berkongsi', 'Wi-Fi percuma', 'Pemandangan gunung (bergantung cuaca)'],
+          zh: ['最多2人', '1张双人床', '独立/共用浴室设施', '免费 Wi-Fi', '山景视野（视天气而定）']
+        }
+      },
+      {
+        id: 'ridge_suite',
+        tab: 'suites',
+        maxPax: 2,
+        basePrice: 220,
+        pricePlaceholder: '[SUITE_PRICE]',
+        img: '[BEDROOM_SUITE_URL]',
+        imgClass: 'crop-right',
+        name: {
+          en: 'Ridge Double Suite',
+          ms: 'Suite Double Rabung',
+          zh: '山脊双人套房'
+        },
+        features: {
+          en: ['2 pax', '1 double bed', 'Free Wi-Fi', 'Balcony access'],
+          ms: ['2 tetamu', '1 katil double', 'Wi-Fi percuma', 'Akses balkoni'],
+          zh: ['最多2人', '1张双人床', '免费 Wi-Fi', '可使用观景阳台']
+        }
+      },
+      {
+        id: 'bunk_loft',
+        tab: 'group',
+        maxPax: 4,
+        basePrice: 320,
+        pricePlaceholder: '[LOFT_PRICE]',
+        img: '[BUNK_LOFT_URL]',
+        imgClass: '',
+        name: {
+          en: 'Bunk & Family Loft Suite',
+          ms: 'Suite Loteng Keluarga & Katil Dua Tingkat',
+          zh: '上下铺家庭阁楼套房'
+        },
+        features: {
+          en: ['4 pax', '1 bunk bed + extra floor/loft space', 'Family-friendly layout'],
+          ms: ['4 tetamu', '1 katil dua tingkat + ruang lantai/loteng tambahan', 'Susun atur mesra keluarga'],
+          zh: ['最多4人', '1张上下铺 + 额外阁楼/地铺空间', '适合家庭入住布局']
+        }
+      }
+    ];
+
+    const ADDONS = [
+      {
+        id: 'bbq',
+        price: 50,
+        type: 'set',
+        isActivity: false,
+        name: {
+          en: 'Barbecue Setup & Charcoal',
+          ms: 'Set Barbeku & Arang',
+          zh: '烧烤架与木炭套装'
+        },
+        unitLabel: { en: 'per set', ms: 'setiap set', zh: '每套' }
+      },
+      {
+        id: 'bedding',
+        price: 35,
+        type: 'set',
+        isActivity: false,
+        name: {
+          en: 'Extra Bedding / Pillow Set',
+          ms: 'Set Tilam / Bantal Tambahan',
+          zh: '额外寝具/枕头套装'
+        },
+        unitLabel: { en: 'per set', ms: 'setiap set', zh: '每套' }
+      },
+      {
+        id: 'walk',
+        price: 45,
+        type: 'pax',
+        isActivity: true,
+        name: {
+          en: 'Guided Highland & Stream Walk',
+          ms: 'Jalan Berpandu Tanah Tinggi & Anak Sungai',
+          zh: '山地与溪流向导徒步'
+        },
+        unitLabel: { en: 'per pax', ms: 'setiap seorang', zh: '每人' }
+      }
+    ];
+
+    const I18N = {
+      en: {
+        sampleBanner: 'Sample design · Unofficial demo',
+        brandLocation: 'Kundasang · Ranau, Sabah',
+        heroBadge: 'Kundasang & Ranau · Private Cabin',
+        heroHeadline: 'Misty Highland Mornings & Quiet Mountain-Stream Timber Stays',
+        heroSub: 'A peaceful timber retreat tucked along Jalan Kundasang Kauluan, Ranau—crafted for slow highland air, family gatherings, and starlit evenings.',
+        labelCheckIn: 'Check-In',
+        labelCheckOut: 'Check-Out',
+        labelAdults: 'Adults',
+        labelChildren: 'Children',
+        heroCta: 'Check Cabin Availability',
+        staysEyebrow: 'Accommodations',
+        staysTitle: 'Choose Your Highland Stay',
+        staysDesc: 'All listed nightly rates reflect our Direct Saver rate with 100% full payment.',
+        tabAll: 'All',
+        tabWhole: 'Whole Cabin',
+        tabSuites: 'Suites & Rooms',
+        tabGroup: 'Group Stays',
+        directSaverBadge: 'Direct Saver',
+        perNight: '/ night',
+        bookThisStay: 'Book This Stay',
+        facEyebrow: 'Comforts',
+        facTitle: 'Cabin Facilities',
+        fac1: 'Private Parking',
+        fac2: 'Free Wi-Fi',
+        fac3: 'Kitchenette & Dining Area',
+        fac4: 'Balcony & Mountain/Stream Views (weather permitting)',
+        fac5: 'Barbecue Area',
+        fac6: 'Washing Machine',
+        rulesTitle: 'House Rules & Stay Notes',
+        ruleTime: 'Check-In 14:00 (2:00 PM) · Check-Out 12:00 (12:00 PM)',
+        ruleDeposit: 'RM 200 refundable security deposit (paid on arrival)',
+        ruleHalal: 'Muslim-friendly grounds, no pork or alcohol',
+        ruleSmoke: 'Non-smoking indoors',
+        ruleParty: 'No parties or events',
+        ruleRoad: 'Uneven/rural access road near stream—drive carefully',
+        locTitle: 'Getting Here',
+        locAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah (approx. 101 km / ~2 hrs drive from Kota Kinabalu International Airport; ~11.1 km from Ranau town).',
+        openGmaps: 'Open in Google Maps',
+        openWaze: 'Open in Waze',
+        footerAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah',
+        drawerTitle: 'Complete Your Reservation',
+        step1Of2: 'Step 1 of 2',
+        step2Of2: 'Step 2 of 2',
+        labelSelectStay: 'Select Stay',
+        labelRateTier: 'Rate Tier',
+        tierSaverName: 'Direct Saver (100% full payment, best price)',
+        tierSaverDesc: 'Base nightly rate. Includes 1 free date reschedule if notified 7 days before check-in.',
+        tierFlexName: 'Instant Priority / Flexible (+15%)',
+        tierFlexDesc: 'Priority confirmation, free date change or cancellation up to 48 hours before check-in.',
+        labelAddons: 'Optional Add-Ons',
+        activityDisclaimer: 'Subject to age/weight limits, safety briefing and weather. We confirm the slot on WhatsApp.',
+        labelGuestName: 'Guest Full Name',
+        labelWhatsApp: 'WhatsApp Number',
+        labelArrival: 'Estimated Arrival',
+        labelNotes: 'Notes (Optional)',
+        continuePayment: 'Continue to Payment',
+        backBtn: 'Back',
+        generateVoucher: 'Generate Official Booking Voucher',
+        payAccNameLabel: 'Account Name',
+        copyBtn: 'Copy',
+        copiedToast: 'Account number copied!',
+        demoPaymentNote: 'Demo only — placeholder payment details',
+        fullPaymentNotice: '100% full stay payment required to lock dates (no partial deposits)',
+        uploadSlipLabel: 'Upload Payment Slip Screenshot',
+        removeSlip: 'Remove',
+        waAttachNote: "WhatsApp can't attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.",
+        askAvailability: 'Unsure about cabin availability or road access? Chat with us on WhatsApp',
+        stayTotalLabel: 'Stay total',
+        addonsTotalLabel: 'Add-ons total',
+        payOnlineLabel: 'Amount to pay online',
+        depositLineLabel: 'Payable on arrival (refundable)',
+        nightsLabel: 'night(s)',
+        errPastDate: 'Check-in date cannot be in the past.',
+        errCheckoutOrder: 'Check-out must be at least 1 night after check-in.',
+        errMaxCap: 'Total guests cannot exceed this unit maximum capacity ({max} pax).',
+        errMinAdult: 'At least 1 adult is required.',
+        errNameReq: 'Please enter the guest full name.',
+        errPhoneInvalid: 'Please enter a valid Malaysian phone number (e.g. +60123456789 or 0123456789).',
+        errSlipReq: 'Please upload your payment slip screenshot first.',
+        holdRemaining: 'Dates held for you: {time} remaining',
+        holdExpired: 'Your 2-hour hold has expired. Please review your dates and try again.',
+        savedVoucherPill: 'Saved Voucher {id} · View',
+        voucherModalTitle: 'Official Booking E-Voucher',
+        savePng: 'Save Voucher (PNG)',
+        shareVoucher: 'Share Voucher',
+        sendWa: 'Send Booking to WhatsApp',
+        copySummary: 'Copy Booking Summary',
+        inAppBrowserHint: 'Using Instagram or TikTok browser? Tap Copy Booking Summary or open in Chrome/Safari for downloads.',
+        pngFailToast: 'Please take a screenshot',
+        summaryCopiedToast: 'Booking summary copied!',
+        vStay: 'Stay',
+        vTier: 'Rate Tier',
+        vDates: 'Dates',
+        vGuests: 'Guests',
+        vAddons: 'Add-Ons',
+        vNone: 'None',
+        vGuest: 'Guest',
+        vTimes: 'Check-In 14:00 · Check-Out 12:00',
+        vDepositNote: 'RM 200 refundable security deposit payable on arrival.'
+      },
+      ms: {
+        sampleBanner: 'Reka bentuk contoh · Demo tidak rasmi',
+        brandLocation: 'Kundasang · Ranau, Sabah',
+        heroBadge: 'Kundasang & Ranau · Kabin Peribadi',
+        heroHeadline: 'Pagi Berkabus Tanah Tinggi & Penginapan Kayu Tepi Anak Sungai',
+        heroSub: 'Tempat percutian kayu yang tenang di Jalan Kundasang Kauluan, Ranau—sesuai untuk udara segar tanah tinggi, percutian keluarga, dan malam berbintang.',
+        labelCheckIn: 'Daftar Masuk',
+        labelCheckOut: 'Daftar Keluar',
+        labelAdults: 'Dewasa',
+        labelChildren: 'Kanak-kanak',
+        heroCta: 'Semak Kekosongan Kabin',
+        staysEyebrow: 'Penginapan',
+        staysTitle: 'Pilih Penginapan Tanah Tinggi Anda',
+        staysDesc: 'Semua harga semalam yang dipaparkan adalah kadar Direct Saver dengan bayaran penuh 100%.',
+        tabAll: 'Semua',
+        tabWhole: 'Seluruh Kabin',
+        tabSuites: 'Suite & Bilik',
+        tabGroup: 'Penginapan Kumpulan',
+        directSaverBadge: 'Direct Saver',
+        perNight: '/ malam',
+        bookThisStay: 'Tempah Penginapan Ini',
+        facEyebrow: 'Kemudahan',
+        facTitle: 'Kemudahan Kabin',
+        fac1: 'Tempat Letak Kereta Peribadi',
+        fac2: 'Wi-Fi Percuma',
+        fac3: 'Dapur Kecil & Ruang Makan',
+        fac4: 'Balkoni & Pemandangan Gunung/Sungai (bergantung cuaca)',
+        fac5: 'Kawasan Barbeku',
+        fac6: 'Mesin Basuh',
+        rulesTitle: 'Peraturan Rumah & Nota Penginapan',
+        ruleTime: 'Daftar Masuk 14:00 (2:00 PTG) · Daftar Keluar 12:00 (12:00 TGH)',
+        ruleDeposit: 'Deposit keselamatan RM 200 boleh dikembalikan (dibayar semasa ketibaan)',
+        ruleHalal: 'Kawasan mesra Muslim, tiada daging khinzir atau alkohol',
+        ruleSmoke: 'Dilarang merokok di dalam ruang tertutup',
+        ruleParty: 'Tiada parti atau acara dibenarkan',
+        ruleRoad: 'Jalan akses luar bandar/tidak rata berhampiran sungai—pandu dengan berhati-hati',
+        locTitle: 'Lokasi & Arah',
+        locAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah (anggaran 101 km / ~2 jam memandu dari Lapangan Terbang Antarabangsa Kota Kinabalu; ~11.1 km dari pekan Ranau).',
+        openGmaps: 'Buka di Google Maps',
+        openWaze: 'Buka di Waze',
+        footerAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah',
+        drawerTitle: 'Lengkapkan Tempahan Anda',
+        step1Of2: 'Langkah 1 daripada 2',
+        step2Of2: 'Langkah 2 daripada 2',
+        labelSelectStay: 'Pilih Penginapan',
+        labelRateTier: 'Peringkat Kadar',
+        tierSaverName: 'Direct Saver (bayaran penuh 100%, harga terbaik)',
+        tierSaverDesc: 'Kadar asas semalam. Termasuk 1 penukaran tarikh percuma jika dimaklumkan 7 hari sebelum daftar masuk.',
+        tierFlexName: 'Keutamaan Segera / Fleksibel (+15%)',
+        tierFlexDesc: 'Pengesahan keutamaan, tukar tarikh atau pembatalan percuma sehingga 48 jam sebelum daftar masuk.',
+        labelAddons: 'Tambahan Pilihan',
+        activityDisclaimer: 'Tertakluk pada had umur/berat, taklimat keselamatan dan cuaca. Kami sahkan slot melalui WhatsApp.',
+        labelGuestName: 'Nama Penuh Tetamu',
+        labelWhatsApp: 'Nombor WhatsApp',
+        labelArrival: 'Anggaran Masa Tiba',
+        labelNotes: 'Nota (Pilihan)',
+        continuePayment: 'Teruskan ke Pembayaran',
+        backBtn: 'Kembali',
+        generateVoucher: 'Jana Baucar Tempahan Rasmi',
+        payAccNameLabel: 'Nama Akaun',
+        copyBtn: 'Salin',
+        copiedToast: 'Nombor akaun disalin!',
+        demoPaymentNote: 'Demo sahaja — butiran pembayaran contoh',
+        fullPaymentNotice: 'Bayaran penuh 100% diperlukan untuk mengunci tarikh (tiada deposit separa)',
+        uploadSlipLabel: 'Muat Naik Tangkap Layar Slip Bayaran',
+        removeSlip: 'Padam',
+        waAttachNote: 'WhatsApp tidak dapat melampirkan gambar secara automatik. Selepas menekan Hantar, sila lampirkan tangkap layar slip bayaran anda dalam sembang.',
+        askAvailability: 'Tidak pasti tentang kekosongan kabin atau laluan jalan? Berbual dengan kami di WhatsApp',
+        stayTotalLabel: 'Jumlah penginapan',
+        addonsTotalLabel: 'Jumlah tambahan',
+        payOnlineLabel: 'Jumlah perlu dibayar dalam talian',
+        depositLineLabel: 'Dibayar semasa ketibaan (boleh dikembalikan)',
+        nightsLabel: 'malam',
+        errPastDate: 'Tarikh daftar masuk tidak boleh pada masa lalu.',
+        errCheckoutOrder: 'Tarikh daftar keluar mestilah sekurang-kurangnya 1 malam selepas daftar masuk.',
+        errMaxCap: 'Jumlah tetamu tidak boleh melebihi kapasiti maksimum unit ini ({max} tetamu).',
+        errMinAdult: 'Sekurang-kurangnya 1 dewasa diperlukan.',
+        errNameReq: 'Sila masukkan nama penuh tetamu.',
+        errPhoneInvalid: 'Sila masukkan nombor telefon Malaysia yang sah (cth. +60123456789 atau 0123456789).',
+        errSlipReq: 'Sila muat naik tangkap layar slip bayaran anda terlebih dahulu.',
+        holdRemaining: 'Tarikh dipegang untuk anda: baki {time}',
+        holdExpired: 'Tempoh pegangan 2 jam telah tamat. Sila semak semula tarikh anda.',
+        savedVoucherPill: 'Baucar Disimpan {id} · Lihat',
+        voucherModalTitle: 'E-Baucar Tempahan Rasmi',
+        savePng: 'Simpan Baucar (PNG)',
+        shareVoucher: 'Kongsi Baucar',
+        sendWa: 'Hantar Tempahan ke WhatsApp',
+        copySummary: 'Salin Ringkasan Tempahan',
+        inAppBrowserHint: 'Menggunakan pelayar Instagram atau TikTok? Tekan Salin Ringkasan Tempahan atau buka dalam Chrome/Safari untuk muat turun.',
+        pngFailToast: 'Sila ambil tangkap layar',
+        summaryCopiedToast: 'Ringkasan tempahan disalin!',
+        vStay: 'Penginapan',
+        vTier: 'Peringkat Kadar',
+        vDates: 'Tarikh',
+        vGuests: 'Tetamu',
+        vAddons: 'Tambahan',
+        vNone: 'Tiada',
+        vGuest: 'Tetamu',
+        vTimes: 'Daftar Masuk 14:00 · Daftar Keluar 12:00',
+        vDepositNote: 'Deposit keselamatan RM 200 boleh dikembalikan dibayar semasa ketibaan.'
+      },
+      zh: {
+        sampleBanner: '示例设计 · 非官方演示',
+        brandLocation: '昆达山 · 兰瑙，沙巴',
+        heroBadge: '昆达山与兰瑙 · 私人木屋',
+        heroHeadline: '薄雾缭绕的高原清晨与山溪木屋静谧时光',
+        heroSub: '隐匿于沙巴兰瑙 Jalan Kundasang Kauluan 的静谧木屋度假居所——感受清凉山风、家庭相聚与星空夜晚。',
+        labelCheckIn: '入住日期',
+        labelCheckOut: '退房日期',
+        labelAdults: '成人',
+        labelChildren: '儿童',
+        heroCta: '查询木屋空房',
+        staysEyebrow: '住宿房型',
+        staysTitle: '选择您的高原住宿',
+        staysDesc: '以下所有每晚价格均为全额付款的 Direct Saver 优惠价。',
+        tabAll: '全部',
+        tabWhole: '整栋木屋',
+        tabSuites: '套房与客房',
+        tabGroup: '家庭及团体',
+        directSaverBadge: 'Direct Saver 优惠',
+        perNight: '/ 晚',
+        bookThisStay: '预订此房型',
+        facEyebrow: '设施配备',
+        facTitle: '木屋设施',
+        fac1: '私人停车位',
+        fac2: '免费 Wi-Fi',
+        fac3: '简易厨房与用餐区',
+        fac4: '观景阳台与山景/溪流景观（视天气而定）',
+        fac5: '烧烤区',
+        fac6: '洗衣机',
+        rulesTitle: '入住须知与房屋守则',
+        ruleTime: '入住时间 14:00 (下午 2:00) · 退房时间 12:00 (中午 12:00)',
+        ruleDeposit: 'RM 200 可退还安全押金（抵达时现场支付）',
+        ruleHalal: '穆斯林友好园区，禁止猪肉及酒精饮品',
+        ruleSmoke: '室内严禁吸烟',
+        ruleParty: '禁止举办派对或大型活动',
+        ruleRoad: '靠近溪流的乡间道路较为崎岖——请小心驾驶',
+        locTitle: '交通位置',
+        locAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah（距离亚庇国际机场约 101 公里 / 约 2 小时车程；距离兰瑙镇约 11.1 公里）。',
+        openGmaps: '在 Google 地图中打开',
+        openWaze: '在 Waze 中打开',
+        footerAddress: 'Jalan Kundasang Kauluan, 89300 Ranau, Sabah',
+        drawerTitle: '完成您的预订',
+        step1Of2: '第 1 步，共 2 步',
+        step2Of2: '第 2 步，共 2 步',
+        labelSelectStay: '选择房型',
+        labelRateTier: '价格方案',
+        tierSaverName: 'Direct Saver（100% 全额付款，最优惠价格）',
+        tierSaverDesc: '基础每晚房价。入住前 7 天通知可享 1 次免费改期。',
+        tierFlexName: '即时优先 / 灵活方案 (+15%)',
+        tierFlexDesc: '优先确认，入住前 48 小时可免费更改日期或取消。',
+        labelAddons: '可选增值服务',
+        activityDisclaimer: '受年龄/体重限制、安全简报及天气条件约束。我们将在 WhatsApp 上确认具体时段。',
+        labelGuestName: '住客全名',
+        labelWhatsApp: 'WhatsApp 号码',
+        labelArrival: '预计抵达时间',
+        labelNotes: '备注（可选）',
+        continuePayment: '继续前往付款',
+        backBtn: '返回',
+        generateVoucher: '生成官方预订凭证',
+        payAccNameLabel: '账户名称',
+        copyBtn: '复制',
+        copiedToast: '账号已复制！',
+        demoPaymentNote: '仅供演示 — 示例收款信息',
+        fullPaymentNotice: '需支付 100% 全额房费以锁定日期（不设部分定金）',
+        uploadSlipLabel: '上传付款凭证截图',
+        removeSlip: '移除',
+        waAttachNote: 'WhatsApp 无法自动附加图片。点击发送后，请在聊天窗口中手动附上您的付款截图。',
+        askAvailability: '不确定木屋空房或路况？通过 WhatsApp 与我们联系',
+        stayTotalLabel: '住宿小计',
+        addonsTotalLabel: '增值服务小计',
+        payOnlineLabel: '在线需付总额',
+        depositLineLabel: '到店支付（可退还押金）',
+        nightsLabel: '晚',
+        errPastDate: '入住日期不能早于今天。',
+        errCheckoutOrder: '退房日期必须至少在入住日期之后 1 晚。',
+        errMaxCap: '总人数不能超过该房型的最大容纳人数（{max} 人）。',
+        errMinAdult: '至少需要 1 名成人入住。',
+        errNameReq: '请输入住客全名。',
+        errPhoneInvalid: '请输入有效的马来西亚电话号码（例如 +60123456789 或 0123456789）。',
+        errSlipReq: '请先上传您的付款凭证截图。',
+        holdRemaining: '已为您保留日期：剩余 {time}',
+        holdExpired: '您的 2 小时保留时间已过期，请重新检查日期后再试。',
+        savedVoucherPill: '已保存凭证 {id} · 查看',
+        voucherModalTitle: '官方电子预订凭证',
+        savePng: '保存凭证 (PNG)',
+        shareVoucher: '分享凭证',
+        sendWa: '发送预订至 WhatsApp',
+        copySummary: '复制预订摘要',
+        inAppBrowserHint: '正在使用 Instagram 或 TikTok 内置浏览器？请点击“复制预订摘要”或在 Chrome/Safari 中打开以下载图片。',
+        pngFailToast: '请手动截取屏幕保存',
+        summaryCopiedToast: '预订摘要已复制！',
+        vStay: '入住房型',
+        vTier: '价格方案',
+        vDates: '入住日期',
+        vGuests: '入住人数',
+        vAddons: '增值服务',
+        vNone: '无',
+        vGuest: '住客信息',
+        vTimes: '入住 14:00 · 退房 12:00',
+        vDepositNote: 'RM 200 可退还安全押金需在抵达时支付。'
+      }
+    };
+
+    function storageGet(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val !== null ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function storageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function getKLTodayStr() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach(p => { map[p.type] = p.value; });
+      return `${map.year}-${map.month}-${map.day}`;
+    }
+
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + days));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function diffNights(checkIn, checkOut) {
+      if (!checkIn || !checkOut) return 0;
+      const a = Date.parse(checkIn + 'T00:00:00Z');
+      const b = Date.parse(checkOut + 'T00:00:00Z');
+      return Math.round((b - a) / 86400000);
+    }
+
+    function formatRM(amount) {
+      return 'RM ' + Math.round(amount).toLocaleString('en-MY');
+    }
+
+    const todayKL = getKLTodayStr();
+    const tomorrowKL = addDays(todayKL, 1);
+    const dayAfterKL = addDays(todayKL, 2);
+
+    const state = {
+      lang: storageGet('mwl_lang', 'en'),
+      activeTab: 'all',
+      unitId: UNITS[0].id,
+      checkIn: tomorrowKL,
+      checkOut: dayAfterKL,
+      adults: 2,
+      children: 0,
+      tier: 'saver',
+      addons: { bbq: 0, bedding: 0, walk: 0 },
+      guestName: storageGet('mwl_guest_name', ''),
+      phone: storageGet('mwl_guest_phone', ''),
+      arrival: '14:00',
+      notes: '',
+      step: 1,
+      slipDataUrl: '',
+      holdEndTime: null,
+      holdTimerId: null,
+      currentVoucher: null
+    };
+
+    if (!I18N[state.lang]) state.lang = 'en';
+
+    function t(key, vars) {
+      let str = (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach(k => {
+          str = str.replace(`{${k}}`, vars[k]);
+        });
+      }
+      return str;
+    }
+
+    function showToast(msg) {
+      const region = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      region.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3200);
+    }
+
+    function renderStaticLinks() {
+      const encodedMaps = encodeURIComponent(CONFIG.MAPS_QUERY);
+      document.getElementById('gmapsLink').href = `https://www.google.com/maps/search/?api=1&query=${encodedMaps}`;
+      document.getElementById('wazeLink').href = `https://waze.com/ul?q=${encodedMaps}&navigate=yes`;
+      const waDigits = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
+      const waBase = `https://wa.me/${waDigits}`;
+      document.getElementById('footerWaLink').href = waBase;
+      const askMsg = encodeURIComponent('Hi The M Wanderlust Private Cabin, I would like to ask about cabin availability and road access.');
+      document.getElementById('step2AskWa').href = `${waBase}?text=${askMsg}`;
+      document.getElementById('payAccName').textContent = CONFIG.ACCOUNT_NAME;
+      document.getElementById('payAccNum').textContent = CONFIG.ACCOUNT_NUMBER;
+    }
+
+    function renderFacilities() {
+      const items = [
+        {
+          key: 'fac1',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M5 11l2-5h10l2 5"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg>'
+        },
+        {
+          key: 'fac2',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>'
+        },
+        {
+          key: 'fac3',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>'
+        },
+        {
+          key: 'fac4',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>'
+        },
+        {
+          key: 'fac5',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c1 3 4 4 4 8a4 4 0 1 1-8 0c0-2 1-3 2-5"/><path d="M5 18h14"/><path d="M7 18v4"/><path d="M17 18v4"/></svg>'
+        },
+        {
+          key: 'fac6',
+          svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="4"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="12" y1="6" x2="12.01" y2="6"/></svg>'
+        }
+      ];
+      const grid = document.getElementById('facilitiesGrid');
+      grid.innerHTML = items.map(item => `
+        <div class="facility-card">
+          <div class="facility-icon" aria-hidden="true">${item.svg}</div>
+          <p class="facility-text">${t(item.key)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRules() {
+      const rules = ['ruleTime', 'ruleDeposit'];
+      if (CONFIG.HALAL_CLAIM) rules.push('ruleHalal');
+      rules.push('ruleSmoke', 'ruleParty', 'ruleRoad');
+      document.getElementById('rulesList').innerHTML = rules.map(k => `<li>${t(k)}</li>`).join('');
+    }
+
+    function renderStays() {
+      const grid = document.getElementById('staysGrid');
+      grid.innerHTML = UNITS.map(u => {
+        const visible = state.activeTab === 'all' || u.tab === state.activeTab;
+        const unitName = u.name[state.lang] || u.name.en;
+        const feats = u.features[state.lang] || u.features.en;
+        return `
+          <article class="stay-card" ${visible ? '' : 'hidden'}>
+            <div class="stay-media">
+              <img
+                src="${u.img}"
+                alt="${unitName}"
+                class="${u.imgClass}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <span class="cap-badge">Max ${u.maxPax} pax</span>
+            </div>
+            <div class="stay-body">
+              <h3 class="stay-title">${unitName}</h3>
+              <ul class="stay-features">
+                ${feats.map(f => `<li>${f}</li>`).join('')}
+              </ul>
+              <div class="stay-footer">
+                <div class="price-tag">
+                  <span class="price-label">${t('directSaverBadge')}</span>
+                  <span class="price-amount">${formatRM(u.basePrice)} <span class="price-unit">${t('perNight')}</span></span>
+                </div>
+                <button type="button" class="btn-primary book-unit-btn" data-unit="${u.id}">${t('bookThisStay')}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.book-unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openBookingDrawer(btn.dataset.unit);
+        });
+      });
+    }
+
+    function populateQuickSearchGuests() {
+      const aSel = document.getElementById('qsAdults');
+      const cSel = document.getElementById('qsChildren');
+      aSel.innerHTML = '';
+      cSel.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = i;
+        if (i === state.adults) opt.selected = true;
+        aSel.appendChild(opt);
+      }
+      for (let j = 0; j <= 8; j++) {
+        const opt = document.createElement('option');
+        opt.value = j;
+        opt.textContent = j;
+        if (j === state.children) opt.selected = true;
+        cSel.appendChild(opt);
+      }
+    }
+
+    function getSelectedUnit() {
+      return UNITS.find(u => u.id === state.unitId) || UNITS[0];
+    }
+
+    function getNightlyRate(unit, tier) {
+      if (tier === 'flex') return Math.round(unit.basePrice * 1.15);
+      return unit.basePrice;
+    }
+
+    function calculateTotals() {
+      const unit = getSelectedUnit();
+      const nights = Math.max(1, diffNights(state.checkIn, state.checkOut));
+      const nightlyRate = getNightlyRate(unit, state.tier);
+      const stayTotal = nightlyRate * nights;
+      let addonsTotal = 0;
+      ADDONS.forEach(a => {
+        const qty = state.addons[a.id] || 0;
+        if (qty > 0) {
+          const mult = a.type === 'night' ? nights : 1;
+          addonsTotal += a.price * qty * mult;
+        }
+      });
+      const onlineTotal = stayTotal + addonsTotal;
+      return { unit, nights, nightlyRate, stayTotal, addonsTotal, onlineTotal };
+    }
+
+    function renderDrawerOptions() {
+      const sel = document.getElementById('bkUnitSelect');
+      sel.innerHTML = UNITS.map(u => {
+        const name = u.name[state.lang] || u.name.en;
+        return `<option value="${u.id}" ${u.id === state.unitId ? 'selected' : ''}>${name} (Max ${u.maxPax} pax — ${formatRM(u.basePrice)}/night)</option>`;
+      }).join('');
+
+      const unit = getSelectedUnit();
+      const saverRate = getNightlyRate(unit, 'saver');
+      const flexRate = getNightlyRate(unit, 'flex');
+
+      const tiers = [
+        { id: 'saver', name: t('tierSaverName'), desc: t('tierSaverDesc'), rate: saverRate },
+        { id: 'flex', name: t('tierFlexName'), desc: t('tierFlexDesc'), rate: flexRate }
+      ];
+
+      document.getElementById('tierGrid').innerHTML = tiers.map(tr => `
+        <label class="tier-card ${state.tier === tr.id ? 'selected' : ''}">
+          <input type="radio" name="rateTier" value="${tr.id}" ${state.tier === tr.id ? 'checked' : ''} />
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; gap:8px; font-weight:700; font-size:0.9rem;">
+              <span>${tr.name}</span>
+              <span style="color:var(--moss-ridge); white-space:nowrap;">${formatRM(tr.rate)}</span>
+            </div>
+            <p style="margin:4px 0 0; font-size:0.8rem; color:var(--ink-muted);">${tr.desc}</p>
+          </div>
+        </label>
+      `).join('');
+
+      document.querySelectorAll('input[name="rateTier"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          state.tier = radio.value;
+          renderDrawerOptions();
+          updatePriceBreakdown();
+        });
+      });
+
+      const totalGuests = state.adults + state.children;
+      document.getElementById('addonsList').innerHTML = ADDONS.map(a => {
+        const qty = state.addons[a.id] || 0;
+        const checked = qty > 0;
+        const maxQty = a.type === 'pax' ? Math.max(1, totalGuests) : 10;
+        if (a.type === 'pax' && qty > maxQty) {
+          state.addons[a.id] = maxQty;
+        }
+        const activeQty = state.addons[a.id] || 0;
+        const name = a.name[state.lang] || a.name.en;
+        const unitLbl = a.unitLabel[state.lang] || a.unitLabel.en;
+        return `
+          <div class="addon-card">
+            <div class="addon-top">
+              <label class="addon-check">
+                <input type="checkbox" data-addon-toggle="${a.id}" ${checked ? 'checked' : ''} />
+                <div>
+                  <strong style="font-size:0.9rem; display:block;">${name}</strong>
+                  <span style="font-size:0.8rem; color:var(--ink-muted);">${formatRM(a.price)} ${unitLbl}</span>
+                  ${a.isActivity ? `<p style="margin:4px 0 0; font-size:0.76rem; color:var(--ink-muted);">${t('activityDisclaimer')}</p>` : ''}
+                </div>
+              </label>
+            </div>
+            ${checked ? `
+              <div class="addon-qty">
+                <button type="button" class="stepper-btn" data-addon-dec="${a.id}" aria-label="Decrease ${name}">-</button>
+                <span style="font-weight:700; min-width:24px; text-align:center;">${activeQty}</span>
+                <button type="button" class="stepper-btn" data-addon-inc="${a.id}" aria-label="Increase ${name}">+</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-addon-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = cb.dataset.addonToggle;
+          state.addons[id] = cb.checked ? 1 : 0;
+          renderDrawerOptions();
+          updatePriceBreakdown();
+        });
+      });
+
+      document.querySelectorAll('[data-addon-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addonDec;
+          const next = (state.addons[id] || 1) - 1;
+          state.addons[id] = Math.max(0, next);
+          renderDrawerOptions();
+          updatePriceBreakdown();
+        });
+      });
+
+      document.querySelectorAll('[data-addon-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.addonInc;
+          const addon = ADDONS.find(x => x.id === id);
+          const max = addon.type === 'pax' ? Math.max(1, state.adults + state.children) : 10;
+          const next = (state.addons[id] || 1) + 1;
+          state.addons[id] = Math.min(max, next);
+          renderDrawerOptions();
+          updatePriceBreakdown();
+        });
+      });
+    }
+
+    function updatePriceBreakdown() {
+      const { nights, nightlyRate, stayTotal, addonsTotal, onlineTotal } = calculateTotals();
+      const validNights = diffNights(state.checkIn, state.checkOut);
+      document.getElementById('bkDateInfo').textContent = validNights >= 1
+        ? `${state.checkIn} → ${state.checkOut} (${validNights} ${t('nightsLabel')})`
+        : '';
+
+      document.getElementById('priceBreakdown').innerHTML = `
+        <div class="breakdown-row">
+          <span>${t('stayTotalLabel')} (${formatRM(nightlyRate)} × ${nights} ${t('nightsLabel')})</span>
+          <strong>${formatRM(stayTotal)}</strong>
+        </div>
+        <div class="breakdown-row">
+          <span>${t('addonsTotalLabel')}</span>
+          <strong>${formatRM(addonsTotal)}</strong>
+        </div>
+        <div class="breakdown-row breakdown-total">
+          <span>${t('payOnlineLabel')}</span>
+          <span>${formatRM(onlineTotal)}</span>
+        </div>
+        <div class="breakdown-row" style="color:var(--ink-muted); font-size:0.8rem;">
+          <span>${t('depositLineLabel')}</span>
+          <span>${formatRM(CONFIG.DEPOSIT)}</span>
+        </div>
+      `;
+    }
+
+    function validateStep1() {
+      let ok = true;
+      const dateErr = document.getElementById('bkDateError');
+      const guestErr = document.getElementById('bkGuestError');
+      const nameErr = document.getElementById('bkNameError');
+      const phoneErr = document.getElementById('bkPhoneError');
+      dateErr.textContent = '';
+      guestErr.textContent = '';
+      nameErr.textContent = '';
+      phoneErr.textContent = '';
+
+      if (!state.checkIn || state.checkIn < todayKL) {
+        dateErr.textContent = t('errPastDate');
+        ok = false;
+      } else if (diffNights(state.checkIn, state.checkOut) < 1) {
+        dateErr.textContent = t('errCheckoutOrder');
+        ok = false;
+      }
+
+      const unit = getSelectedUnit();
+      if (state.adults < 1) {
+        guestErr.textContent = t('errMinAdult');
+        ok = false;
+      } else if (state.adults + state.children > unit.maxPax) {
+        guestErr.textContent = t('errMaxCap', { max: unit.maxPax });
+        ok = false;
+      }
+
+      if (!state.guestName.trim()) {
+        nameErr.textContent = t('errNameReq');
+        ok = false;
+      }
+
+      const cleanPhone = state.phone.replace(/[\s-]/g, '');
+      const myPhoneRegex = /^(\+?60|0)1[0-9]{8,9}$/;
+      if (!myPhoneRegex.test(cleanPhone)) {
+        phoneErr.textContent = t('errPhoneInvalid');
+        ok = false;
+      }
+
+      return ok;
+    }
+
+    function syncStep2Controls() {
+      const genBtn = document.getElementById('generateVoucherBtn');
+      const holdBox = document.getElementById('holdCountdownBox');
+      if (CONFIG.BOOKING_MODE === 'INSTANT_100') {
+        holdBox.hidden = true;
+        genBtn.disabled = !state.slipDataUrl;
+      } else {
+        holdBox.hidden = false;
+        genBtn.disabled = false;
+      }
+    }
+
+    function startHoldTimer() {
+      if (state.holdTimerId) clearInterval(state.holdTimerId);
+      state.holdEndTime = Date.now() + 2 * 60 * 60 * 1000;
+      const tick = () => {
+        const diff = state.holdEndTime - Date.now();
+        if (diff <= 0) {
+          clearInterval(state.holdTimerId);
+          showToast(t('holdExpired'));
+          goToStep(1);
+          return;
+        }
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        const fmt = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('holdCountdownBox').textContent = t('holdRemaining', { time: fmt });
+      };
+      tick();
+      state.holdTimerId = setInterval(tick, 1000);
+    }
+
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      const s1 = document.getElementById('step1View');
+      const s2 = document.getElementById('step2View');
+      const backBtn = document.getElementById('backToStep1Btn');
+      const contBtn = document.getElementById('continueStep2Btn');
+      const genBtn = document.getElementById('generateVoucherBtn');
+      const stepLbl = document.getElementById('drawerStepLabel');
+
+      if (stepNum === 1) {
+        s1.hidden = false;
+        s2.hidden = true;
+        backBtn.hidden = true;
+        contBtn.hidden = false;
+        genBtn.hidden = true;
+        stepLbl.textContent = t('step1Of2');
+        if (state.holdTimerId) clearInterval(state.holdTimerId);
+      } else {
+        s1.hidden = true;
+        s2.hidden = false;
+        backBtn.hidden = false;
+        contBtn.hidden = true;
+        genBtn.hidden = false;
+        stepLbl.textContent = t('step2Of2');
+        syncStep2Controls();
+        if (CONFIG.BOOKING_MODE === 'HOLD_2HR') {
+          startHoldTimer();
+        }
+      }
+      document.getElementById('drawerBody').scrollTop = 0;
+    }
+
+    function openBookingDrawer(unitId) {
+      if (unitId) state.unitId = unitId;
+      const unit = getSelectedUnit();
+      if (state.adults + state.children > unit.maxPax) {
+        state.adults = Math.min(state.adults, unit.maxPax);
+        state.children = Math.max(0, Math.min(state.children, unit.maxPax - state.adults));
+      }
+
+      document.getElementById('bkCheckIn').min = todayKL;
+      document.getElementById('bkCheckIn').value = state.checkIn;
+      document.getElementById('bkCheckOut').min = addDays(state.checkIn, 1);
+      document.getElementById('bkCheckOut').value = state.checkOut;
+      document.getElementById('adultsVal').textContent = state.adults;
+      document.getElementById('childrenVal').textContent = state.children;
+      document.getElementById('bkGuestName').value = state.guestName;
+      document.getElementById('bkPhone').value = state.phone;
+      document.getElementById('bkArrival').value = state.arrival;
+      document.getElementById('bkNotes').value = state.notes;
+
+      renderDrawerOptions();
+      updatePriceBreakdown();
+      goToStep(1);
+
+      const drawer = document.getElementById('bookingDrawer');
+      drawer.classList.add('open');
+      document.getElementById('closeDrawerBtn').focus();
+    }
+
+    function closeBookingDrawer() {
+      document.getElementById('bookingDrawer').classList.remove('open');
+      if (state.holdTimerId) clearInterval(state.holdTimerId);
+    }
+
+    function generateVoucherId() {
+      const dateCompact = getKLTodayStr().replace(/-/g, '');
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let rand = '';
+      for (let i = 0; i < 4; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `MWL-${dateCompact}-${rand}`;
+    }
+
+    function buildVoucherData() {
+      const { unit, nights, nightlyRate, stayTotal, addonsTotal, onlineTotal } = calculateTotals();
+      const selectedAddons = ADDONS.filter(a => (state.addons[a.id] || 0) > 0).map(a => ({
+        id: a.id,
+        name: a.name,
+        qty: state.addons[a.id],
+        subtotal: a.price * state.addons[a.id] * (a.type === 'night' ? nights : 1)
+      }));
+
+      return {
+        id: generateVoucherId(),
+        unitId: unit.id,
+        unitName: unit.name,
+        tier: state.tier,
+        checkIn: state.checkIn,
+        checkOut: state.checkOut,
+        nights,
+        adults: state.adults,
+        children: state.children,
+        addons: selectedAddons,
+        nightlyRate,
+        stayTotal,
+        addonsTotal,
+        onlineTotal,
+        deposit: CONFIG.DEPOSIT,
+        guestName: state.guestName.trim(),
+        phone: state.phone.trim(),
+        arrival: state.arrival,
+        notes: state.notes.trim()
+      };
+    }
+
+    function buildSummaryText(v) {
+      const uName = v.unitName[state.lang] || v.unitName.en;
+      const tierTxt = v.tier === 'flex' ? t('tierFlexName') : t('tierSaverName');
+      const addonsTxt = v.addons.length
+        ? v.addons.map(a => `${a.name[state.lang] || a.name.en} x${a.qty} (${formatRM(a.subtotal)})`).join(', ')
+        : t('vNone');
+      return [
+        `*The M Wanderlust Private Cabin — Booking Voucher*`,
+        `ID: ${v.id}`,
+        `${t('vStay')}: ${uName}`,
+        `${t('vTier')}: ${tierTxt}`,
+        `${t('vDates')}: ${v.checkIn} → ${v.checkOut} (${v.nights} ${t('nightsLabel')})`,
+        `${t('vGuests')}: ${v.adults} ${t('labelAdults')}, ${v.children} ${t('labelChildren')}`,
+        `${t('vAddons')}: ${addonsTxt}`,
+        `${t('payOnlineLabel')}: ${formatRM(v.onlineTotal)}`,
+        `${t('depositLineLabel')}: ${formatRM(v.deposit)}`,
+        `${t('vGuest')}: ${v.guestName} (${v.phone})`,
+        `${t('vTimes')}`
+      ].join('\n');
+    }
+
+    function openVoucherModal(voucher) {
+      state.currentVoucher = voucher;
+      storageSet('mwl_saved_voucher', JSON.stringify(voucher));
+      refreshSavedVoucherPill();
+
+      const uName = voucher.unitName[state.lang] || voucher.unitName.en;
+      const tierTxt = voucher.tier === 'flex' ? t('tierFlexName') : t('tierSaverName');
+      const addonsTxt = voucher.addons.length
+        ? voucher.addons.map(a => `${a.name[state.lang] || a.name.en} ×${a.qty} (${formatRM(a.subtotal)})`).join('<br>')
+        : t('vNone');
+
+      const encodedMaps = encodeURIComponent(CONFIG.MAPS_QUERY);
+      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedMaps}`;
+      const wazeUrl = `https://waze.com/ul?q=${encodedMaps}&navigate=yes`;
+
+      document.getElementById('vCode').textContent = voucher.id;
+      document.getElementById('voucherDetails').innerHTML = `
+        <div class="breakdown-row"><span>${t('vStay')}:</span><strong>${uName}</strong></div>
+        <div class="breakdown-row"><span>${t('vTier')}:</span><strong>${tierTxt}</strong></div>
+        <div class="breakdown-row"><span>${t('vDates')}:</span><strong>${voucher.checkIn} → ${voucher.checkOut} (${voucher.nights} ${t('nightsLabel')})</strong></div>
+        <div class="breakdown-row"><span>${t('vGuests')}:</span><strong>${voucher.adults} ${t('labelAdults')}, ${voucher.children} ${t('labelChildren')}</strong></div>
+        <div class="breakdown-row"><span>${t('vAddons')}:</span><div style="text-align:right;">${addonsTxt}</div></div>
+        <hr style="border:none; border-top:1px solid var(--border-soft); margin:4px 0;">
+        <div class="breakdown-row"><span>${t('stayTotalLabel')}:</span><span>${formatRM(voucher.stayTotal)}</span></div>
+        <div class="breakdown-row"><span>${t('addonsTotalLabel')}:</span><span>${formatRM(voucher.addonsTotal)}</span></div>
+        <div class="breakdown-row breakdown-total"><span>${t('payOnlineLabel')}:</span><span>${formatRM(voucher.onlineTotal)}</span></div>
+        <div class="breakdown-row" style="color:var(--ink-muted); font-size:0.8rem;"><span>${t('depositLineLabel')}:</span><span>${formatRM(voucher.deposit)}</span></div>
+        <hr style="border:none; border-top:1px solid var(--border-soft); margin:4px 0;">
+        <div class="breakdown-row"><span>${t('vGuest')}:</span><strong>${voucher.guestName} (${voucher.phone})</strong></div>
+        <div style="font-size:0.8rem; color:var(--ink-muted);">${t('vTimes')} · ${t('vDepositNote')}</div>
+        <div style="display:flex; gap:12px; margin-top:6px; font-size:0.82rem;">
+          <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--moss-ridge); font-weight:700;">${t('openGmaps')}</a>
+          <a href="${wazeUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--moss-ridge); font-weight:700;">${t('openWaze')}</a>
+        </div>
+      `;
+
+      const waDigits = CONFIG.WHATSAPP_NUMBER.replace(/\D/g, '');
+      const waText = encodeURIComponent(buildSummaryText(voucher));
+      document.getElementById('sendWaVoucherBtn').href = `https://wa.me/${waDigits}?text=${waText}`;
+
+      document.getElementById('voucherModal').classList.add('open');
+      document.getElementById('closeVoucherBtn').focus();
+    }
+
+    function refreshSavedVoucherPill() {
+      const pill = document.getElementById('savedVoucherPill');
+      const raw = storageGet('mwl_saved_voucher', '');
+      if (!raw) {
+        pill.hidden = true;
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.id) {
+          pill.textContent = t('savedVoucherPill', { id: parsed.id });
+          pill.hidden = false;
+        }
+      } catch (e) {
+        pill.hidden = true;
+      }
+    }
+
+    function applyLanguage(lang) {
+      state.lang = I18N[lang] ? lang : 'en';
+      storageSet('mwl_lang', state.lang);
+      document.documentElement.lang = state.lang === 'ms' ? 'ms' : (state.lang === 'zh' ? 'zh-Hans' : 'en');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', btn.dataset.lang === state.lang ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      renderStays();
+      renderFacilities();
+      renderRules();
+      renderDrawerOptions();
+      updatePriceBreakdown();
+      refreshSavedVoucherPill();
+
+      if (document.getElementById('voucherModal').classList.contains('open') && state.currentVoucher) {
+        openVoucherModal(state.currentVoucher);
+      }
+    }
+
+    // Focus trap helper
+    function trapFocus(container) {
+      container.addEventListener('keydown', e => {
+        if (e.key !== 'Tab') return;
+        const focusables = Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.hidden && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Quick Search setup
+      const qsIn = document.getElementById('qsCheckIn');
+      const qsOut = document.getElementById('qsCheckOut');
+      qsIn.min = todayKL;
+      qsIn.value = state.checkIn;
+      qsOut.min = dayAfterKL;
+      qsOut.value = state.checkOut;
+      populateQuickSearchGuests();
+
+      qsIn.addEventListener('change', () => {
+        if (qsIn.value) {
+          const nextMin = addDays(qsIn.value, 1);
+          qsOut.min = nextMin;
+          if (!qsOut.value || qsOut.value <= qsIn.value) {
+            qsOut.value = nextMin;
+          }
+        }
+      });
+
+      document.getElementById('quickSearchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const errEl = document.getElementById('qsError');
+        errEl.textContent = '';
+        const ci = qsIn.value;
+        const co = qsOut.value;
+        if (!ci || ci < todayKL) {
+          errEl.textContent = t('errPastDate');
+          return;
+        }
+        if (diffNights(ci, co) < 1) {
+          errEl.textContent = t('errCheckoutOrder');
+          return;
+        }
+        state.checkIn = ci;
+        state.checkOut = co;
+        state.adults = parseInt(document.getElementById('qsAdults').value, 10) || 2;
+        state.children = parseInt(document.getElementById('qsChildren').value, 10) || 0;
+        document.getElementById('staysSection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Language Switcher
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeTab = tab.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(tBtn => {
+            tBtn.setAttribute('aria-selected', tBtn === tab ? 'true' : 'false');
+          });
+          renderStays();
+        });
+      });
+
+      // Saved Voucher Pill
+      document.getElementById('savedVoucherPill').addEventListener('click', () => {
+        const raw = storageGet('mwl_saved_voucher', '');
+        if (raw) {
+          try {
+            openVoucherModal(JSON.parse(raw));
+          } catch (e) {}
+        }
+      });
+
+      // Drawer Controls
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeBookingDrawer);
+      document.getElementById('bookingDrawer').addEventListener('click', e => {
+        if (e.target.id === 'bookingDrawer') closeBookingDrawer();
+      });
+
+      document.getElementById('bkUnitSelect').addEventListener('change', e => {
+        state.unitId = e.target.value;
+        const unit = getSelectedUnit();
+        if (state.adults + state.children > unit.maxPax) {
+          state.adults = Math.min(state.adults, unit.maxPax);
+          state.children = Math.max(0, Math.min(state.children, unit.maxPax - state.adults));
+          document.getElementById('adultsVal').textContent = state.adults;
+          document.getElementById('childrenVal').textContent = state.children;
+        }
+        renderDrawerOptions();
+        updatePriceBreakdown();
+      });
+
+      document.getElementById('bkCheckIn').addEventListener('change', e => {
+        state.checkIn = e.target.value;
+        const nextMin = addDays(state.checkIn, 1);
+        const outEl = document.getElementById('bkCheckOut');
+        outEl.min = nextMin;
+        if (!state.checkOut || state.checkOut <= state.checkIn) {
+          state.checkOut = nextMin;
+          outEl.value = nextMin;
+        }
+        updatePriceBreakdown();
+      });
+
+      document.getElementById('bkCheckOut').addEventListener('change', e => {
+        state.checkOut = e.target.value;
+        updatePriceBreakdown();
+      });
+
+      document.getElementById('adultsDec').addEventListener('click', () => {
+        if (state.adults > 1) {
+          state.adults--;
+          document.getElementById('adultsVal').textContent = state.adults;
+          renderDrawerOptions();
+        }
+      });
+
+      document.getElementById('adultsInc').addEventListener('click', () => {
+        const unit = getSelectedUnit();
+        if (state.adults + state.children < unit.maxPax) {
+          state.adults++;
+          document.getElementById('adultsVal').textContent = state.adults;
+          renderDrawerOptions();
+        } else {
+          document.getElementById('bkGuestError').textContent = t('errMaxCap', { max: unit.maxPax });
+        }
+      });
+
+      document.getElementById('childrenDec').addEventListener('click', () => {
+        if (state.children > 0) {
+          state.children--;
+          document.getElementById('childrenVal').textContent = state.children;
+          renderDrawerOptions();
+        }
+      });
+
+      document.getElementById('childrenInc').addEventListener('click', () => {
+        const unit = getSelectedUnit();
+        if (state.adults + state.children < unit.maxPax) {
+          state.children++;
+          document.getElementById('childrenVal').textContent = state.children;
+          renderDrawerOptions();
+        } else {
+          document.getElementById('bkGuestError').textContent = t('errMaxCap', { max: unit.maxPax });
+        }
+      });
+
+      document.getElementById('bkGuestName').addEventListener('input', e => {
+        state.guestName = e.target.value;
+      });
+      document.getElementById('bkPhone').addEventListener('input', e => {
+        state.phone = e.target.value;
+      });
+      document.getElementById('bkArrival').addEventListener('change', e => {
+        state.arrival = e.target.value;
+      });
+      document.getElementById('bkNotes').addEventListener('input', e => {
+        state.notes = e.target.value;
+      });
+
+      document.getElementById('continueStep2Btn').addEventListener('click', () => {
+        if (!validateStep1()) return;
+        storageSet('mwl_guest_name', state.guestName.trim());
+        storageSet('mwl_guest_phone', state.phone.trim());
+        goToStep(2);
+      });
+
+      document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
+
+      document.getElementById('copyAccBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CONFIG.ACCOUNT_NUMBER).then(() => showToast(t('copiedToast')));
+        } else {
+          showToast(CONFIG.ACCOUNT_NUMBER);
+        }
+      });
+
+      document.getElementById('slipInput').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        document.getElementById('slipError').textContent = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.slipDataUrl = ev.target.result;
+          document.getElementById('slipPreviewImg').src = state.slipDataUrl;
+          document.getElementById('slipPreviewWrap').hidden = false;
+          syncStep2Controls();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('removeSlipBtn').addEventListener('click', () => {
+        state.slipDataUrl = '';
+        document.getElementById('slipInput').value = '';
+        document.getElementById('slipPreviewWrap').hidden = true;
+        syncStep2Controls();
+      });
+
+      document.getElementById('generateVoucherBtn').addEventListener('click', () => {
+        if (CONFIG.BOOKING_MODE === 'INSTANT_100' && !state.slipDataUrl) {
+          document.getElementById('slipError').textContent = t('errSlipReq');
+          return;
+        }
+        const voucher = buildVoucherData();
+        closeBookingDrawer();
+        openVoucherModal(voucher);
+      });
+
+      // Voucher Modal Controls
+      document.getElementById('closeVoucherBtn').addEventListener('click', () => {
+        document.getElementById('voucherModal').classList.remove('open');
+      });
+      document.getElementById('voucherModal').addEventListener('click', e => {
+        if (e.target.id === 'voucherModal') {
+          document.getElementById('voucherModal').classList.remove('open');
+        }
+      });
+
+      document.getElementById('savePngBtn').addEventListener('click', () => {
+        if (typeof html2canvas !== 'function') {
+          showToast(t('pngFailToast'));
+          return;
+        }
+        const target = document.getElementById('voucherCaptureArea');
+        html2canvas(target, { backgroundColor: '#FFFFFF', scale: 2 })
+          .then(canvas => {
+            const link = document.createElement('a');
+            link.download = `${state.currentVoucher ? state.currentVoucher.id : 'MWL-Voucher'}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          })
+          .catch(() => {
+            showToast(t('pngFailToast'));
+          });
+      });
+
+      document.getElementById('shareVoucherBtn').addEventListener('click', () => {
+        if (!state.currentVoucher) return;
+        const summary = buildSummaryText(state.currentVoucher);
+        if (navigator.share) {
+          navigator.share({
+            title: `Booking Voucher ${state.currentVoucher.id}`,
+            text: summary
+          }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast(t('summaryCopiedToast')));
+        }
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        if (!state.currentVoucher) return;
+        const summary = buildSummaryText(state.currentVoucher);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast(t('summaryCopiedToast')));
+        }
+      });
+
+      // Escape key closes drawer/modal
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (document.getElementById('voucherModal').classList.contains('open')) {
+            document.getElementById('voucherModal').classList.remove('open');
+          } else if (document.getElementById('bookingDrawer').classList.contains('open')) {
+            closeBookingDrawer();
+          }
+        }
+      });
+
+      trapFocus(document.getElementById('bookingDrawer'));
+      trapFocus(document.getElementById('voucherModal'));
+
+      // Reveal on scroll
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+      }
+
+      renderStaticLinks();
+      applyLanguage(state.lang);
+    });
+  </script>
 </body>
 </html>
