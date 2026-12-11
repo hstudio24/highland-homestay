@@ -67,14 +67,14 @@
         <div class="w-10 h-10 shrink-0 rounded-full bg-brand text-white grid place-items-center serif text-xl">H</div>
         <div class="min-w-0"><div class="font-semibold text-xs sm:text-sm leading-tight" id="brandName">Highland Homestay Kundasang</div><div class="hidden sm:block text-[10px] uppercase tracking-[.2em] text-inkSoft">Mountain balcony retreat</div></div>
       </a>
-      <nav class="hidden lg:flex items-center gap-6 text-sm text-inkSoft"><a href="#rooms">Stay</a><a href="#gallery">Gallery</a><a href="#availability">Availability</a><a href="#offers">Offers</a><a href="#facilities">Facilities</a></nav>
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-inkSoft"><a href="#availability">Availability</a><a href="#rooms">Stay</a><a href="#gallery">Gallery</a><a href="#offers">Offers</a><a href="#facilities">Facilities</a></nav>
       <div class="flex items-center gap-2 shrink-0"><select id="languageSelect" class="field !w-auto !py-2 text-xs" aria-label="Language"><option value="en">EN</option><option value="bm">BM</option><option value="zh">中文</option></select><button class="btn btn-primary !py-2 !px-3 text-xs whitespace-nowrap" onclick="openBooking()">Book now</button></div>
     </div>
   </header>
   </div>
 
   <main id="home">
-    <section class="hero min-h-[620px] flex items-center text-white">
+    <section class="hero min-h-[460px] flex items-center text-white">
       <div class="max-w-7xl mx-auto w-full px-5 py-20">
         <div class="max-w-2xl">
           <p class="uppercase tracking-[.28em] text-xs text-amber-200 mb-5">A slower stay above the clouds</p>
@@ -85,7 +85,15 @@
       </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
+    <section id="availability" class="max-w-7xl mx-auto px-4 pt-14 pb-6">
+      <div class="mb-8 reveal"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Plan ahead</p><h2 class="serif text-5xl">Availability calendar</h2><p class="text-inkSoft mt-2">Demo availability only. Confirm actual dates with the property before payment.</p></div>
+      <div class="card p-5 md:p-7">
+        <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><select id="calendarUnit" class="field max-w-xs"><option value="double">Double / Comfort Triple</option><option value="family">Family Suite</option><option value="king">King Suite · Mountain View</option></select><div class="flex gap-2"><button class="btn btn-outline !py-2" onclick="shiftCalendar(-1)">←</button><button class="btn btn-outline !py-2" onclick="shiftCalendar(1)">→</button></div></div>
+        <div id="calendarMonths" class="grid md:grid-cols-2 gap-8"></div>
+        <div class="mt-6 flex flex-wrap gap-4 text-xs text-inkSoft"><span>🟩 Selected</span><span>▨ Demo booked</span><span>○ Today</span><span>Grey = unavailable / past</span></div>
+      </div>
+    </section>
+<section id="quickbook" class="max-w-6xl mx-auto px-4 pb-4">
       <div class="glass rounded-3xl shadow-xl p-5 md:p-7">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div><p class="text-xs uppercase tracking-widest text-brand font-bold">Plan your stay</p><h2 class="serif text-3xl">Find your mountain escape</h2></div><span class="text-xs text-inkSoft">Live booking is disabled · Demo preview</span></div>
         <form id="quickSearch" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
@@ -97,6 +105,7 @@
         </form>
         <div id="searchStatus" class="hidden mt-4 rounded-xl bg-brandLight p-3 text-sm flex items-center justify-between"><span id="searchStatusText"></span><button onclick="resetSearch()" class="underline font-semibold">Reset</button></div>
       </div>
+      <div class="mt-6 bg-bg rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4"><div><p class="text-xs uppercase tracking-widest text-brand font-bold">Your selection</p><h3 id="calendarSummary" class="serif text-2xl">Choose check-in and check-out dates</h3><p id="calendarPrice" class="text-sm text-inkSoft mt-1">Select a range to estimate your stay.</p></div><div class="flex gap-2 flex-wrap"><button class="btn btn-outline" onclick="calendarEnquiry()">WhatsApp enquiry</button><button class="btn btn-primary" onclick="bookCalendarSelection()">Book selected dates</button></div></div>
     </section>
 
     <section id="rooms" class="max-w-7xl mx-auto px-4 py-20">
@@ -126,17 +135,7 @@
       </div>
     </section>
 
-    <section id="availability" class="max-w-7xl mx-auto px-4 py-20">
-      <div class="mb-8 reveal"><p class="text-xs uppercase tracking-[.22em] text-brand font-bold">Plan ahead</p><h2 class="serif text-5xl">Availability calendar</h2><p class="text-inkSoft mt-2">Demo availability only. Confirm actual dates with the property before payment.</p></div>
-      <div class="card p-5 md:p-7">
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-6"><select id="calendarUnit" class="field max-w-xs"><option value="double">Double / Comfort Triple</option><option value="family">Family Suite</option><option value="king">King Suite · Mountain View</option></select><div class="flex gap-2"><button class="btn btn-outline !py-2" onclick="shiftCalendar(-1)">←</button><button class="btn btn-outline !py-2" onclick="shiftCalendar(1)">→</button></div></div>
-        <div id="calendarMonths" class="grid md:grid-cols-2 gap-8"></div>
-        <div class="mt-6 flex flex-wrap gap-4 text-xs text-inkSoft"><span>🟩 Selected</span><span>▨ Demo booked</span><span>○ Today</span><span>Grey = unavailable / past</span></div>
-        <div class="mt-6 bg-bg rounded-2xl p-5 flex flex-wrap justify-between items-center gap-4"><div><p class="text-xs uppercase tracking-widest text-brand font-bold">Your selection</p><h3 id="calendarSummary" class="serif text-2xl">Choose check-in and check-out dates</h3><p id="calendarPrice" class="text-sm text-inkSoft mt-1">Select a range to estimate your stay.</p></div><div class="flex gap-2 flex-wrap"><button class="btn btn-outline" onclick="calendarEnquiry()">WhatsApp enquiry</button><button class="btn btn-primary" onclick="bookCalendarSelection()">Book selected dates</button></div></div>
-      </div>
-    </section>
-
-    <section id="offers" class="bg-brand text-white py-20">
+        <section id="offers" class="bg-brand text-white py-20">
       <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center"><div><p class="text-xs uppercase tracking-[.22em] text-amber-200 font-bold">A little extra value</p><h2 class="serif text-5xl md:text-6xl mt-3">Stay longer,<br>save more.</h2><p class="text-white/75 mt-4 max-w-lg">Automatic room-rate savings are calculated when you book. Only the single best discount applies.</p></div><div class="grid sm:grid-cols-2 gap-3"><div class="rounded-2xl bg-white/10 p-5"><p class="text-amber-200 text-xs uppercase tracking-widest">3+ nights</p><div class="serif text-5xl mt-2">5% off</div></div><div class="rounded-2xl bg-white/10 p-5"><p class="text-amber-200 text-xs uppercase tracking-widest">5+ nights</p><div class="serif text-5xl mt-2">10% off</div></div><div class="rounded-2xl bg-white/10 p-5 sm:col-span-2"><p class="text-amber-200 text-xs uppercase tracking-widest">Promo codes</p><p class="mt-2"><b>DIRECT10</b> · 10% off &nbsp; <b>WEEKDAY</b> · 12% off Sunday–Thursday nights.</p></div></div></div>
     </section>
 
@@ -158,7 +157,7 @@
     <div class="max-w-7xl mx-auto px-4 py-10 flex flex-wrap justify-between gap-6"><div><div class="serif text-3xl text-white" id="footerName">Highland Homestay Kundasang</div><p class="text-xs mt-2">A mountain balcony retreat in Sabah, Malaysia.</p></div><div class="text-xs leading-6">Jalan Sinisian, Pekan Kundasang,<br>89300 Kundasang, Sabah, Malaysia<br><span id="footerPhone"></span></div><div class="text-xs">Website concept by <b>@_HSTUDIO24</b><br>All booking and payment features are simulated.</div></div>
     <div class="demo-banner">DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.</div>
   </footer>
-  <nav class="bottom-nav" id="bottomNav" aria-label="Sections"><span class="pill" aria-hidden="true"></span><a href="#home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg>Home</a><a href="#rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V5M3 16h18v4M3 11h15a3 3 0 013 3v2M7 11V8h5v3"/></svg>Rooms</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 3 3-3 5 5"/></svg>Gallery</a><a href="#availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dates</a><a href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM8 8h.01"/></svg>Offers</a></nav>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Sections"><span class="pill" aria-hidden="true"></span><a href="#home" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10"/></svg>Home</a><a href="#availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dates</a><a href="#rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V5M3 16h18v4M3 11h15a3 3 0 013 3v2M7 11V8h5v3"/></svg>Rooms</a><a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M4 18l5-5 4 3 3-3 5 5"/></svg>Gallery</a><a href="#offers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-7 7zM8 8h.01"/></svg>Offers</a></nav>
   <div id="toast" class="toast" role="status"></div>
 
   <!-- Unit details -->
@@ -288,7 +287,8 @@
   function shiftCalendar(n){calendarOffset=Math.max(0,Math.min(10,calendarOffset+n));renderCalendar()}
   function renderCalendar(){const base=new Date(today.getFullYear(),today.getMonth()+calendarOffset,1);$('calendarMonths').innerHTML=[0,1].map(add=>{const first=new Date(base.getFullYear(),base.getMonth()+add,1),month=first.getMonth(),year=first.getFullYear(),days=new Date(year,month+1,0).getDate(),offset=first.getDay(),names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let cells=names.map(n=>`<div class="text-center text-xs text-inkSoft py-2">${n}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const date=new Date(year,month,d),iso=dateISO(date),past=date<today,unit=$('calendarUnit').value,booked=isBooked(unit,iso),sel=calendarStart&&iso>=calendarStart&&calendarEnd&&iso<calendarEnd,edge=iso===calendarStart?'start':iso===calendarEnd?'end':'',canEnd=booked&&calendarStart&&!calendarEnd&&iso>calendarStart&&rangeAvailable(unit,calendarStart,iso),off=past||(booked&&!canEnd&&!edge);cells+=`<button class="calendar-day ${past?'disabled':''} ${booked?'booked':''} ${date.getTime()===today.getTime()?'today':''} ${sel?'selected':''} ${edge}" ${off?'disabled':''} onclick="pickCalendarDate('${iso}')">${d}</button>`}return `<div><h3 class="font-semibold mb-3">${first.toLocaleString({en:'en',bm:'ms',zh:'zh-CN'}[lang],{month:'long',year:'numeric'})}</h3><div class="grid grid-cols-7 gap-1">${cells}</div></div>`}).join('');updateCalendarSummary()}
   $('calendarUnit').addEventListener('change',()=>{calendarStart=null;calendarEnd=null;renderCalendar()});
-  function pickCalendarDate(iso){if(!calendarStart||calendarEnd||iso<=calendarStart){calendarStart=iso;calendarEnd=null}else{calendarEnd=iso;if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));calendarEnd=null;return}}renderCalendar()}
+  function pickCalendarDate(iso){if(!calendarStart||calendarEnd||iso<=calendarStart){calendarStart=iso;calendarEnd=null}else{calendarEnd=iso;if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));calendarEnd=null;return}}renderCalendar();syncQuickDates()}
+function syncQuickDates(){const a=$('quickIn'),b=$('quickOut');if(a)a.value=calendarStart||'';if(b)b.value=calendarEnd||''}
   function updateCalendarSummary(){if(!calendarStart||!calendarEnd){$('calendarSummary').textContent=t('chooseDates');$('calendarPrice').textContent='';return}const id=$('calendarUnit').value,c=calc(id,calendarStart,calendarEnd,tier,[],'');$('calendarSummary').textContent=UNITS[id].name;$('calendarPrice').textContent=`${calendarStart} → ${calendarEnd} · ${c.n} nights · ${money(c.total)}`}
   function bookCalendarSelection(){if(!calendarStart||!calendarEnd){toast(t('chooseDates'));return}if(!rangeAvailable($('calendarUnit').value,calendarStart,calendarEnd)){toast(t('noAvailability'));return}$('bookingUnit').value=$('calendarUnit').value;$('bookIn').value=calendarStart;$('bookOut').value=calendarEnd;openBooking()}
   function calendarEnquiry(){const msg=`Availability enquiry: ${UNITS[$('calendarUnit').value].name}, ${calendarStart||'date TBC'} to ${calendarEnd||'date TBC'}.`;window.open(waUrl(msg),'_blank','noopener')}
